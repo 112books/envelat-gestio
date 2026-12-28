@@ -1,0 +1,286 @@
+<?php
+/**
+ * L'expedient de cada acte: de la proposta a la decisió, amb dates, sales i tasques.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+const ENVELAT_DOSSIER_CAP = 'edit_others_posts';
+
+/** @return array<string,string> fase => nom. */
+function envelat_phases(): array {
+	return array(
+		'proposta'  => __( 'Proposal', 'envelat-gestio' ),
+		'valoracio' => __( 'Under discussion', 'envelat-gestio' ),
+		'acceptat'  => __( 'Accepted', 'envelat-gestio' ),
+		'produccio' => __( 'Production', 'envelat-gestio' ),
+		'difusio'   => __( 'Promotion', 'envelat-gestio' ),
+		'dia_d'     => __( 'Event day', 'envelat-gestio' ),
+		'balanc'    => __( 'Evaluation', 'envelat-gestio' ),
+		'tancat'    => __( 'Closed', 'envelat-gestio' ),
+		'ajornat'   => __( 'Postponed', 'envelat-gestio' ),
+		'rebutjat'  => __( 'Rejected', 'envelat-gestio' ),
+		'cancellat' => __( 'Cancelled', 'envelat-gestio' ),
+	);
+}
+
+/** Fases en què l'acte ja s'ha dit que sí. */
+function envelat_approved_phases(): array {
+	return array( 'acceptat', 'produccio', 'difusio', 'dia_d', 'balanc', 'tancat' );
+}
+
+/** Fases que ja no ocupen res ni demanen res. */
+function envelat_dead_phases(): array {
+	return array( 'rebutjat', 'cancellat', 'ajornat' );
+}
+
+function envelat_register_dossiers(): void {
+	$cap = ENVELAT_DOSSIER_CAP;
+	register_post_type(
+		'envelat_dossier',
+		array(
+			'labels'          => array(
+				'name'          => __( 'Event files', 'envelat-gestio' ),
+				'singular_name' => __( 'Event file', 'envelat-gestio' ),
+				'add_new_item'  => __( 'New proposal', 'envelat-gestio' ),
+				'edit_item'     => __( 'Event file', 'envelat-gestio' ),
+				'all_items'     => __( 'Event files', 'envelat-gestio' ),
+				'not_found'     => __( 'No event files yet.', 'envelat-gestio' ),
+			),
+			// Privat: no té pàgina pública, ni cerca, ni REST.
+			'public'          => false,
+			'show_ui'         => true,
+			'show_in_menu'    => 'edit.php?post_type=envelat_event',
+			'supports'        => array( 'title' ),
+			'map_meta_cap'    => false,
+			'capabilities'    => array_fill_keys( array( 'edit_post', 'read_post', 'delete_post', 'edit_posts', 'edit_others_posts', 'publish_posts', 'read_private_posts', 'delete_posts', 'create_posts' ), $cap ),
+		)
+	);
+}
+add_action( 'init', 'envelat_register_dossiers' );
+
+/** Valor d'un camp; les llistes sempre són llistes. */
+function envelat_dossier_get( int $id, string $key ): mixed {
+	$value = get_post_meta( $id, "envelat_d_$key", true );
+	if ( 'spaces' === $key || 'tasks' === $key ) {
+		return is_array( $value ) ? $value : array();
+	}
+	if ( 'phase' === $key ) {
+		return isset( envelat_phases()[ $value ] ) ? $value : 'proposta';
+	}
+	return (string) $value;
+}
+
+/** Desa només els camps que arriben, nets. En acceptar-se es crea l'esdeveniment de l'agenda. */
+function envelat_dossier_save( int $id, array $input ): void {
+	if ( ! current_user_can( ENVELAT_DOSSIER_CAP ) || 'envelat_dossier' !== get_post_type( $id ) ) {
+		return;
+	}
+	$set = static function ( string $key, $value ) use ( $id ) {
+		if ( '' === $value || array() === $value ) {
+			delete_post_meta( $id, "envelat_d_$key" );
+		} else {
+			update_post_meta( $id, "envelat_d_$key", wp_slash( $value ) );
+		}
+	};
+	if ( isset( $input['phase'] ) && isset( envelat_phases()[ $input['phase'] ] ) ) {
+		$set( 'phase', (string) $input['phase'] );
+	}
+	foreach ( array( 'start', 'end', 'setup_start', 'teardown_end' ) as $key ) {
+		if ( isset( $input[ $key ] ) ) {
+			$set( $key, envelat_clean_datetime( (string) $input[ $key ] ) );
+		}
+	}
+	if ( isset( $input['hold_until'] ) ) {
+		$set( 'hold_until', envelat_clean_date( (string) $input['hold_until'] ) );
+	}
+	if ( isset( $input['expected'] ) ) {
+		$set( 'expected', (string) $input['expected'] > 0 ? (string) (int) $input['expected'] : '' );
+	}
+	if ( isset( $input['responsible'] ) ) {
+		$set( 'responsible', absint( $input['responsible'] ) ? (string) absint( $input['responsible'] ) : '' );
+	}
+	foreach ( array( 'proposer' => false, 'contact' => true, 'description' => true, 'pros' => true, 'cons' => true, 'reason' => true ) as $key => $long ) {
+		if ( isset( $input[ $key ] ) ) {
+			$set( $key, $long ? sanitize_textarea_field( (string) $input[ $key ] ) : sanitize_text_field( (string) $input[ $key ] ) );
+		}
+	}
+	if ( isset( $input['spaces'] ) ) {
+		$set( 'spaces', array_values( array_filter( array_map( 'absint', (array) $input['spaces'] ), static fn( $term ) => $term && term_exists( $term, 'envelat_space' ) ) ) );
+	}
+	if ( isset( $input['tasks'] ) ) {
+		$tasks = array();
+		foreach ( (array) $input['tasks'] as $task ) {
+			$text = sanitize_text_field( $task['text'] ?? '' );
+			if ( '' !== $text ) {
+				$tasks[] = array(
+					'text' => $text,
+					'user' => absint( $task['user'] ?? 0 ),
+					'due'  => envelat_clean_date( $task['due'] ?? '' ),
+					'done' => ! empty( $task['done'] ),
+				);
+			}
+		}
+		$set( 'tasks', $tasks );
+	}
+	if ( in_array( envelat_dossier_get( $id, 'phase' ), envelat_approved_phases(), true ) && 'tancat' !== envelat_dossier_get( $id, 'phase' ) && empty( $input['no_event'] ) ) {
+		envelat_dossier_create_event( $id );
+	}
+}
+
+function envelat_dossier_event( int $id ): int {
+	$event = (int) get_post_meta( $id, 'envelat_d_event', true );
+	return $event && 'envelat_event' === get_post_type( $event ) && 'trash' !== get_post_status( $event ) ? $event : 0;
+}
+
+/** L'esdeveniment neix en esborrany, amb el que ja s'ha escrit. Després, cada cosa es mou pel seu compte. */
+function envelat_dossier_create_event( int $id ): int {
+	$start = envelat_dossier_get( $id, 'start' );
+	if ( envelat_dossier_event( $id ) || ! $start ) {
+		return envelat_dossier_event( $id );
+	}
+	$event = (int) wp_insert_post(
+		wp_slash(
+			array(
+				'post_type'    => 'envelat_event',
+				'post_status'  => 'draft',
+				'post_title'   => get_post_field( 'post_title', $id ),
+				'post_content' => envelat_dossier_get( $id, 'description' ),
+			)
+		)
+	);
+	if ( ! $event ) {
+		return 0;
+	}
+	envelat_save_fields(
+		$event,
+		array(
+			'start' => str_replace( ' ', 'T', $start ),
+			'end'   => str_replace( ' ', 'T', envelat_dossier_get( $id, 'end' ) ),
+		)
+	);
+	wp_set_object_terms( $event, envelat_dossier_get( $id, 'spaces' ), 'envelat_space' );
+	update_post_meta( $id, 'envelat_d_event', $event );
+	return $event;
+}
+
+/** La sala només queda assignada quan l'acte està acceptat; abans és demanada. */
+function envelat_dossier_assigned( int $id ): bool {
+	return envelat_dossier_get( $id, 'spaces' ) && in_array( envelat_dossier_get( $id, 'phase' ), envelat_approved_phases(), true );
+}
+
+/** @return array{0:string,1:string}|null des del muntatge fins al desmuntatge; sense data, null. */
+function envelat_dossier_range( int $id ): ?array {
+	$start = envelat_dossier_get( $id, 'start' );
+	if ( ! $start ) {
+		return null;
+	}
+	$end   = envelat_dossier_get( $id, 'end' ) ?: substr( $start, 0, 10 ) . ' 23:59';
+	$setup = envelat_dossier_get( $id, 'setup_start' );
+	$down  = envelat_dossier_get( $id, 'teardown_end' );
+	return array( $setup && $setup < $start ? $setup : $start, $down && $down > $end ? $down : max( $end, $start ) );
+}
+
+/**
+ * Tot el que ocupa sales entre dues dates: expedients amb sala assignada i esdeveniments de l'agenda.
+ *
+ * @return array<int,array{title:string,space:int,from:string,to:string,dossier:int,event:int}>
+ */
+function envelat_occupancy( string $from, string $to ): array {
+	$out    = array();
+	$linked = array();
+	$title  = static fn( int $id ) => html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' );
+	foreach ( get_posts( array( 'post_type' => 'envelat_dossier', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ) ) as $id ) {
+		$event = envelat_dossier_event( $id );
+		if ( $event ) {
+			$linked[ $event ] = true;
+		}
+		$range = envelat_dossier_range( $id );
+		if ( ! $range || ! envelat_dossier_assigned( $id ) || $range[0] > "$to 23:59" || $range[1] < "$from 00:00" ) {
+			continue;
+		}
+		foreach ( envelat_dossier_get( $id, 'spaces' ) as $space ) {
+			$out[] = array( 'title' => $title( $id ), 'space' => (int) $space, 'from' => $range[0], 'to' => $range[1], 'dossier' => $id, 'event' => $event );
+		}
+	}
+	// Els que venen d'un expedient ja hi són.
+	foreach ( envelat_events( array( 'from' => $from, 'to' => $to, 'limit' => 500 ) ) as $item ) {
+		if ( isset( $linked[ $item['id'] ] ) || 'cancelled' === envelat_status_of( $item['id'] ) ) {
+			continue;
+		}
+		foreach ( (array) ( get_the_terms( $item['id'], 'envelat_space' ) ?: array() ) as $space ) {
+			$out[] = array( 'title' => $title( $item['id'] ), 'space' => (int) $space->term_id, 'from' => $item['start'], 'to' => $item['end'], 'dossier' => 0, 'event' => (int) $item['id'] );
+		}
+	}
+	return $out;
+}
+
+/** El que es trepitja amb aquest expedient, tant si la sala la té demanada com assignada. */
+function envelat_dossier_clashes( int $id ): array {
+	$range  = envelat_dossier_range( $id );
+	$spaces = envelat_dossier_get( $id, 'spaces' );
+	if ( ! $range || ! $spaces || in_array( envelat_dossier_get( $id, 'phase' ), envelat_dead_phases(), true ) ) {
+		return array();
+	}
+	$own = envelat_dossier_event( $id );
+	return array_values(
+		array_filter(
+			envelat_occupancy( substr( $range[0], 0, 10 ), substr( $range[1], 0, 10 ) ),
+			// Acabar a l'hora que l'altre comença no és trepitjar-se.
+			static fn( $use ) => $use['dossier'] !== $id && ( ! $own || $use['event'] !== $own ) && in_array( $use['space'], $spaces, true ) && $use['from'] < $range[1] && $use['to'] > $range[0]
+		)
+	);
+}
+
+/** @return string[] el que cal resoldre, en ordre d'urgència. */
+function envelat_dossier_missing( int $id ): array {
+	$phase = envelat_dossier_get( $id, 'phase' );
+	if ( 'ajornat' === $phase ) {
+		return array( __( 'Postponed: it needs a new date', 'envelat-gestio' ) );
+	}
+	if ( in_array( $phase, array( 'tancat', 'rebutjat', 'cancellat' ), true ) ) {
+		return array();
+	}
+	$out      = array();
+	$today    = current_datetime()->format( 'Y-m-d' );
+	$approved = in_array( $phase, envelat_approved_phases(), true );
+	$start    = envelat_dossier_get( $id, 'start' );
+	$day      = substr( $start, 0, 10 );
+	$spaces   = envelat_dossier_get( $id, 'spaces' );
+	foreach ( envelat_dossier_clashes( $id ) as $clash ) {
+		$space = get_term( $clash['space'], 'envelat_space' );
+		/* translators: 1: sala, 2: l'altre acte. */
+		$out[] = sprintf( __( '%1$s is also taken by "%2$s"', 'envelat-gestio' ), $space instanceof WP_Term ? $space->name : '', $clash['title'] );
+	}
+	$hold = envelat_dossier_get( $id, 'hold_until' );
+	if ( $hold && ! $approved && $hold <= current_datetime()->modify( '+3 days' )->format( 'Y-m-d' ) ) {
+		/* translators: %s: data. */
+		$out[] = sprintf( $hold < $today ? __( 'The provisional booking expired on %s', 'envelat-gestio' ) : __( 'The provisional booking expires on %s', 'envelat-gestio' ), envelat_date( get_option( 'date_format' ), "$hold 12:00" ) );
+	}
+	if ( ! $start ) {
+		$out[] = __( 'No date', 'envelat-gestio' );
+	} elseif ( ! $approved ) {
+		$out[] = $day < $today ? __( 'The date has passed without a decision', 'envelat-gestio' ) : __( 'Waiting for a decision', 'envelat-gestio' );
+	}
+	$late = count( array_filter( envelat_dossier_get( $id, 'tasks' ), static fn( $task ) => ! $task['done'] && $task['due'] && $task['due'] < $today ) );
+	if ( $late ) {
+		/* translators: %d: nombre de tasques. */
+		$out[] = sprintf( _n( '%d task overdue', '%d tasks overdue', $late, 'envelat-gestio' ), $late );
+	}
+	if ( $approved && ! $spaces ) {
+		$out[] = __( 'No room assigned', 'envelat-gestio' );
+	}
+	$expected = (int) envelat_dossier_get( $id, 'expected' );
+	foreach ( $expected ? $spaces : array() as $space ) {
+		// La capacitat s'escriu lliure ("120 dret, 80 asseguts"): compta la primera xifra.
+		if ( preg_match( '/\d+/', (string) get_term_meta( $space, 'envelat_capacity', true ), $match ) && $expected > (int) $match[0] ) {
+			/* translators: 1: previstos, 2: aforament. */
+			$out[] = sprintf( __( '%1$d expected for a capacity of %2$d', 'envelat-gestio' ), $expected, (int) $match[0] );
+			break;
+		}
+	}
+	if ( $approved && ! envelat_dossier_get( $id, 'responsible' ) ) {
+		$out[] = __( 'Nobody responsible', 'envelat-gestio' );
+	}
+	return $out;
+}
