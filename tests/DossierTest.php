@@ -108,4 +108,25 @@ class DossierTest extends Envelat_TestCase {
 		$this->assertSame( 'private', get_post_status( $old ), 'l\'original no es toca' );
 		$this->assertSame( 0, envelat_dossier_event( $new->ID ), 'importar no crea esdeveniments' );
 	}
+
+	public function test_the_admin_screens_render(): void {
+		$room = $this->room( 'Sala gran' );
+		$day  = current_datetime()->format( 'Y-m-15' );
+		$id   = $this->dossier( array( 'phase' => 'acceptat', 'start' => "{$day}T18:00", 'spaces' => array( $room ), 'tasks' => array( array( 'text' => 'Cadires' ) ) ), 'Concert <b>' );
+		ob_start();
+		envelat_dossier_box( get_post( $id ) );
+		$box = ob_get_clean();
+		foreach ( array( 'envelat_d[phase]', 'envelat_d[start]', 'value="Cadires"', 'Sala gran', 'Open the event in the agenda' ) as $piece ) {
+			$this->assertStringContainsString( $piece, $box, $piece );
+		}
+		ob_start();
+		envelat_occupancy_page();
+		$page = ob_get_clean();
+		$this->assertStringContainsString( 'Sala gran', $page );
+		$this->assertStringContainsString( 'Concert', $page );
+		$this->assertStringNotContainsString( 'Concert <b>', $page );
+		ob_start();
+		envelat_dossier_column( 'envelat_missing', $id );
+		$this->assertStringContainsString( 'Nobody responsible', ob_get_clean() );
+	}
 }
