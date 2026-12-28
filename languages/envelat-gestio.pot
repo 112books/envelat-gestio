@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat-gestio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 13:45+0100\n"
+"POT-Creation-Date: 2026-12-28 21:25+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 #: envelat-gestio.php:25
 msgid ""
@@ -79,6 +80,274 @@ msgstr ""
 
 #: includes/consent.php:44
 msgid "I want to be contacted about future projects."
+msgstr ""
+
+#: includes/dossier-admin.php:41 includes/dossier-admin.php:113
+msgid "To sort out"
+msgstr ""
+
+#: includes/dossier-admin.php:48 includes/dossier-admin.php:111
+msgid "Phase"
+msgstr ""
+
+#: includes/dossier-admin.php:49 includes/dossier-admin.php:112
+msgid "Responsible"
+msgstr ""
+
+#: includes/dossier-admin.php:53
+msgid "Open the event in the agenda"
+msgstr ""
+
+#: includes/dossier-admin.php:56 includes/dossier.php:13
+msgid "Proposal"
+msgstr ""
+
+#: includes/dossier-admin.php:57
+msgid "Who proposes it"
+msgstr ""
+
+#: includes/dossier-admin.php:58
+msgid "Expected attendees"
+msgstr ""
+
+#: includes/dossier-admin.php:60
+msgid "Contact (name, phone, email)"
+msgstr ""
+
+#: includes/dossier-admin.php:61
+msgid "What it is"
+msgstr ""
+
+#: includes/dossier-admin.php:63
+msgid "Dates and rooms"
+msgstr ""
+
+#: includes/dossier-admin.php:64
+msgid "Setting up from"
+msgstr ""
+
+#: includes/dossier-admin.php:65
+msgid "Starts"
+msgstr ""
+
+#: includes/dossier-admin.php:66
+msgid "Ends"
+msgstr ""
+
+#: includes/dossier-admin.php:67
+msgid "Taken down by"
+msgstr ""
+
+#: includes/dossier-admin.php:68
+msgid "Provisional booking until"
+msgstr ""
+
+#: includes/dossier-admin.php:69
+msgid "Rooms (requested until the event is accepted)"
+msgstr ""
+
+#: includes/dossier-admin.php:76
+msgid "Decision"
+msgstr ""
+
+#: includes/dossier-admin.php:77
+msgid "In favour"
+msgstr ""
+
+#: includes/dossier-admin.php:78
+msgid "Against"
+msgstr ""
+
+#: includes/dossier-admin.php:79
+msgid "Reason for the decision or conditions"
+msgstr ""
+
+#: includes/dossier-admin.php:81
+msgid "Tasks"
+msgstr ""
+
+#: includes/dossier-admin.php:85
+#, php-format
+msgid "Task %d"
+msgstr ""
+
+#: includes/dossier-admin.php:86
+msgid "Done"
+msgstr ""
+
+#: includes/dossier-admin.php:87
+msgid "Task"
+msgstr ""
+
+#: includes/dossier-admin.php:88
+msgid "Who"
+msgstr ""
+
+#: includes/dossier-admin.php:89
+msgid "By"
+msgstr ""
+
+#: includes/dossier-admin.php:94 includes/dossier.php:44
+#: includes/dossier.php:46
+msgid "Event file"
+msgstr ""
+
+#: includes/dossier-admin.php:110
+msgid "When"
+msgstr ""
+
+#: includes/dossier-admin.php:144 includes/dossier-admin.php:167
+msgid "Room occupancy"
+msgstr ""
+
+#: includes/dossier-admin.php:145
+msgid "Previous month"
+msgstr ""
+
+#: includes/dossier-admin.php:145
+msgid "Next month"
+msgstr ""
+
+#: includes/dossier-admin.php:150
+msgid "Free all month."
+msgstr ""
+
+#: includes/dossier-admin.php:153
+msgid "From"
+msgstr ""
+
+#: includes/dossier-admin.php:153
+msgid "To"
+msgstr ""
+
+#: includes/dossier-admin.php:153
+msgid "What"
+msgstr ""
+
+#: includes/dossier-admin.php:159
+msgid "Overlaps"
+msgstr ""
+
+#: includes/dossier.php:14
+msgid "Under discussion"
+msgstr ""
+
+#: includes/dossier.php:15
+msgid "Accepted"
+msgstr ""
+
+#: includes/dossier.php:16
+msgid "Production"
+msgstr ""
+
+#: includes/dossier.php:17
+msgid "Promotion"
+msgstr ""
+
+#: includes/dossier.php:18
+msgid "Event day"
+msgstr ""
+
+#: includes/dossier.php:19
+msgid "Evaluation"
+msgstr ""
+
+#: includes/dossier.php:20
+msgid "Closed"
+msgstr ""
+
+#: includes/dossier.php:21
+msgid "Postponed"
+msgstr ""
+
+#: includes/dossier.php:22
+msgid "Rejected"
+msgstr ""
+
+#: includes/dossier.php:23
+msgid "Cancelled"
+msgstr ""
+
+#: includes/dossier.php:43 includes/dossier.php:47
+msgid "Event files"
+msgstr ""
+
+#: includes/dossier.php:45
+msgid "New proposal"
+msgstr ""
+
+#: includes/dossier.php:48
+msgid "No event files yet."
+msgstr ""
+
+#: includes/dossier.php:239
+msgid "Postponed: it needs a new date"
+msgstr ""
+
+#: includes/dossier.php:253
+#, php-format
+msgid "%1$s is also taken by \"%2$s\""
+msgstr ""
+
+#: includes/dossier.php:258
+#, php-format
+msgid "The provisional booking expired on %s"
+msgstr ""
+
+#: includes/dossier.php:258
+#, php-format
+msgid "The provisional booking expires on %s"
+msgstr ""
+
+#: includes/dossier.php:261
+msgid "No date"
+msgstr ""
+
+#: includes/dossier.php:263
+msgid "The date has passed without a decision"
+msgstr ""
+
+#: includes/dossier.php:263
+msgid "Waiting for a decision"
+msgstr ""
+
+#: includes/dossier.php:268
+#, php-format
+msgid "%d task overdue"
+msgid_plural "%d tasks overdue"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/dossier.php:271
+msgid "No room assigned"
+msgstr ""
+
+#: includes/dossier.php:278
+#, php-format
+msgid "%1$d expected for a capacity of %2$d"
+msgstr ""
+
+#: includes/dossier.php:283
+msgid "Nobody responsible"
+msgstr ""
+
+#: includes/import-nau.php:82 includes/import-nau.php:91
+msgid "Import management files"
+msgstr ""
+
+#: includes/import-nau.php:93
+#, php-format
+msgid ""
+"%d files from the previous management tool are waiting. The originals are "
+"not changed. Make a backup first."
+msgstr ""
+
+#: includes/import-nau.php:96
+msgid "Import (up to 100 at a time)"
+msgstr ""
+
+#: includes/import-nau.php:102 includes/people-admin.php:179
+msgid "You are not allowed to do this."
 msgstr ""
 
 #: includes/people-admin.php:41
@@ -213,10 +482,6 @@ msgstr ""
 
 #: includes/people-admin.php:172
 msgid "Back to the list"
-msgstr ""
-
-#: includes/people-admin.php:179
-msgid "You are not allowed to do this."
 msgstr ""
 
 #: includes/people-admin.php:211

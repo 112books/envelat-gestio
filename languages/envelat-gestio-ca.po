@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 13:45+0100\n"
+"POT-Creation-Date: 2026-12-28 21:25+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -12,7 +12,9 @@ msgstr ""
 #: envelat-gestio.php:25
 msgid ""
 "Envelat Gestió needs a newer version of Envelat. Update Envelat to use it."
-msgstr "Envelat Gestió necessita una versió més nova de l’Envelat. Actualitzeu-lo per fer-la servir."
+msgstr ""
+"Envelat Gestió necessita una versió més nova de l’Envelat. Actualitzeu-lo "
+"per fer-la servir."
 
 #: includes/access.php:67
 #, php-format
@@ -85,6 +87,274 @@ msgstr ""
 #: includes/consent.php:44
 msgid "I want to be contacted about future projects."
 msgstr "Vull que em contacteu per a propers projectes."
+
+#: includes/dossier-admin.php:41 includes/dossier-admin.php:113
+msgid "To sort out"
+msgstr "Per resoldre"
+
+#: includes/dossier-admin.php:48 includes/dossier-admin.php:111
+msgid "Phase"
+msgstr "Fase"
+
+#: includes/dossier-admin.php:49 includes/dossier-admin.php:112
+msgid "Responsible"
+msgstr "Responsable"
+
+#: includes/dossier-admin.php:53
+msgid "Open the event in the agenda"
+msgstr "Obre l’esdeveniment a l’agenda"
+
+#: includes/dossier-admin.php:56 includes/dossier.php:13
+msgid "Proposal"
+msgstr "Proposta"
+
+#: includes/dossier-admin.php:57
+msgid "Who proposes it"
+msgstr "Qui ho proposa"
+
+#: includes/dossier-admin.php:58
+msgid "Expected attendees"
+msgstr "Assistents previstos"
+
+#: includes/dossier-admin.php:60
+msgid "Contact (name, phone, email)"
+msgstr "Contacte (nom, telèfon, correu)"
+
+#: includes/dossier-admin.php:61
+msgid "What it is"
+msgstr "Què és"
+
+#: includes/dossier-admin.php:63
+msgid "Dates and rooms"
+msgstr "Dates i sales"
+
+#: includes/dossier-admin.php:64
+msgid "Setting up from"
+msgstr "Muntatge des de"
+
+#: includes/dossier-admin.php:65
+msgid "Starts"
+msgstr "Comença"
+
+#: includes/dossier-admin.php:66
+msgid "Ends"
+msgstr "Acaba"
+
+#: includes/dossier-admin.php:67
+msgid "Taken down by"
+msgstr "Desmuntat abans de"
+
+#: includes/dossier-admin.php:68
+msgid "Provisional booking until"
+msgstr "Reserva provisional fins al"
+
+#: includes/dossier-admin.php:69
+msgid "Rooms (requested until the event is accepted)"
+msgstr "Sales (demanades fins que s’accepta l’esdeveniment)"
+
+#: includes/dossier-admin.php:76
+msgid "Decision"
+msgstr "Decisió"
+
+#: includes/dossier-admin.php:77
+msgid "In favour"
+msgstr "A favor"
+
+#: includes/dossier-admin.php:78
+msgid "Against"
+msgstr "En contra"
+
+#: includes/dossier-admin.php:79
+msgid "Reason for the decision or conditions"
+msgstr "Motiu de la decisió o condicions"
+
+#: includes/dossier-admin.php:81
+msgid "Tasks"
+msgstr "Tasques"
+
+#: includes/dossier-admin.php:85
+#, php-format
+msgid "Task %d"
+msgstr "Tasca %d"
+
+#: includes/dossier-admin.php:86
+msgid "Done"
+msgstr "Feta"
+
+#: includes/dossier-admin.php:87
+msgid "Task"
+msgstr "Tasca"
+
+#: includes/dossier-admin.php:88
+msgid "Who"
+msgstr "Qui"
+
+#: includes/dossier-admin.php:89
+msgid "By"
+msgstr "Abans del"
+
+#: includes/dossier-admin.php:94 includes/dossier.php:44
+#: includes/dossier.php:46
+msgid "Event file"
+msgstr "Expedient"
+
+#: includes/dossier-admin.php:110
+msgid "When"
+msgstr "Quan"
+
+#: includes/dossier-admin.php:144 includes/dossier-admin.php:167
+msgid "Room occupancy"
+msgstr "Ocupació d’espais"
+
+#: includes/dossier-admin.php:145
+msgid "Previous month"
+msgstr "Mes anterior"
+
+#: includes/dossier-admin.php:145
+msgid "Next month"
+msgstr "Mes següent"
+
+#: includes/dossier-admin.php:150
+msgid "Free all month."
+msgstr "Lliure tot el mes."
+
+#: includes/dossier-admin.php:153
+msgid "From"
+msgstr "Des de"
+
+#: includes/dossier-admin.php:153
+msgid "To"
+msgstr "Fins a"
+
+#: includes/dossier-admin.php:153
+msgid "What"
+msgstr "Què"
+
+#: includes/dossier-admin.php:159
+msgid "Overlaps"
+msgstr "Coincideix"
+
+#: includes/dossier.php:14
+msgid "Under discussion"
+msgstr "En valoració"
+
+#: includes/dossier.php:15
+msgid "Accepted"
+msgstr "Acceptat"
+
+#: includes/dossier.php:16
+msgid "Production"
+msgstr "Producció"
+
+#: includes/dossier.php:17
+msgid "Promotion"
+msgstr "Difusió"
+
+#: includes/dossier.php:18
+msgid "Event day"
+msgstr "Dia de l’esdeveniment"
+
+#: includes/dossier.php:19
+msgid "Evaluation"
+msgstr "Balanç"
+
+#: includes/dossier.php:20
+msgid "Closed"
+msgstr "Tancat"
+
+#: includes/dossier.php:21
+msgid "Postponed"
+msgstr "Ajornat"
+
+#: includes/dossier.php:22
+msgid "Rejected"
+msgstr "Rebutjat"
+
+#: includes/dossier.php:23
+msgid "Cancelled"
+msgstr "Cancel·lat"
+
+#: includes/dossier.php:43 includes/dossier.php:47
+msgid "Event files"
+msgstr "Expedients"
+
+#: includes/dossier.php:45
+msgid "New proposal"
+msgstr "Nova proposta"
+
+#: includes/dossier.php:48
+msgid "No event files yet."
+msgstr "Encara no hi ha cap expedient."
+
+#: includes/dossier.php:239
+msgid "Postponed: it needs a new date"
+msgstr "Ajornat: cal una data nova"
+
+#: includes/dossier.php:253
+#, php-format
+msgid "%1$s is also taken by \"%2$s\""
+msgstr "%1$s també la té «%2$s»"
+
+#: includes/dossier.php:258
+#, php-format
+msgid "The provisional booking expired on %s"
+msgstr "La reserva provisional va caducar el %s"
+
+#: includes/dossier.php:258
+#, php-format
+msgid "The provisional booking expires on %s"
+msgstr "La reserva provisional caduca el %s"
+
+#: includes/dossier.php:261
+msgid "No date"
+msgstr "Sense data"
+
+#: includes/dossier.php:263
+msgid "The date has passed without a decision"
+msgstr "La data ha passat sense cap decisió"
+
+#: includes/dossier.php:263
+msgid "Waiting for a decision"
+msgstr "Pendent de decisió"
+
+#: includes/dossier.php:268
+#, php-format
+msgid "%d task overdue"
+msgid_plural "%d tasks overdue"
+msgstr[0] "%d tasca endarrerida"
+msgstr[1] "%d tasques endarrerides"
+
+#: includes/dossier.php:271
+msgid "No room assigned"
+msgstr "Sense sala assignada"
+
+#: includes/dossier.php:278
+#, php-format
+msgid "%1$d expected for a capacity of %2$d"
+msgstr "%1$d persones previstes per a un aforament de %2$d"
+
+#: includes/dossier.php:283
+msgid "Nobody responsible"
+msgstr "Sense responsable"
+
+#: includes/import-nau.php:82 includes/import-nau.php:91
+msgid "Import management files"
+msgstr "Importa els expedients de gestió"
+
+#: includes/import-nau.php:93
+#, php-format
+msgid ""
+"%d files from the previous management tool are waiting. The originals are "
+"not changed. Make a backup first."
+msgstr "Hi ha %d expedients de l’eina de gestió anterior per importar. Els originals no es modifiquen. Feu abans una còpia de seguretat."
+
+#: includes/import-nau.php:96
+msgid "Import (up to 100 at a time)"
+msgstr "Importa (fins a 100 cada vegada)"
+
+#: includes/import-nau.php:102 includes/people-admin.php:179
+msgid "You are not allowed to do this."
+msgstr "No teniu permís per fer això."
 
 #: includes/people-admin.php:41
 #, php-format
@@ -220,10 +490,6 @@ msgstr "Enllaç personal"
 #: includes/people-admin.php:172
 msgid "Back to the list"
 msgstr "Torna a la llista"
-
-#: includes/people-admin.php:179
-msgid "You are not allowed to do this."
-msgstr "No teniu permís per fer això."
 
 #: includes/people-admin.php:211
 msgid "Link sent."
