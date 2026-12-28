@@ -1,0 +1,598 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Envelat 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 03:15+0100\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. translators: 1: codi de sis xifres, 2: entitat.
+#: includes/access.php:67
+#, php-format
+msgid "%1$s is your code for %2$s"
+msgstr "%1$s és el teu codi de %2$s"
+
+#: includes/access.php:68
+msgid "Type it in the page you have open."
+msgstr "Escriu-lo a la pàgina que tens oberta."
+
+#: includes/access.php:69
+msgid ""
+"It is valid for 10 minutes. If you did not ask for it, do nothing: without "
+"your email nobody can get in."
+msgstr ""
+"Val 10 minuts. Si no l'has demanat, no facis res: sense el teu correu ningú "
+"no pot entrar."
+
+#: includes/access.php:71
+msgid "Your code"
+msgstr "El teu codi"
+
+#: includes/brand.php:51
+msgid "orange,lighthouse,river,maple,anchor,comet,lemon,harbour,cedar,swallow,copper,meadow,pepper,lantern,almond,pebble,falcon,clover,ribbon,compass,honey,willow,saffron,kite,barley,coral,juniper,otter,quartz,thyme"
+msgstr "taronja,far,riu,auró,àncora,cometa,llimona,port,cedre,oreneta,coure,prat,pebre,fanal,ametlla,còdol,falcó,trèvol,cinta,brúixola,mel,salze,safrà,estel,ordi,corall,ginebre,llúdriga,quars,farigola"
+
+#. translators: %s: persona o entitat que l'ha de dir.
+#: includes/brand.php:65
+#, php-format
+msgid "%s must have told it to you. If it does not match, do not click."
+msgstr "%s te l'ha d'haver dit. Si no coincideix, no cliquis."
+
+#: includes/brand.php:66 includes/people-admin.php:63
+msgid "Our trust word"
+msgstr "La nostra contrasenya de confiança"
+
+#: includes/brand.php:90
+msgid "Privacy policy"
+msgstr "Política de privadesa"
+
+#: includes/brand.php:129 includes/portal.php:182
+msgid "Your details"
+msgstr "Les teves dades"
+
+#. translators: 1: nom de l'entitat, 2: correu de contacte.
+#: includes/consent.php:30
+#, php-format
+msgid ""
+"[Template, needs legal review]\n"
+"Controller: %1$s.\n"
+"Why: to organise the projects you take part in (contract or legitimate "
+"interest). Contacting you about future projects needs your consent.\n"
+"Who sees your data: the organising team. We do not sell it.\n"
+"How long: 12 months and 1 day after your last project, unless you agree to "
+"be contacted again. Acceptance records are kept 3 years.\n"
+"Your rights: access, correct, delete, object, restrict and take your data "
+"with you, and withdraw consent at any time: %2$s. You can also complain to "
+"the data protection authority."
+msgstr ""
+"[Plantilla, cal revisió legal]\n"
+"Responsable: %1$s.\n"
+"Per a què: organitzar els projectes on participes (contracte o interès "
+"legítim). Per contactar-te per a projectes futurs cal el teu consentiment.\n"
+"Qui veu les dades: l'equip que organitza. No les venem.\n"
+"Quant de temps: 12 mesos i 1 dia després del teu últim projecte, si no "
+"acceptes que et tornem a contactar. Els registres d'acceptació es guarden 3 "
+"anys.\n"
+"Els teus drets: accés, rectificació, supressió, oposició, limitació i "
+"portabilitat, i retirar el consentiment quan vulguis: %2$s. També pots "
+"reclamar davant l'autoritat de protecció de dades."
+
+#: includes/consent.php:44
+msgid "I want to be contacted about future projects."
+msgstr "Vull que em contacteu per a propers projectes."
+
+#. translators: 1: qui envia, 2: entitat.
+#: includes/people-admin.php:41
+#, php-format
+msgid "Sent by %1$s, from %2$s."
+msgstr "T'ho envia %1$s, de %2$s."
+
+#. translators: 1: activitat, 2: data.
+#: includes/people-admin.php:43
+#, php-format
+msgid "You get it because you take part in \"%1$s\", on %2$s."
+msgstr "El reps perquè participes a «%1$s», el %2$s."
+
+#. translators: %s: nom de la persona.
+#: includes/people-admin.php:45 includes/portal.php:205
+#, php-format
+msgid "Hello, %s"
+msgstr "Hola, %s"
+
+#: includes/people-admin.php:46
+msgid "Check your details and see how we use them. It takes two minutes."
+msgstr "Revisa les teves dades i mira com les fem servir. Són dos minuts."
+
+#: includes/people-admin.php:48
+msgid "Press the button below."
+msgstr "Prem el botó de sota."
+
+#: includes/people-admin.php:49
+msgid "On the page, ask for the code. It will arrive in a second email."
+msgstr "A la pàgina, demana el codi. T'arribarà en un segon correu."
+
+#: includes/people-admin.php:50
+msgid "Type the code and you are in."
+msgstr "Escriu el codi i ja hi ets."
+
+#. translators: %s: domini del web.
+#: includes/people-admin.php:53
+#, php-format
+msgid ""
+"The button takes you to %s. The link is only yours and works for 30 days. Do "
+"not forward it."
+msgstr ""
+"El botó porta a %s. L'enllaç és només teu i val 30 dies. No el reenviïs."
+
+#: includes/people-admin.php:54
+msgid "We will never ask you for passwords, card numbers or payments."
+msgstr "No et demanarem mai contrasenyes, targetes ni pagaments."
+
+#. translators: %s: telèfon.
+#: includes/people-admin.php:57
+#, php-format
+msgid "In doubt? Do not click: call us on %s, or reply to this email."
+msgstr "Tens dubtes? No cliquis: truca'ns al %s o respon aquest correu."
+
+#: includes/people-admin.php:58
+msgid "In doubt? Do not click: reply to this email and ask."
+msgstr "Tens dubtes? No cliquis: respon aquest correu i pregunta."
+
+#: includes/people-admin.php:61
+msgid "Check my details"
+msgstr "Revisa les meves dades"
+
+#. translators: 1: qui envia, 2: entitat, 3: activitat.
+#: includes/people-admin.php:66
+#, php-format
+msgid "%1$s (%2$s): check your details for \"%3$s\""
+msgstr "%1$s (%2$s): revisa les teves dades per a «%3$s»"
+
+#. translators: 1: qui envia, 2: entitat.
+#: includes/people-admin.php:68
+#, php-format
+msgid "%1$s (%2$s): check your details"
+msgstr "%1$s (%2$s): revisa les teves dades"
+
+#: includes/people-admin.php:109 includes/portal.php:213
+msgid "Name"
+msgstr "Nom"
+
+#: includes/people-admin.php:110 includes/people.php:131
+msgid "Kind"
+msgstr "Classe"
+
+#: includes/people-admin.php:111
+msgid "Status"
+msgstr "Estat"
+
+#: includes/people-admin.php:124
+msgid "Pending"
+msgstr "Pendent"
+
+#: includes/people-admin.php:125
+msgid "Validated"
+msgstr "Validat"
+
+#: includes/people-admin.php:126
+msgid "Consent withdrawn"
+msgstr "Consentiment retirat"
+
+#. translators: %s: adreça proposada.
+#: includes/people-admin.php:132
+#, php-format
+msgid "Proposes the email %s"
+msgstr "Proposa el correu %s"
+
+#: includes/people-admin.php:135
+msgid "Deletion requested"
+msgstr "Demana l'esborrat"
+
+#: includes/people-admin.php:146
+msgid "Email the link"
+msgstr "Envia l'enllaç per correu"
+
+#: includes/people-admin.php:147
+msgid "Get the link"
+msgstr "Obtén l'enllaç"
+
+#: includes/people-admin.php:148
+msgid "Revoke link"
+msgstr "Revoca l'enllaç"
+
+#: includes/people-admin.php:149
+msgid "Export data"
+msgstr "Exporta les dades"
+
+#: includes/people-admin.php:150
+msgid "Erase"
+msgstr "Esborra"
+
+#: includes/people-admin.php:154
+msgid "Erase this person for good?"
+msgstr "Segur que voleu esborrar aquesta persona?"
+
+#: includes/people-admin.php:166
+msgid "Personal link, valid for 30 days. The previous one no longer works."
+msgstr "Enllaç personal, vàlid 30 dies. L'anterior ja no funciona."
+
+#: includes/people-admin.php:166
+msgid "Personal link"
+msgstr "Enllaç personal"
+
+#: includes/people-admin.php:172
+msgid "Back to the list"
+msgstr "Torna a la llista"
+
+#: includes/people-admin.php:179
+msgid "You are not allowed to do this."
+msgstr "No teniu permís per fer això."
+
+#: includes/people-admin.php:211
+msgid "Link sent."
+msgstr "Enllaç enviat."
+
+#: includes/people-admin.php:212
+msgid ""
+"The link could not be sent. Check the email address and that the site can "
+"send mail."
+msgstr ""
+"No s'ha pogut enviar l'enllaç. Comproveu l'adreça i que el web pugui enviar "
+"correu."
+
+#: includes/people-admin.php:213
+msgid "Link revoked."
+msgstr "Enllaç revocat."
+
+#: includes/people-admin.php:214
+msgid ""
+"Before sending links, fill in the organisation name, contact email and phone "
+"in Events, Settings."
+msgstr ""
+"Abans d'enviar enllaços, ompliu el nom de l'entitat, el correu i el telèfon "
+"de contacte a Activitats, Ajustos."
+
+#: includes/people-admin.php:215
+msgid "Person erased. Acceptance records are kept."
+msgstr "Persona esborrada. Els registres d'acceptació es conserven."
+
+#: includes/people.php:13
+msgid "Supplier"
+msgstr "Proveïdor"
+
+#: includes/people.php:14
+msgid "Client"
+msgstr "Client"
+
+#: includes/people.php:15
+msgid "Collaborator"
+msgstr "Col·laboració"
+
+#: includes/people.php:16
+msgid "Team"
+msgstr "Equip"
+
+#: includes/people.php:29 includes/people.php:170
+msgid "People"
+msgstr "Persones"
+
+#: includes/people.php:30
+msgid "Person"
+msgstr "Persona"
+
+#: includes/people.php:31
+msgid "Add New Person"
+msgstr "Afegeix una persona"
+
+#: includes/people.php:32
+msgid "Edit Person"
+msgstr "Edita la persona"
+
+#: includes/people.php:33 includes/people.php:152
+msgid "No people found."
+msgstr "No s'ha trobat cap persona."
+
+#: includes/people.php:123 includes/portal.php:214
+msgid "Email"
+msgstr "Correu"
+
+#: includes/people.php:124 includes/portal.php:215
+msgid "Phone"
+msgstr "Telèfon"
+
+#: includes/people.php:134
+msgid "Trust word:"
+msgstr "Contrasenya de confiança:"
+
+#: includes/people.php:134
+msgid "Tell it to them by phone or in person before sending the link."
+msgstr "Digueu-la per telèfon o en persona abans d'enviar l'enllaç."
+
+#: includes/people.php:136
+msgid "Keep only what you need. Do not write health data here."
+msgstr "Guardeu només el que necessiteu. No hi escriviu dades de salut."
+
+#: includes/people.php:168
+msgid "Contact details"
+msgstr "Dades de contacte"
+
+#: includes/portal.php:36 includes/portal.php:61 includes/portal.php:149
+msgid "This could not be done. Open your link again."
+msgstr "No s'ha pogut fer. Torna a obrir el teu enllaç."
+
+#: includes/portal.php:41
+msgid ""
+"The code could not be sent. Wait a minute and try again, or contact the "
+"organisation."
+msgstr ""
+"No s'ha pogut enviar el codi. Espera un minut i torna-ho a provar, o "
+"contacta amb l'entitat."
+
+#: includes/portal.php:44
+msgid "We have sent you a code."
+msgstr "T'hem enviat un codi."
+
+#: includes/portal.php:49 includes/portal.php:118
+msgid "Wrong or expired code."
+msgstr "Codi incorrecte o caducat."
+
+#: includes/portal.php:54
+msgid "Your session has ended. Ask for a new code."
+msgstr "La sessió s'ha acabat. Demana un codi nou."
+
+#: includes/portal.php:64
+msgid "The texts have changed while the page was open. Read them again."
+msgstr ""
+"Els textos han canviat mentre tenies la pàgina oberta. Torna-los a llegir."
+
+#: includes/portal.php:69
+msgid "To continue you have to accept the conditions."
+msgstr "Per continuar cal que acceptis les condicions."
+
+#: includes/portal.php:100
+msgid "It could not be saved. Try again."
+msgstr "No s'ha pogut desar. Torna-ho a provar."
+
+#: includes/portal.php:106
+msgid "Saved. The organisation will check your email address before using it."
+msgstr "Desat. L'entitat comprovarà la teva adreça abans de fer-la servir."
+
+#: includes/portal.php:110
+msgid ""
+"Saved. To change your email, type the code we have sent to the new address."
+msgstr ""
+"Desat. Per canviar el correu, escriu el codi que hem enviat a l'adreça nova."
+
+#: includes/portal.php:113
+msgid "Saved. Thank you."
+msgstr "Desat. Gràcies."
+
+#: includes/portal.php:124
+msgid ""
+"The email address of your details has been changed. If it was not you, "
+"contact the organisation."
+msgstr ""
+"S'ha canviat el correu de les teves dades. Si no has estat tu, contacta amb "
+"l'entitat."
+
+#: includes/portal.php:125
+msgid "Your email address was changed"
+msgstr "S'ha canviat la teva adreça de correu"
+
+#: includes/portal.php:127
+msgid "Email changed."
+msgstr "Correu canviat."
+
+#: includes/portal.php:131
+msgid "Your consent has been withdrawn."
+msgstr "Has retirat el consentiment."
+
+#: includes/portal.php:135 includes/portal.php:140
+msgid "Your request has been sent. You will get an answer within one month."
+msgstr "Hem enviat la teva petició. Rebràs resposta en un mes com a màxim."
+
+#. translators: %s: nom de la persona.
+#: includes/portal.php:139
+msgid "Request to delete personal data"
+msgstr "Petició d'esborrat de dades personals"
+
+#: includes/portal.php:139
+#, php-format
+msgid "%s asks you to delete their data. You have one month to answer."
+msgstr "%s demana que esborreu les seves dades. Teniu un mes per respondre."
+
+#: includes/portal.php:145
+msgid "Ask the organisation for a copy of your data."
+msgstr "Demana a l'entitat una còpia de les teves dades."
+
+#: includes/portal.php:160
+msgid "This is what you have confirmed:"
+msgstr "Això és el que has confirmat:"
+
+#: includes/portal.php:164
+msgid "Yes"
+msgstr "Sí"
+
+#: includes/portal.php:164
+msgid "No"
+msgstr "No"
+
+#: includes/portal.php:166
+msgid "Copy of what you accepted"
+msgstr "Còpia del que has acceptat"
+
+#: includes/portal.php:186
+msgid ""
+"This link is not valid or has expired. Ask the organisation for a new one."
+msgstr ""
+"Aquest enllaç no és vàlid o ha caducat. Demana'n un de nou a l'entitat."
+
+#: includes/portal.php:192
+msgid "6-digit code"
+msgstr "Codi de 6 xifres"
+
+#. translators: %s: adreça amagada.
+#: includes/portal.php:196
+#, php-format
+msgid "We will send it to %s"
+msgstr "L'enviarem a %s"
+
+#: includes/portal.php:197
+msgid "Hello"
+msgstr "Hola"
+
+#: includes/portal.php:199
+msgid "Ask for the code"
+msgstr "Demana el codi"
+
+#: includes/portal.php:200
+msgid "Send me the code"
+msgstr "Envia'm el codi"
+
+#: includes/portal.php:200
+msgid "Type it here"
+msgstr "Escriu-lo aquí"
+
+#: includes/portal.php:201
+msgid "Enter"
+msgstr "Entra"
+
+#: includes/portal.php:209
+msgid "Confirm the new email"
+msgstr "Confirma el correu nou"
+
+#: includes/portal.php:212
+msgid "1. Your details"
+msgstr "1. Les teves dades"
+
+#: includes/portal.php:219
+msgid "2. Your projects"
+msgstr "2. Els teus projectes"
+
+#: includes/portal.php:225
+msgid "None for now."
+msgstr "De moment, cap."
+
+#: includes/portal.php:229
+msgid "3. What we do with your data"
+msgstr "3. Què fem amb les teves dades"
+
+#: includes/portal.php:229 includes/settings.php:69
+msgid "Privacy information"
+msgstr "Informació de privacitat"
+
+#. translators: %s: nom de l'activitat.
+#: includes/portal.php:237
+#, php-format
+msgid "I have read and accept the conditions of \"%s\""
+msgstr "He llegit i accepto les condicions de «%s»"
+
+#: includes/portal.php:242
+msgid "4. Conditions"
+msgstr "4. Condicions"
+
+#: includes/portal.php:247
+msgid "5. Later (optional)"
+msgstr "5. Més endavant (opcional)"
+
+#: includes/portal.php:248
+msgid "Save and confirm"
+msgstr "Desa i confirma"
+
+#: includes/portal.php:250
+msgid "6. Your rights"
+msgstr "6. Els teus drets"
+
+#: includes/portal.php:251
+msgid "Download my data"
+msgstr "Baixa les meves dades"
+
+#: includes/portal.php:252
+msgid "Withdraw consent"
+msgstr "Retira el consentiment"
+
+#: includes/portal.php:253
+msgid "Ask for my data to be deleted"
+msgstr "Demana que les esborrin"
+
+#: includes/privacy.php:152
+msgid "Acceptance records are kept for 3 years to defend legal claims."
+msgstr ""
+"Els registres d'acceptació es guarden 3 anys per a la defensa de "
+"reclamacions."
+
+#: includes/privacy.php:184
+msgid ""
+"Envelat stores the contact details of the people who work on your events, "
+"their acceptance records and, if you import from The Events Calendar, "
+"organiser names inside the event text. External videos load only when "
+"clicked. If the weather block is on, the venue coordinates are sent to Open-"
+"Meteo."
+msgstr ""
+"Envelat guarda les dades de contacte de les persones que treballen en les "
+"vostres activitats, els seus registres d'acceptació i, si importeu des de "
+"The Events Calendar, els noms dels organitzadors dins del text. Els vídeos "
+"externs només es carreguen en clicar. Si el bloc del temps és actiu, les "
+"coordenades de l'espai s'envien a Open-Meteo."
+
+#: includes/settings.php:67
+msgid "Personal data texts"
+msgstr "Textos de dades personals"
+
+#: includes/settings.php:67
+msgid ""
+"Shown to each person before they accept. Have them reviewed by your legal "
+"adviser. Empty uses the template."
+msgstr ""
+"Es mostren a cada persona abans que accepti. Feu-los revisar per qui us "
+"assessora. Si els deixeu buits, s'usa la plantilla."
+
+#: includes/settings.php:70
+msgid "Conditions for projects (optional)"
+msgstr "Condicions dels projectes (opcional)"
+
+#: includes/settings.php:71
+msgid "Sentence for the future contact checkbox"
+msgstr "Frase de la casella de contacte futur"
+
+#: includes/settings.php:78
+msgid "Look of emails and personal page"
+msgstr "Aspecte dels correus i de la pàgina personal"
+
+#: includes/settings.php:79
+msgid "Logo (PNG, JPG or WebP)"
+msgstr "Logotip (PNG, JPG o WebP)"
+
+#: includes/settings.php:81
+msgid "Remove the logo"
+msgstr "Treu el logotip"
+
+#: includes/settings.php:83
+msgid "Brand colour"
+msgstr "Color de la marca"
+
+#: includes/settings.php:86
+msgid "Profile"
+msgstr "Perfil"
+
+#: includes/settings.php:89
+msgid "Light header"
+msgstr "Capçalera clara"
+
+#: includes/settings.php:90
+msgid "Dark header"
+msgstr "Capçalera fosca"
+
+#: includes/settings.php:95
+msgid ""
+"Use a trust word for each person. Tell it to them before sending the link."
+msgstr ""
+"Fes servir una contrasenya de confiança per persona. Digueu-la abans "
+"d'enviar l'enllaç."
+
+#: includes/settings.php:97
+msgid "Delete people and acceptance records when Envelat Gestió is deleted."
+msgstr "Esborra les persones i els registres d’acceptació quan s’esborri Envelat Gestió."

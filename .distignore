@@ -1,0 +1,8 @@
+.gitignore
+.distignore
+.superpowers
+.tgb
+tests
+.git
+.DS_Store
+README.md

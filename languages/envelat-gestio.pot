@@ -1,0 +1,570 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the envelat-gestio package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: envelat-gestio\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 03:15+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. translators: 1: codi de sis xifres, 2: entitat.
+#: includes/access.php:67
+#, php-format
+msgid "%1$s is your code for %2$s"
+msgstr ""
+
+#: includes/access.php:68
+msgid "Type it in the page you have open."
+msgstr ""
+
+#: includes/access.php:69
+msgid ""
+"It is valid for 10 minutes. If you did not ask for it, do nothing: without "
+"your email nobody can get in."
+msgstr ""
+
+#: includes/access.php:71
+msgid "Your code"
+msgstr ""
+
+#: includes/brand.php:51
+msgid "orange,lighthouse,river,maple,anchor,comet,lemon,harbour,cedar,swallow,copper,meadow,pepper,lantern,almond,pebble,falcon,clover,ribbon,compass,honey,willow,saffron,kite,barley,coral,juniper,otter,quartz,thyme"
+msgstr ""
+
+#. translators: %s: persona o entitat que l'ha de dir.
+#: includes/brand.php:65
+#, php-format
+msgid "%s must have told it to you. If it does not match, do not click."
+msgstr ""
+
+#: includes/brand.php:66 includes/people-admin.php:63
+msgid "Our trust word"
+msgstr ""
+
+#: includes/brand.php:90
+msgid "Privacy policy"
+msgstr ""
+
+#: includes/brand.php:129 includes/portal.php:182
+msgid "Your details"
+msgstr ""
+
+#. translators: 1: nom de l'entitat, 2: correu de contacte.
+#: includes/consent.php:30
+#, php-format
+msgid ""
+"[Template, needs legal review]\n"
+"Controller: %1$s.\n"
+"Why: to organise the projects you take part in (contract or legitimate "
+"interest). Contacting you about future projects needs your consent.\n"
+"Who sees your data: the organising team. We do not sell it.\n"
+"How long: 12 months and 1 day after your last project, unless you agree to "
+"be contacted again. Acceptance records are kept 3 years.\n"
+"Your rights: access, correct, delete, object, restrict and take your data "
+"with you, and withdraw consent at any time: %2$s. You can also complain to "
+"the data protection authority."
+msgstr ""
+
+#: includes/consent.php:44
+msgid "I want to be contacted about future projects."
+msgstr ""
+
+#. translators: 1: qui envia, 2: entitat.
+#: includes/people-admin.php:41
+#, php-format
+msgid "Sent by %1$s, from %2$s."
+msgstr ""
+
+#. translators: 1: activitat, 2: data.
+#: includes/people-admin.php:43
+#, php-format
+msgid "You get it because you take part in \"%1$s\", on %2$s."
+msgstr ""
+
+#. translators: %s: nom de la persona.
+#: includes/people-admin.php:45 includes/portal.php:205
+#, php-format
+msgid "Hello, %s"
+msgstr ""
+
+#: includes/people-admin.php:46
+msgid "Check your details and see how we use them. It takes two minutes."
+msgstr ""
+
+#: includes/people-admin.php:48
+msgid "Press the button below."
+msgstr ""
+
+#: includes/people-admin.php:49
+msgid "On the page, ask for the code. It will arrive in a second email."
+msgstr ""
+
+#: includes/people-admin.php:50
+msgid "Type the code and you are in."
+msgstr ""
+
+#. translators: %s: domini del web.
+#: includes/people-admin.php:53
+#, php-format
+msgid ""
+"The button takes you to %s. The link is only yours and works for 30 days. Do "
+"not forward it."
+msgstr ""
+
+#: includes/people-admin.php:54
+msgid "We will never ask you for passwords, card numbers or payments."
+msgstr ""
+
+#. translators: %s: telèfon.
+#: includes/people-admin.php:57
+#, php-format
+msgid "In doubt? Do not click: call us on %s, or reply to this email."
+msgstr ""
+
+#: includes/people-admin.php:58
+msgid "In doubt? Do not click: reply to this email and ask."
+msgstr ""
+
+#: includes/people-admin.php:61
+msgid "Check my details"
+msgstr ""
+
+#. translators: 1: qui envia, 2: entitat, 3: activitat.
+#: includes/people-admin.php:66
+#, php-format
+msgid "%1$s (%2$s): check your details for \"%3$s\""
+msgstr ""
+
+#. translators: 1: qui envia, 2: entitat.
+#: includes/people-admin.php:68
+#, php-format
+msgid "%1$s (%2$s): check your details"
+msgstr ""
+
+#: includes/people-admin.php:109 includes/portal.php:213
+msgid "Name"
+msgstr ""
+
+#: includes/people-admin.php:110 includes/people.php:131
+msgid "Kind"
+msgstr ""
+
+#: includes/people-admin.php:111
+msgid "Status"
+msgstr ""
+
+#: includes/people-admin.php:124
+msgid "Pending"
+msgstr ""
+
+#: includes/people-admin.php:125
+msgid "Validated"
+msgstr ""
+
+#: includes/people-admin.php:126
+msgid "Consent withdrawn"
+msgstr ""
+
+#. translators: %s: adreça proposada.
+#: includes/people-admin.php:132
+#, php-format
+msgid "Proposes the email %s"
+msgstr ""
+
+#: includes/people-admin.php:135
+msgid "Deletion requested"
+msgstr ""
+
+#: includes/people-admin.php:146
+msgid "Email the link"
+msgstr ""
+
+#: includes/people-admin.php:147
+msgid "Get the link"
+msgstr ""
+
+#: includes/people-admin.php:148
+msgid "Revoke link"
+msgstr ""
+
+#: includes/people-admin.php:149
+msgid "Export data"
+msgstr ""
+
+#: includes/people-admin.php:150
+msgid "Erase"
+msgstr ""
+
+#: includes/people-admin.php:154
+msgid "Erase this person for good?"
+msgstr ""
+
+#: includes/people-admin.php:166
+msgid "Personal link, valid for 30 days. The previous one no longer works."
+msgstr ""
+
+#: includes/people-admin.php:166
+msgid "Personal link"
+msgstr ""
+
+#: includes/people-admin.php:172
+msgid "Back to the list"
+msgstr ""
+
+#: includes/people-admin.php:179
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/people-admin.php:211
+msgid "Link sent."
+msgstr ""
+
+#: includes/people-admin.php:212
+msgid ""
+"The link could not be sent. Check the email address and that the site can "
+"send mail."
+msgstr ""
+
+#: includes/people-admin.php:213
+msgid "Link revoked."
+msgstr ""
+
+#: includes/people-admin.php:214
+msgid ""
+"Before sending links, fill in the organisation name, contact email and phone "
+"in Events, Settings."
+msgstr ""
+
+#: includes/people-admin.php:215
+msgid "Person erased. Acceptance records are kept."
+msgstr ""
+
+#: includes/people.php:13
+msgid "Supplier"
+msgstr ""
+
+#: includes/people.php:14
+msgid "Client"
+msgstr ""
+
+#: includes/people.php:15
+msgid "Collaborator"
+msgstr ""
+
+#: includes/people.php:16
+msgid "Team"
+msgstr ""
+
+#: includes/people.php:29 includes/people.php:170
+msgid "People"
+msgstr ""
+
+#: includes/people.php:30
+msgid "Person"
+msgstr ""
+
+#: includes/people.php:31
+msgid "Add New Person"
+msgstr ""
+
+#: includes/people.php:32
+msgid "Edit Person"
+msgstr ""
+
+#: includes/people.php:33 includes/people.php:152
+msgid "No people found."
+msgstr ""
+
+#: includes/people.php:123 includes/portal.php:214
+msgid "Email"
+msgstr ""
+
+#: includes/people.php:124 includes/portal.php:215
+msgid "Phone"
+msgstr ""
+
+#: includes/people.php:134
+msgid "Trust word:"
+msgstr ""
+
+#: includes/people.php:134
+msgid "Tell it to them by phone or in person before sending the link."
+msgstr ""
+
+#: includes/people.php:136
+msgid "Keep only what you need. Do not write health data here."
+msgstr ""
+
+#: includes/people.php:168
+msgid "Contact details"
+msgstr ""
+
+#: includes/portal.php:36 includes/portal.php:61 includes/portal.php:149
+msgid "This could not be done. Open your link again."
+msgstr ""
+
+#: includes/portal.php:41
+msgid ""
+"The code could not be sent. Wait a minute and try again, or contact the "
+"organisation."
+msgstr ""
+
+#: includes/portal.php:44
+msgid "We have sent you a code."
+msgstr ""
+
+#: includes/portal.php:49 includes/portal.php:118
+msgid "Wrong or expired code."
+msgstr ""
+
+#: includes/portal.php:54
+msgid "Your session has ended. Ask for a new code."
+msgstr ""
+
+#: includes/portal.php:64
+msgid "The texts have changed while the page was open. Read them again."
+msgstr ""
+
+#: includes/portal.php:69
+msgid "To continue you have to accept the conditions."
+msgstr ""
+
+#: includes/portal.php:100
+msgid "It could not be saved. Try again."
+msgstr ""
+
+#: includes/portal.php:106
+msgid "Saved. The organisation will check your email address before using it."
+msgstr ""
+
+#: includes/portal.php:110
+msgid ""
+"Saved. To change your email, type the code we have sent to the new address."
+msgstr ""
+
+#: includes/portal.php:113
+msgid "Saved. Thank you."
+msgstr ""
+
+#: includes/portal.php:124
+msgid ""
+"The email address of your details has been changed. If it was not you, "
+"contact the organisation."
+msgstr ""
+
+#: includes/portal.php:125
+msgid "Your email address was changed"
+msgstr ""
+
+#: includes/portal.php:127
+msgid "Email changed."
+msgstr ""
+
+#: includes/portal.php:131
+msgid "Your consent has been withdrawn."
+msgstr ""
+
+#: includes/portal.php:135 includes/portal.php:140
+msgid "Your request has been sent. You will get an answer within one month."
+msgstr ""
+
+#. translators: %s: nom de la persona.
+#: includes/portal.php:139
+msgid "Request to delete personal data"
+msgstr ""
+
+#: includes/portal.php:139
+#, php-format
+msgid "%s asks you to delete their data. You have one month to answer."
+msgstr ""
+
+#: includes/portal.php:145
+msgid "Ask the organisation for a copy of your data."
+msgstr ""
+
+#: includes/portal.php:160
+msgid "This is what you have confirmed:"
+msgstr ""
+
+#: includes/portal.php:164
+msgid "Yes"
+msgstr ""
+
+#: includes/portal.php:164
+msgid "No"
+msgstr ""
+
+#: includes/portal.php:166
+msgid "Copy of what you accepted"
+msgstr ""
+
+#: includes/portal.php:186
+msgid ""
+"This link is not valid or has expired. Ask the organisation for a new one."
+msgstr ""
+
+#: includes/portal.php:192
+msgid "6-digit code"
+msgstr ""
+
+#. translators: %s: adreça amagada.
+#: includes/portal.php:196
+#, php-format
+msgid "We will send it to %s"
+msgstr ""
+
+#: includes/portal.php:197
+msgid "Hello"
+msgstr ""
+
+#: includes/portal.php:199
+msgid "Ask for the code"
+msgstr ""
+
+#: includes/portal.php:200
+msgid "Send me the code"
+msgstr ""
+
+#: includes/portal.php:200
+msgid "Type it here"
+msgstr ""
+
+#: includes/portal.php:201
+msgid "Enter"
+msgstr ""
+
+#: includes/portal.php:209
+msgid "Confirm the new email"
+msgstr ""
+
+#: includes/portal.php:212
+msgid "1. Your details"
+msgstr ""
+
+#: includes/portal.php:219
+msgid "2. Your projects"
+msgstr ""
+
+#: includes/portal.php:225
+msgid "None for now."
+msgstr ""
+
+#: includes/portal.php:229
+msgid "3. What we do with your data"
+msgstr ""
+
+#: includes/portal.php:229 includes/settings.php:69
+msgid "Privacy information"
+msgstr ""
+
+#. translators: %s: nom de l'activitat.
+#: includes/portal.php:237
+#, php-format
+msgid "I have read and accept the conditions of \"%s\""
+msgstr ""
+
+#: includes/portal.php:242
+msgid "4. Conditions"
+msgstr ""
+
+#: includes/portal.php:247
+msgid "5. Later (optional)"
+msgstr ""
+
+#: includes/portal.php:248
+msgid "Save and confirm"
+msgstr ""
+
+#: includes/portal.php:250
+msgid "6. Your rights"
+msgstr ""
+
+#: includes/portal.php:251
+msgid "Download my data"
+msgstr ""
+
+#: includes/portal.php:252
+msgid "Withdraw consent"
+msgstr ""
+
+#: includes/portal.php:253
+msgid "Ask for my data to be deleted"
+msgstr ""
+
+#: includes/privacy.php:152
+msgid "Acceptance records are kept for 3 years to defend legal claims."
+msgstr ""
+
+#: includes/privacy.php:184
+msgid ""
+"Envelat stores the contact details of the people who work on your events, "
+"their acceptance records and, if you import from The Events Calendar, "
+"organiser names inside the event text. External videos load only when "
+"clicked. If the weather block is on, the venue coordinates are sent to Open-"
+"Meteo."
+msgstr ""
+
+#: includes/settings.php:67
+msgid "Personal data texts"
+msgstr ""
+
+#: includes/settings.php:67
+msgid ""
+"Shown to each person before they accept. Have them reviewed by your legal "
+"adviser. Empty uses the template."
+msgstr ""
+
+#: includes/settings.php:70
+msgid "Conditions for projects (optional)"
+msgstr ""
+
+#: includes/settings.php:71
+msgid "Sentence for the future contact checkbox"
+msgstr ""
+
+#: includes/settings.php:78
+msgid "Look of emails and personal page"
+msgstr ""
+
+#: includes/settings.php:79
+msgid "Logo (PNG, JPG or WebP)"
+msgstr ""
+
+#: includes/settings.php:81
+msgid "Remove the logo"
+msgstr ""
+
+#: includes/settings.php:83
+msgid "Brand colour"
+msgstr ""
+
+#: includes/settings.php:86
+msgid "Profile"
+msgstr ""
+
+#: includes/settings.php:89
+msgid "Light header"
+msgstr ""
+
+#: includes/settings.php:90
+msgid "Dark header"
+msgstr ""
+
+#: includes/settings.php:95
+msgid ""
+"Use a trust word for each person. Tell it to them before sending the link."
+msgstr ""
+
+#: includes/settings.php:97
+msgid "Delete people and acceptance records when Envelat Gestió is deleted."
+msgstr ""

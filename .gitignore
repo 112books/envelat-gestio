@@ -1,0 +1,6 @@
+tests/phpunit.phar
+.superpowers/
+
+# tgb — estat local, no es versiona
+.tgb/
+tests/.phpunit.result.cache

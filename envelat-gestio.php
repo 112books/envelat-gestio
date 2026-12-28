@@ -1,0 +1,41 @@
+<?php
+/**
+ * Plugin Name:       Envelat Gestió
+ * Description:       People, acceptance records and a personal page for the organisations that manage their events with Envelat.
+ * Version:           1.0.0
+ * Requires at least: 6.5
+ * Requires PHP:      8.1
+ * Requires Plugins:  envelat
+ * Author:            LinuxBCN.com
+ * Author URI:        https://linuxbcn.com
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       envelat-gestio
+ * Domain Path:       /languages
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'ENVELAT_GESTIO_VERSION', '1.0.0' );
+define( 'ENVELAT_GESTIO_FILE', __FILE__ );
+define( 'ENVELAT_GESTIO_DIR', plugin_dir_path( __FILE__ ) );
+
+/** Es carrega quan totes les extensions hi són: WordPress llegeix aquesta abans que "envelat". */
+function envelat_gestio_load(): void {
+	if ( ! function_exists( 'envelat_setting' ) ) {
+		return;
+	}
+	foreach ( array( 'people', 'access', 'consent', 'people-admin', 'privacy', 'portal', 'brand', 'settings' ) as $file ) {
+		require_once ENVELAT_GESTIO_DIR . "includes/$file.php";
+	}
+	do_action( 'envelat_gestio_loaded' );
+}
+add_action( 'plugins_loaded', 'envelat_gestio_load' );
+
+add_action(
+	'init',
+	static function () {
+		load_plugin_textdomain( 'envelat-gestio', false, dirname( plugin_basename( ENVELAT_GESTIO_FILE ) ) . '/languages' );
+	},
+	1
+);

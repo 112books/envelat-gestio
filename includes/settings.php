@@ -1,0 +1,99 @@
+<?php
+/**
+ * Ajustos de la gestió, dins de la pàgina d'ajustos d'Envelat.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/** El logotip pujat (id), 0 si s'ha demanat treure'l, o null si no canvia. Només imatges; SVG no. */
+function envelat_upload_logo(): ?int {
+	// phpcs:disable WordPress.Security.NonceVerification -- ja comprovat per qui la crida.
+	if ( ! empty( $_POST['envelat_remove_logo'] ) ) {
+		return 0;
+	}
+	if ( empty( $_FILES['envelat_logo']['name'] ) || ! current_user_can( 'upload_files' ) ) {
+		return null;
+	}
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	$id = media_handle_upload(
+		'envelat_logo',
+		0,
+		array(),
+		array(
+			'test_form' => false,
+			'mimes'     => array(
+				'png'      => 'image/png',
+				'jpg|jpeg' => 'image/jpeg',
+				'gif'      => 'image/gif',
+				'webp'     => 'image/webp',
+			),
+		)
+	);
+	// phpcs:enable
+	return is_wp_error( $id ) ? null : (int) $id;
+}
+
+function envelat_gestio_apply_settings( array $settings, array $input ): array {
+	foreach ( array( 'text_privacy', 'text_terms', 'text_contact' ) as $key ) {
+		if ( isset( $input[ $key ] ) ) {
+			$settings[ $key ] = sanitize_textarea_field( $input[ $key ] );
+		}
+	}
+	if ( isset( $input['brand_color'] ) ) {
+		$settings['brand_color'] = (string) sanitize_hex_color( $input['brand_color'] );
+	}
+	if ( isset( $input['brand_theme'] ) ) {
+		$settings['brand_theme'] = 'dark' === $input['brand_theme'] ? 'dark' : 'light';
+	}
+	$logo = envelat_upload_logo();
+	if ( null !== $logo ) {
+		$input['brand_logo'] = $logo;
+	}
+	if ( isset( $input['brand_logo'] ) ) {
+		$settings['brand_logo'] = absint( $input['brand_logo'] );
+	}
+	// Són caselles: si no arriben, és que estan desmarcades.
+	$settings['trust_words']        = ! empty( $input['trust_words'] );
+	$settings['delete_people_data'] = ! empty( $input['delete_people_data'] );
+	// Opció a part: en desinstal·lar l'agenda s'esborren les seves, i aquesta s'ha de conservar.
+	update_option( 'envelatgestio_delete', $settings['delete_people_data'] );
+	return $settings;
+}
+add_filter( 'envelat_apply_settings', 'envelat_gestio_apply_settings', 10, 2 );
+
+function envelat_gestio_settings_sections(): void {
+	echo '<h2>' . esc_html__( 'Personal data texts', 'envelat-gestio' ) . '</h2><p>' . esc_html__( 'Shown to each person before they accept. Have them reviewed by your legal adviser. Empty uses the template.', 'envelat-gestio' ) . '</p>';
+	$texts = array(
+		'text_privacy' => __( 'Privacy information', 'envelat-gestio' ),
+		'text_terms'   => __( 'Conditions for projects (optional)', 'envelat-gestio' ),
+		'text_contact' => __( 'Sentence for the future contact checkbox', 'envelat-gestio' ),
+	);
+	foreach ( $texts as $key => $label ) {
+		printf( '<p><label for="envelat-%1$s">%2$s</label><br><textarea id="envelat-%1$s" name="envelat[%1$s]" rows="%3$d" class="large-text">%4$s</textarea></p>', esc_attr( $key ), esc_html( $label ), 'text_contact' === $key ? 2 : 6, esc_textarea( (string) envelat_setting( $key ) ) );
+	}
+
+	$brand = envelat_brand();
+	echo '<h2>' . esc_html__( 'Look of emails and personal page', 'envelat-gestio' ) . '</h2>';
+	echo '<p><label for="envelat-logo">' . esc_html__( 'Logo (PNG, JPG or WebP)', 'envelat-gestio' ) . '</label><br><input type="file" id="envelat-logo" name="envelat_logo" accept="image/png,image/jpeg,image/gif,image/webp"></p>';
+	if ( $brand['logo'] ) {
+		echo '<p><img src="' . esc_url( $brand['logo'] ) . '" alt="" style="max-height:60px;background:#ddd;padding:4px"><br><label><input type="checkbox" name="envelat_remove_logo" value="1"> ' . esc_html__( 'Remove the logo', 'envelat-gestio' ) . '</label></p>';
+	}
+	echo '<p><label for="envelat-brand_color">' . esc_html__( 'Brand colour', 'envelat-gestio' ) . '</label><br><input type="color" id="envelat-brand_color" name="envelat[brand_color]" value="' . esc_attr( $brand['color'] ) . '"></p>';
+	echo '<p>';
+	envelat_select(
+		__( 'Profile', 'envelat-gestio' ),
+		'envelat[brand_theme]',
+		array(
+			'light' => __( 'Light header', 'envelat-gestio' ),
+			'dark'  => __( 'Dark header', 'envelat-gestio' ),
+		),
+		$brand['theme']
+	);
+	echo '</p>';
+	envelat_check( 'trust_words', __( 'Use a trust word for each person. Tell it to them before sending the link.', 'envelat-gestio' ) );
+
+	envelat_check( 'delete_people_data', __( 'Delete people and acceptance records when Envelat Gestió is deleted.', 'envelat-gestio' ) );
+}
+add_action( 'envelat_settings_sections', 'envelat_gestio_settings_sections' );
