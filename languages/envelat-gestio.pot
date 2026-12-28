@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat-gestio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 03:15+0100\n"
+"POT-Creation-Date: 2026-12-28 13:45+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,7 +17,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#. translators: 1: codi de sis xifres, 2: entitat.
+#: envelat-gestio.php:25
+msgid ""
+"Envelat Gestió needs a newer version of Envelat. Update Envelat to use it."
+msgstr ""
+
 #: includes/access.php:67
 #, php-format
 msgid "%1$s is your code for %2$s"
@@ -41,7 +45,6 @@ msgstr ""
 msgid "orange,lighthouse,river,maple,anchor,comet,lemon,harbour,cedar,swallow,copper,meadow,pepper,lantern,almond,pebble,falcon,clover,ribbon,compass,honey,willow,saffron,kite,barley,coral,juniper,otter,quartz,thyme"
 msgstr ""
 
-#. translators: %s: persona o entitat que l'ha de dir.
 #: includes/brand.php:65
 #, php-format
 msgid "%s must have told it to you. If it does not match, do not click."
@@ -59,7 +62,6 @@ msgstr ""
 msgid "Your details"
 msgstr ""
 
-#. translators: 1: nom de l'entitat, 2: correu de contacte.
 #: includes/consent.php:30
 #, php-format
 msgid ""
@@ -79,19 +81,16 @@ msgstr ""
 msgid "I want to be contacted about future projects."
 msgstr ""
 
-#. translators: 1: qui envia, 2: entitat.
 #: includes/people-admin.php:41
 #, php-format
 msgid "Sent by %1$s, from %2$s."
 msgstr ""
 
-#. translators: 1: activitat, 2: data.
 #: includes/people-admin.php:43
 #, php-format
 msgid "You get it because you take part in \"%1$s\", on %2$s."
 msgstr ""
 
-#. translators: %s: nom de la persona.
 #: includes/people-admin.php:45 includes/portal.php:205
 #, php-format
 msgid "Hello, %s"
@@ -113,7 +112,6 @@ msgstr ""
 msgid "Type the code and you are in."
 msgstr ""
 
-#. translators: %s: domini del web.
 #: includes/people-admin.php:53
 #, php-format
 msgid ""
@@ -125,7 +123,6 @@ msgstr ""
 msgid "We will never ask you for passwords, card numbers or payments."
 msgstr ""
 
-#. translators: %s: telèfon.
 #: includes/people-admin.php:57
 #, php-format
 msgid "In doubt? Do not click: call us on %s, or reply to this email."
@@ -139,13 +136,11 @@ msgstr ""
 msgid "Check my details"
 msgstr ""
 
-#. translators: 1: qui envia, 2: entitat, 3: activitat.
 #: includes/people-admin.php:66
 #, php-format
 msgid "%1$s (%2$s): check your details for \"%3$s\""
 msgstr ""
 
-#. translators: 1: qui envia, 2: entitat.
 #: includes/people-admin.php:68
 #, php-format
 msgid "%1$s (%2$s): check your details"
@@ -175,7 +170,6 @@ msgstr ""
 msgid "Consent withdrawn"
 msgstr ""
 
-#. translators: %s: adreça proposada.
 #: includes/people-admin.php:132
 #, php-format
 msgid "Proposes the email %s"
@@ -378,7 +372,6 @@ msgstr ""
 msgid "Your request has been sent. You will get an answer within one month."
 msgstr ""
 
-#. translators: %s: nom de la persona.
 #: includes/portal.php:139
 msgid "Request to delete personal data"
 msgstr ""
@@ -417,7 +410,6 @@ msgstr ""
 msgid "6-digit code"
 msgstr ""
 
-#. translators: %s: adreça amagada.
 #: includes/portal.php:196
 #, php-format
 msgid "We will send it to %s"
@@ -467,7 +459,6 @@ msgstr ""
 msgid "Privacy information"
 msgstr ""
 
-#. translators: %s: nom de l'activitat.
 #: includes/portal.php:237
 #, php-format
 msgid "I have read and accept the conditions of \"%s\""

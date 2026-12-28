@@ -20,9 +20,17 @@ define( 'ENVELAT_GESTIO_VERSION', '1.0.0' );
 define( 'ENVELAT_GESTIO_FILE', __FILE__ );
 define( 'ENVELAT_GESTIO_DIR', plugin_dir_path( __FILE__ ) );
 
+function envelat_gestio_agenda_notice(): void {
+	if ( current_user_can( 'activate_plugins' ) ) {
+		echo '<div class="notice notice-warning"><p>' . esc_html__( 'Envelat Gestió needs a newer version of Envelat. Update Envelat to use it.', 'envelat-gestio' ) . '</p></div>';
+	}
+}
+
 /** Es carrega quan totes les extensions hi són: WordPress llegeix aquesta abans que "envelat". */
 function envelat_gestio_load(): void {
-	if ( ! function_exists( 'envelat_setting' ) ) {
+	// envelat_event_venue arriba amb la versió que té els ganxos dels ajustos.
+	if ( ! function_exists( 'envelat_event_venue' ) ) {
+		add_action( 'admin_notices', 'envelat_gestio_agenda_notice' );
 		return;
 	}
 	foreach ( array( 'people', 'access', 'consent', 'people-admin', 'privacy', 'portal', 'brand', 'settings' ) as $file ) {
