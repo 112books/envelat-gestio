@@ -310,6 +310,7 @@ function envelat_day_render( int $id ): string {
 		'nonce'   => admin_url( 'admin-ajax.php?action=rest-nonce' ),
 		'worker'  => add_query_arg( 'envelat_day_sw', 1, home_url( '/' ) ),
 		'sent'    => __( 'Everything is saved.', 'envelat-gestio' ),
+		'unsent'  => __( 'There are notes not sent yet. They stay on this phone until you log in again. Log out anyway?', 'envelat-gestio' ),
 		'waiting' => __( 'Saved on the phone. It will be sent when there is coverage.', 'envelat-gestio' ),
 		'login'   => __( 'Your session has ended. Log in again to send what is waiting.', 'envelat-gestio' ),
 	);

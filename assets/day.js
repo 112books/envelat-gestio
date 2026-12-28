@@ -75,7 +75,10 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-delta]');
     if (b) push({ type: 'count', what: b.closest('[data-count]').dataset.count, delta: parseInt(b.dataset.delta, 10) });
-    if (e.target.closest('.logout') && window.caches) caches.delete('envelat-day');
+    if (e.target.closest('.logout')) {
+      if (window.caches) caches.delete('envelat-day');
+      if (queue().length && !window.confirm(C.unsent)) e.preventDefault();
+    }
   });
   document.addEventListener('change', function (e) {
     var d = e.target.dataset;

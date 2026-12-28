@@ -89,7 +89,7 @@ class DayTest extends Envelat_TestCase {
 		$this->dossier( array() );
 		$all = envelat_gestio_dashboard( array() );
 		$this->assertStringContainsString( '1 file has', $all['gestio']['note'] );
-		$this->assertCount( 4, $all['gestio']['links'] );
+		$this->assertCount( 5, $all['gestio']['links'] );
 		wp_set_current_user( $this->user( 'envelat_room' ) );
 		$this->assertCount( 1, envelat_gestio_dashboard( array() )['gestio']['links'] );
 		wp_set_current_user( $this->user( 'subscriber' ) );

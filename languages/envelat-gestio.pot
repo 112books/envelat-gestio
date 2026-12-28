@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat-gestio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 22:21+0100\n"
+"POT-Creation-Date: 2026-12-28 22:47+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -95,18 +95,22 @@ msgstr ""
 msgid "Room occupancy"
 msgstr ""
 
-#: includes/dashboard.php:20
+#: includes/dashboard.php:15 includes/invite.php:146 includes/invite.php:158
+msgid "Team access"
+msgstr ""
+
+#: includes/dashboard.php:21
 #, php-format
 msgid "%d file has something to sort out."
 msgid_plural "%d files have something to sort out."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/dashboard.php:23
+#: includes/dashboard.php:24
 msgid "Event day on the phone"
 msgstr ""
 
-#: includes/dashboard.php:26
+#: includes/dashboard.php:27
 msgid "Management"
 msgstr ""
 
@@ -210,7 +214,8 @@ msgstr ""
 msgid "Organiser"
 msgstr ""
 
-#: includes/day.php:237 includes/people.php:123 includes/portal.php:214
+#: includes/day.php:237 includes/invite.php:173 includes/invite.php:184
+#: includes/people.php:123 includes/portal.php:214
 msgid "Email"
 msgstr ""
 
@@ -279,31 +284,37 @@ msgid "Everything is saved."
 msgstr ""
 
 #: includes/day.php:313
-msgid "Saved on the phone. It will be sent when there is coverage."
+msgid ""
+"There are notes not sent yet. They stay on this phone until you log in "
+"again. Log out anyway?"
 msgstr ""
 
 #: includes/day.php:314
+msgid "Saved on the phone. It will be sent when there is coverage."
+msgstr ""
+
+#: includes/day.php:315
 msgid "Your session has ended. Log in again to send what is waiting."
 msgstr ""
 
-#: includes/day.php:317 includes/day.php:396 includes/dossier.php:18
-#: includes/settings.php:82
+#: includes/day.php:318 includes/day.php:397 includes/dossier.php:18
+#: includes/invite.php:97 includes/settings.php:82
 msgid "Event day"
 msgstr ""
 
-#: includes/day.php:318
+#: includes/day.php:319
 msgid "Log out"
 msgstr ""
 
-#: includes/day.php:379
+#: includes/day.php:380
 msgid "Phone for event days"
 msgstr ""
 
-#: includes/day.php:379
+#: includes/day.php:380
 msgid "Shown to the team on the event day screen."
 msgstr ""
 
-#: includes/day.php:396
+#: includes/day.php:397
 msgid "Open the phone screen"
 msgstr ""
 
@@ -535,8 +546,123 @@ msgstr ""
 msgid "Import (up to 100 at a time)"
 msgstr ""
 
-#: includes/import-nau.php:102 includes/people-admin.php:179
+#: includes/import-nau.php:102 includes/invite.php:108 includes/invite.php:197
+#: includes/people-admin.php:179
 msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/invite.php:53 includes/invite.php:76
+msgid "QR code of the event day screen"
+msgstr ""
+
+#: includes/invite.php:68
+#, php-format
+msgid "Your access for event days at %s"
+msgstr ""
+
+#: includes/invite.php:69
+msgid ""
+"On event days, use your phone to see the timetable, call the team, count the "
+"public and note incidents."
+msgstr ""
+
+#: includes/invite.php:70
+msgid "Scan this code with your phone camera, or tap the button."
+msgstr ""
+
+#: includes/invite.php:72
+#, php-format
+msgid "Log in with your user name: %s"
+msgstr ""
+
+#: includes/invite.php:73
+msgid "Open it once with coverage: afterwards it also works without."
+msgstr ""
+
+#: includes/invite.php:77
+msgid "Open the event day screen"
+msgstr ""
+
+#: includes/invite.php:87
+msgid ""
+"First time, or forgotten password? Choose your own here. The link works for "
+"24 hours; after that use \"Lost your password?\" on the login page. Do not "
+"forward this email."
+msgstr ""
+
+#: includes/invite.php:88
+msgid "Choose my password"
+msgstr ""
+
+#: includes/invite.php:113 includes/invite.php:165
+msgid "A name and a valid email address are needed."
+msgstr ""
+
+#: includes/invite.php:116 includes/invite.php:166
+msgid ""
+"There is already a user with this address. Send them the access from the "
+"list."
+msgstr ""
+
+#: includes/invite.php:163
+msgid "Access sent."
+msgstr ""
+
+#: includes/invite.php:164
+msgid ""
+"It could not be sent. Check the email address and that the site can send "
+"mail."
+msgstr ""
+
+#: includes/invite.php:172
+msgid ""
+"Each person receives an email with the QR code of the event day screen. "
+"Passwords are never sent: room managers get a link to choose their own."
+msgstr ""
+
+#: includes/invite.php:173 includes/invite.php:184
+#: includes/people-admin.php:109 includes/portal.php:213
+msgid "Name"
+msgstr ""
+
+#: includes/invite.php:173 includes/invite.php:184 includes/people.php:124
+#: includes/portal.php:215
+msgid "Phone"
+msgstr ""
+
+#: includes/invite.php:173
+msgid "Last sent"
+msgstr ""
+
+#: includes/invite.php:178
+#, php-format
+msgid "Send access to %s"
+msgstr ""
+
+#: includes/invite.php:178
+msgid "Send access"
+msgstr ""
+
+#: includes/invite.php:182
+msgid "Add a room manager"
+msgstr ""
+
+#: includes/invite.php:187
+msgid "Add and send access"
+msgstr ""
+
+#: includes/invite.php:189
+msgid "Code to print"
+msgstr ""
+
+#: includes/invite.php:189
+msgid ""
+"For the venue office. It only opens the login: without an account nothing "
+"can be seen."
+msgstr ""
+
+#: includes/invite.php:191
+msgid "Print"
 msgstr ""
 
 #: includes/people-admin.php:41
@@ -602,10 +728,6 @@ msgstr ""
 #: includes/people-admin.php:68
 #, php-format
 msgid "%1$s (%2$s): check your details"
-msgstr ""
-
-#: includes/people-admin.php:109 includes/portal.php:213
-msgid "Name"
 msgstr ""
 
 #: includes/people-admin.php:111
@@ -727,10 +849,6 @@ msgstr ""
 
 #: includes/people.php:33 includes/people.php:152
 msgid "No people found."
-msgstr ""
-
-#: includes/people.php:124 includes/portal.php:215
-msgid "Phone"
 msgstr ""
 
 #: includes/people.php:134
@@ -938,17 +1056,26 @@ msgstr ""
 msgid "Ask for my data to be deleted"
 msgstr ""
 
-#: includes/privacy.php:152
+#: includes/privacy.php:218
 msgid "Acceptance records are kept for 3 years to defend legal claims."
 msgstr ""
 
-#: includes/privacy.php:184
+#: includes/privacy.php:250
 msgid ""
 "Envelat stores the contact details of the people who work on your events, "
 "their acceptance records and, if you import from The Events Calendar, "
 "organiser names inside the event text. External videos load only when "
 "clicked. If the weather block is on, the venue coordinates are sent to Open-"
 "Meteo."
+msgstr ""
+
+#: includes/privacy.php:250
+msgid ""
+"Event files keep the name and contact of whoever proposes an event and are "
+"erased one year after it; the figures remain. The phone numbers of the team "
+"are shown to the other members on the event day screen. That screen keeps a "
+"copy on each team phone so it works without coverage; logging out removes "
+"it. Incident notes must not name the people affected."
 msgstr ""
 
 #: includes/settings.php:72

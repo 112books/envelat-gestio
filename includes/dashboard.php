@@ -12,6 +12,7 @@ function envelat_gestio_dashboard( array $sections ): array {
 		$links[] = array( __( 'New proposal', 'envelat-gestio' ), admin_url( 'post-new.php?post_type=envelat_dossier' ) );
 		$links[] = array( __( 'Event files', 'envelat-gestio' ), admin_url( 'edit.php?post_type=envelat_dossier' ) );
 		$links[] = array( __( 'Room occupancy', 'envelat-gestio' ), admin_url( 'edit.php?post_type=envelat_event&page=envelat-occupancy' ) );
+		$links[] = array( __( 'Team access', 'envelat-gestio' ), admin_url( 'edit.php?post_type=envelat_event&page=envelat-team' ) );
 		$pending = 0;
 		foreach ( get_posts( array( 'post_type' => 'envelat_dossier', 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids' ) ) as $id ) {
 			$pending += envelat_dossier_missing( $id ) ? 1 : 0;

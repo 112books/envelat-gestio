@@ -118,7 +118,7 @@ function envelat_safe_name( string $name ): string {
 }
 
 /** Envia un correu amb la imatge de l'entitat i una còpia en text pla. $body ja ha d'anar escapat. */
-function envelat_mail( string $to, string $subject, string $title, string $body, string $plain ): bool {
+function envelat_mail( string $to, string $subject, string $title, string $body, string $plain, string $section = '' ): bool {
 	if ( ! envelat_safe_address( $to ) ) {
 		return false;
 	}
@@ -126,7 +126,7 @@ function envelat_mail( string $to, string $subject, string $title, string $body,
 	// El remitent és l'entitat, i les respostes van a la seva bústia.
 	$from = static fn() => envelat_safe_name( $brand['name'] );
 	$html  = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#ecebe7;padding:14px;font-family:\'Open Sans\',system-ui,Arial,sans-serif;font-size:16px;line-height:1.55;color:#14120f">'
-		. '<div style="max-width:480px;margin:0 auto;background:#fff">' . envelat_brand_header( __( 'Your details', 'envelat-gestio' ) )
+		. '<div style="max-width:480px;margin:0 auto;background:#fff">' . envelat_brand_header( $section ?: __( 'Your details', 'envelat-gestio' ) )
 		. '<div style="padding:22px 20px"><h1 style="margin:0 0 10px;font-family:\'Barlow Condensed\',\'Arial Narrow\',Arial,sans-serif;font-size:28px;line-height:1.15">' . esc_html( $title ) . '</h1>' . $body . '</div>'
 		. envelat_brand_footer() . '</div></body></html>';
 	$alt   = static function ( $mailer ) use ( $plain ) {

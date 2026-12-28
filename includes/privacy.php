@@ -8,8 +8,9 @@ defined( 'ABSPATH' ) || exit;
 /** @return array{people:int,records:int} el que s'ha esborrat en aquesta data. */
 function envelat_purge( DateTimeImmutable $now ): array {
 	$done  = array(
-		'people'  => 0,
-		'records' => 0,
+		'people'   => 0,
+		'records'  => 0,
+		'dossiers' => envelat_purge_dossiers( $now ),
 	);
 	$today = $now->setTimezone( wp_timezone() )->format( 'Y-m-d' );
 	$query = array(
@@ -60,6 +61,42 @@ function envelat_purge( DateTimeImmutable $now ): array {
 		}
 	}
 	return $done;
+}
+
+/** Un any després de l'acte, de l'organitzador només en queden les xifres. */
+function envelat_purge_dossiers( DateTimeImmutable $now ): int {
+	$limit = $now->setTimezone( wp_timezone() )->modify( '-12 months -1 day' )->format( 'Y-m-d H:i' );
+	$done  = 0;
+	foreach ( get_posts( array( 'post_type' => 'envelat_dossier', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ) ) as $id ) {
+		$range = envelat_dossier_range( $id );
+		// Sense data, només caduca si s'ha descartat.
+		$dead = in_array( envelat_dossier_get( $id, 'phase' ), array( 'rebutjat', 'cancellat', 'tancat' ), true );
+		$end  = $range ? $range[1] : ( $dead ? (string) get_post_field( 'post_date', $id ) : '' );
+		if ( $end && $end < $limit && ( envelat_dossier_get( $id, 'contact' ) || envelat_dossier_get( $id, 'proposer' ) ) ) {
+			envelat_forget_organiser( $id );
+			++$done;
+		}
+	}
+	return $done;
+}
+
+function envelat_forget_organiser( int $dossier ): void {
+	delete_post_meta( $dossier, 'envelat_d_contact' );
+	delete_post_meta( $dossier, 'envelat_d_proposer' );
+}
+
+/** @return int[] expedients on surt exactament aquesta adreça. */
+function envelat_dossiers_by_email( string $email ): array {
+	if ( ! $email ) {
+		return array();
+	}
+	$pattern = '/(?<![\w.+-])' . preg_quote( $email, '/' ) . '(?![\w-]|\.\w)/i';
+	return array_values(
+		array_filter(
+			get_posts( array( 'post_type' => 'envelat_dossier', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ) ),
+			static fn( $id ) => preg_match( $pattern, envelat_dossier_get( $id, 'contact' ) )
+		)
+	);
 }
 
 function envelat_daily(): void {
@@ -132,6 +169,27 @@ function envelat_privacy_export( string $email ): array {
 			'data'        => $items,
 		);
 	}
+	foreach ( envelat_dossiers_by_email( $email ) as $id ) {
+		$data[] = array(
+			'group_id'    => 'envelat-files',
+			'group_label' => 'Envelat',
+			'item_id'     => "envelat-file-$id",
+			'data'        => array(
+				array( 'name' => 'event', 'value' => (string) get_post_field( 'post_title', $id ) ),
+				array( 'name' => 'proposer', 'value' => envelat_dossier_get( $id, 'proposer' ) ),
+				array( 'name' => 'contact', 'value' => envelat_dossier_get( $id, 'contact' ) ),
+			),
+		);
+	}
+	$user = get_user_by( 'email', $email );
+	if ( $user && get_user_meta( $user->ID, 'envelat_phone', true ) ) {
+		$data[] = array(
+			'group_id'    => 'envelat-team',
+			'group_label' => 'Envelat',
+			'item_id'     => "envelat-team-{$user->ID}",
+			'data'        => array( array( 'name' => 'phone', 'value' => (string) get_user_meta( $user->ID, 'envelat_phone', true ) ) ),
+		);
+	}
 	return array(
 		'data' => $data,
 		'done' => true,
@@ -146,6 +204,14 @@ function envelat_privacy_erase( string $email ): array {
 		$removed += (int) envelat_delete_person( $person );
 	}
 	$retained = $retained || (bool) envelat_records_by_email( $email );
+	foreach ( envelat_dossiers_by_email( $email ) as $id ) {
+		envelat_forget_organiser( $id );
+		++$removed;
+	}
+	$user = get_user_by( 'email', $email );
+	if ( $user && delete_user_meta( $user->ID, 'envelat_phone' ) ) {
+		++$removed;
+	}
 	return array(
 		'items_removed'  => $removed,
 		'items_retained' => $retained,
@@ -181,7 +247,7 @@ add_action(
 		if ( function_exists( 'wp_add_privacy_policy_content' ) ) {
 			wp_add_privacy_policy_content(
 				'Envelat',
-				'<p>' . esc_html__( 'Envelat stores the contact details of the people who work on your events, their acceptance records and, if you import from The Events Calendar, organiser names inside the event text. External videos load only when clicked. If the weather block is on, the venue coordinates are sent to Open-Meteo.', 'envelat-gestio' ) . '</p>'
+				'<p>' . esc_html__( 'Envelat stores the contact details of the people who work on your events, their acceptance records and, if you import from The Events Calendar, organiser names inside the event text. External videos load only when clicked. If the weather block is on, the venue coordinates are sent to Open-Meteo.', 'envelat-gestio' ) . '</p><p>' . esc_html__( 'Event files keep the name and contact of whoever proposes an event and are erased one year after it; the figures remain. The phone numbers of the team are shown to the other members on the event day screen. That screen keeps a copy on each team phone so it works without coverage; logging out removes it. Incident notes must not name the people affected.', 'envelat-gestio' ) . '</p>'
 			);
 		}
 	}

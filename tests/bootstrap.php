@@ -23,6 +23,8 @@ envelat_day_role();
 abstract class Envelat_TestCase extends PHPUnit\Framework\TestCase {
 
 	protected function setUp(): void {
+		// La prova de desinstal·lació treu el rol: que no afecti les següents.
+		envelat_day_role();
 		global $wpdb;
 		foreach ( $wpdb->get_col( "SELECT ID FROM {$wpdb->posts}" ) as $id ) {
 			wp_delete_post( (int) $id, true );
