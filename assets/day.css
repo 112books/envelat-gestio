@@ -1,0 +1,15 @@
+h3{font-size:15px;margin:16px 0 4px}
+ul.plain{list-style:none;padding:0}
+ul.plain li{margin:0 0 10px}
+.status:empty{display:none}
+.status{margin:0;padding:8px 20px;background:#14120f;color:#fff;font-size:14px}
+.who{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #ddd}
+.sos{font-size:18px}
+.call{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--brand);color:var(--on-brand);font-weight:700;text-decoration:none}
+.call.alt{background:#fff;color:#14120f;border:2px solid #14120f}
+.counter{display:grid;grid-template-columns:minmax(0,1fr) 44px 48px 58px 50px;gap:6px;align-items:center;margin:8px 0}
+.counter button{min-height:52px;border:2px solid #14120f;background:#fff;color:#14120f;font:700 20px "Open Sans",system-ui,sans-serif;touch-action:manipulation;cursor:pointer}
+.counter button[data-delta="1"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.counter output{font:600 30px "Barlow Condensed","Arial Narrow",sans-serif;text-align:center}
+select,textarea{display:block;width:100%;font:inherit;padding:10px;border:1px solid #777;background:#fff}
+@media(max-width:380px){.counter{grid-template-columns:48px 1fr 64px 56px}.counter span{grid-column:1/-1}}

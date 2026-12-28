@@ -18,7 +18,7 @@ function envelat_dossier_field( int $id, string $key, string $label, string $typ
 /** @return array<int,string> qui pot ser responsable. */
 function envelat_dossier_users(): array {
 	$users = array();
-	foreach ( get_users( array( 'capability' => 'edit_posts', 'fields' => array( 'ID', 'display_name' ) ) ) as $user ) {
+	foreach ( get_users( array( 'capability__in' => array( 'edit_posts', 'envelat_day' ), 'fields' => array( 'ID', 'display_name' ) ) ) as $user ) {
 		$users[ (int) $user->ID ] = $user->display_name;
 	}
 	return $users;
@@ -87,6 +87,9 @@ function envelat_dossier_box( WP_Post $post ): void {
 		printf( '<label style="margin-right:1em">%s <input type="text" name="envelat_d[tasks][%d][text]" value="%s" class="regular-text"></label>', esc_html__( 'Task', 'envelat-gestio' ), (int) $n, esc_attr( $task['text'] ) );
 		envelat_dossier_select( "envelat_d[tasks][$n][user]", $users, $task['user'], __( 'Who', 'envelat-gestio' ) );
 		printf( '<label>%s<br><input type="date" name="envelat_d[tasks][%d][due]" value="%s"></label></fieldset>', esc_html__( 'By', 'envelat-gestio' ), (int) $n, esc_attr( $task['due'] ) );
+	}
+	if ( 'auto-draft' !== $post->post_status && in_array( envelat_dossier_get( $id, 'phase' ), envelat_approved_phases(), true ) ) {
+		envelat_day_summary( $id );
 	}
 }
 

@@ -54,6 +54,11 @@ function envelat_gestio_apply_settings( array $settings, array $input ): array {
 	if ( isset( $input['brand_logo'] ) ) {
 		$settings['brand_logo'] = absint( $input['brand_logo'] );
 	}
+	foreach ( array( 'day_phones', 'day_checklist', 'day_incident_kinds' ) as $key ) {
+		if ( isset( $input[ $key ] ) ) {
+			$settings[ $key ] = sanitize_textarea_field( $input[ $key ] );
+		}
+	}
 	// Són caselles: si no arriben, és que estan desmarcades.
 	$settings['trust_words']        = ! empty( $input['trust_words'] );
 	$settings['delete_people_data'] = ! empty( $input['delete_people_data'] );
@@ -72,6 +77,16 @@ function envelat_gestio_settings_sections(): void {
 	);
 	foreach ( $texts as $key => $label ) {
 		printf( '<p><label for="envelat-%1$s">%2$s</label><br><textarea id="envelat-%1$s" name="envelat[%1$s]" rows="%3$d" class="large-text">%4$s</textarea></p>', esc_attr( $key ), esc_html( $label ), 'text_contact' === $key ? 2 : 6, esc_textarea( (string) envelat_setting( $key ) ) );
+	}
+
+	echo '<h2>' . esc_html__( 'Event day', 'envelat-gestio' ) . '</h2>';
+	$day = array(
+		'day_phones'         => array( __( 'Essential phones, one per line as "Name | number", the most trusted first. 112 is always there.', 'envelat-gestio' ), '' ),
+		'day_checklist'      => array( __( 'Opening and closing checklist, one item per line', 'envelat-gestio' ), envelat_day_default_checklist() ),
+		'day_incident_kinds' => array( __( 'Kinds of incident, one per line', 'envelat-gestio' ), envelat_day_default_kinds() ),
+	);
+	foreach ( $day as $key => list( $label, $default ) ) {
+		printf( '<p><label for="envelat-%1$s">%2$s</label><br><textarea id="envelat-%1$s" name="envelat[%1$s]" rows="7" class="large-text">%3$s</textarea></p>', esc_attr( $key ), esc_html( $label ), esc_textarea( (string) envelat_setting( $key ) ?: $default ) );
 	}
 
 	$brand = envelat_brand();

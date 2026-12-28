@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat-gestio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 21:25+0100\n"
+"POT-Creation-Date: 2026-12-28 21:38+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -82,15 +82,212 @@ msgstr ""
 msgid "I want to be contacted about future projects."
 msgstr ""
 
-#: includes/dossier-admin.php:41 includes/dossier-admin.php:113
+#: includes/day.php:11
+msgid "Attendees"
+msgstr ""
+
+#: includes/day.php:12
+msgid "Tickets sold"
+msgstr ""
+
+#: includes/day.php:13
+msgid "Guests"
+msgstr ""
+
+#: includes/day.php:14
+msgid "Up to 17"
+msgstr ""
+
+#: includes/day.php:15
+msgid "18 to 29"
+msgstr ""
+
+#: includes/day.php:16
+msgid "30 to 64"
+msgstr ""
+
+#: includes/day.php:17
+msgid "65 and over"
+msgstr ""
+
+#: includes/day.php:24
+msgid "Room manager"
+msgstr ""
+
+#: includes/day.php:170
+msgid ""
+"Opening: doors and emergency exits clear\n"
+"Opening: lights and power\n"
+"Opening: first aid kit in place\n"
+"Closing: room empty and tidy\n"
+"Closing: cleaning and waste\n"
+"Closing: lights off and windows closed\n"
+"Closing: doors, alarm and keys"
+msgstr ""
+
+#: includes/day.php:174
+msgid ""
+"Sound\n"
+"Lights or power\n"
+"Water\n"
+"Access and doors\n"
+"Cleaning\n"
+"Public\n"
+"Suppliers\n"
+"Other"
+msgstr ""
+
+#: includes/day.php:188
+#, php-format
+msgid "Call %s"
+msgstr ""
+
+#: includes/day.php:188 includes/day.php:278
+msgid "Call"
+msgstr ""
+
+#: includes/day.php:211
+msgid "All my events"
+msgstr ""
+
+#: includes/day.php:213
+msgid "Timetable"
+msgstr ""
+
+#: includes/day.php:214 includes/dossier-admin.php:64
+msgid "Setting up from"
+msgstr ""
+
+#: includes/day.php:214 includes/dossier-admin.php:65
+msgid "Starts"
+msgstr ""
+
+#: includes/day.php:214 includes/dossier-admin.php:66
+msgid "Ends"
+msgstr ""
+
+#: includes/day.php:214 includes/dossier-admin.php:67
+msgid "Taken down by"
+msgstr ""
+
+#: includes/day.php:225
+msgid "Rooms"
+msgstr ""
+
+#: includes/day.php:232
+msgid "Contacts"
+msgstr ""
+
+#: includes/day.php:233
+msgid "Organiser"
+msgstr ""
+
+#: includes/day.php:237 includes/people.php:123 includes/portal.php:214
+msgid "Email"
+msgstr ""
+
+#: includes/day.php:243 includes/dossier-admin.php:81
+msgid "Tasks"
+msgstr ""
+
+#: includes/day.php:250
+msgid "Opening and closing"
+msgstr ""
+
+#: includes/day.php:255
+msgid "Counters"
+msgstr ""
+
+#: includes/day.php:258
+msgid "Estimated age of the public"
+msgstr ""
+
+#: includes/day.php:261
+msgid "Subtract 1:"
+msgstr ""
+
+#: includes/day.php:261
+msgid "Add 1:"
+msgstr ""
+
+#: includes/day.php:261
+msgid "Add 5:"
+msgstr ""
+
+#: includes/day.php:264
+msgid "Incidents"
+msgstr ""
+
+#: includes/day.php:265 includes/people-admin.php:110 includes/people.php:131
+msgid "Kind"
+msgstr ""
+
+#: includes/day.php:269
+msgid "What has happened (no names of the people affected)"
+msgstr ""
+
+#: includes/day.php:269
+msgid "How it was solved"
+msgstr ""
+
+#: includes/day.php:269
+msgid "Note the incident"
+msgstr ""
+
+#: includes/day.php:278
+msgid "Emergencies"
+msgstr ""
+
+#: includes/day.php:294
+msgid "My events"
+msgstr ""
+
+#: includes/day.php:297
+msgid "You have no events in the coming month."
+msgstr ""
+
+#: includes/day.php:312
+msgid "Everything is saved."
+msgstr ""
+
+#: includes/day.php:313
+msgid "Saved on the phone. It will be sent when there is coverage."
+msgstr ""
+
+#: includes/day.php:314
+msgid "Your session has ended. Log in again to send what is waiting."
+msgstr ""
+
+#: includes/day.php:317 includes/day.php:396 includes/dossier.php:18
+#: includes/settings.php:82
+msgid "Event day"
+msgstr ""
+
+#: includes/day.php:318
+msgid "Log out"
+msgstr ""
+
+#: includes/day.php:379
+msgid "Phone for event days"
+msgstr ""
+
+#: includes/day.php:379
+msgid "Shown to the team on the event day screen."
+msgstr ""
+
+#: includes/day.php:396
+msgid "Open the phone screen"
+msgstr ""
+
+#: includes/dossier-admin.php:41 includes/dossier-admin.php:116
 msgid "To sort out"
 msgstr ""
 
-#: includes/dossier-admin.php:48 includes/dossier-admin.php:111
+#: includes/dossier-admin.php:48 includes/dossier-admin.php:114
 msgid "Phase"
 msgstr ""
 
-#: includes/dossier-admin.php:49 includes/dossier-admin.php:112
+#: includes/dossier-admin.php:49 includes/dossier-admin.php:115
 msgid "Responsible"
 msgstr ""
 
@@ -122,22 +319,6 @@ msgstr ""
 msgid "Dates and rooms"
 msgstr ""
 
-#: includes/dossier-admin.php:64
-msgid "Setting up from"
-msgstr ""
-
-#: includes/dossier-admin.php:65
-msgid "Starts"
-msgstr ""
-
-#: includes/dossier-admin.php:66
-msgid "Ends"
-msgstr ""
-
-#: includes/dossier-admin.php:67
-msgid "Taken down by"
-msgstr ""
-
 #: includes/dossier-admin.php:68
 msgid "Provisional booking until"
 msgstr ""
@@ -162,10 +343,6 @@ msgstr ""
 msgid "Reason for the decision or conditions"
 msgstr ""
 
-#: includes/dossier-admin.php:81
-msgid "Tasks"
-msgstr ""
-
 #: includes/dossier-admin.php:85
 #, php-format
 msgid "Task %d"
@@ -187,44 +364,44 @@ msgstr ""
 msgid "By"
 msgstr ""
 
-#: includes/dossier-admin.php:94 includes/dossier.php:44
+#: includes/dossier-admin.php:97 includes/dossier.php:44
 #: includes/dossier.php:46
 msgid "Event file"
 msgstr ""
 
-#: includes/dossier-admin.php:110
+#: includes/dossier-admin.php:113
 msgid "When"
 msgstr ""
 
-#: includes/dossier-admin.php:144 includes/dossier-admin.php:167
+#: includes/dossier-admin.php:147 includes/dossier-admin.php:170
 msgid "Room occupancy"
 msgstr ""
 
-#: includes/dossier-admin.php:145
+#: includes/dossier-admin.php:148
 msgid "Previous month"
 msgstr ""
 
-#: includes/dossier-admin.php:145
+#: includes/dossier-admin.php:148
 msgid "Next month"
 msgstr ""
 
-#: includes/dossier-admin.php:150
+#: includes/dossier-admin.php:153
 msgid "Free all month."
 msgstr ""
 
-#: includes/dossier-admin.php:153
+#: includes/dossier-admin.php:156
 msgid "From"
 msgstr ""
 
-#: includes/dossier-admin.php:153
+#: includes/dossier-admin.php:156
 msgid "To"
 msgstr ""
 
-#: includes/dossier-admin.php:153
+#: includes/dossier-admin.php:156
 msgid "What"
 msgstr ""
 
-#: includes/dossier-admin.php:159
+#: includes/dossier-admin.php:162
 msgid "Overlaps"
 msgstr ""
 
@@ -242,10 +419,6 @@ msgstr ""
 
 #: includes/dossier.php:17
 msgid "Promotion"
-msgstr ""
-
-#: includes/dossier.php:18
-msgid "Event day"
 msgstr ""
 
 #: includes/dossier.php:19
@@ -419,10 +592,6 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: includes/people-admin.php:110 includes/people.php:131
-msgid "Kind"
-msgstr ""
-
 #: includes/people-admin.php:111
 msgid "Status"
 msgstr ""
@@ -542,10 +711,6 @@ msgstr ""
 
 #: includes/people.php:33 includes/people.php:152
 msgid "No people found."
-msgstr ""
-
-#: includes/people.php:123 includes/portal.php:214
-msgid "Email"
 msgstr ""
 
 #: includes/people.php:124 includes/portal.php:215
@@ -720,7 +885,7 @@ msgstr ""
 msgid "3. What we do with your data"
 msgstr ""
 
-#: includes/portal.php:229 includes/settings.php:69
+#: includes/portal.php:229 includes/settings.php:74
 msgid "Privacy information"
 msgstr ""
 
@@ -770,57 +935,71 @@ msgid ""
 "Meteo."
 msgstr ""
 
-#: includes/settings.php:67
+#: includes/settings.php:72
 msgid "Personal data texts"
 msgstr ""
 
-#: includes/settings.php:67
+#: includes/settings.php:72
 msgid ""
 "Shown to each person before they accept. Have them reviewed by your legal "
 "adviser. Empty uses the template."
 msgstr ""
 
-#: includes/settings.php:70
+#: includes/settings.php:75
 msgid "Conditions for projects (optional)"
 msgstr ""
 
-#: includes/settings.php:71
+#: includes/settings.php:76
 msgid "Sentence for the future contact checkbox"
 msgstr ""
 
-#: includes/settings.php:78
-msgid "Look of emails and personal page"
+#: includes/settings.php:84
+msgid ""
+"Essential phones, one per line as \"Name | number\", the most trusted first. "
+"112 is always there."
 msgstr ""
 
-#: includes/settings.php:79
-msgid "Logo (PNG, JPG or WebP)"
-msgstr ""
-
-#: includes/settings.php:81
-msgid "Remove the logo"
-msgstr ""
-
-#: includes/settings.php:83
-msgid "Brand colour"
+#: includes/settings.php:85
+msgid "Opening and closing checklist, one item per line"
 msgstr ""
 
 #: includes/settings.php:86
+msgid "Kinds of incident, one per line"
+msgstr ""
+
+#: includes/settings.php:93
+msgid "Look of emails and personal page"
+msgstr ""
+
+#: includes/settings.php:94
+msgid "Logo (PNG, JPG or WebP)"
+msgstr ""
+
+#: includes/settings.php:96
+msgid "Remove the logo"
+msgstr ""
+
+#: includes/settings.php:98
+msgid "Brand colour"
+msgstr ""
+
+#: includes/settings.php:101
 msgid "Profile"
 msgstr ""
 
-#: includes/settings.php:89
+#: includes/settings.php:104
 msgid "Light header"
 msgstr ""
 
-#: includes/settings.php:90
+#: includes/settings.php:105
 msgid "Dark header"
 msgstr ""
 
-#: includes/settings.php:95
+#: includes/settings.php:110
 msgid ""
 "Use a trust word for each person. Tell it to them before sending the link."
 msgstr ""
 
-#: includes/settings.php:97
+#: includes/settings.php:112
 msgid "Delete people and acceptance records when Envelat Gestió is deleted."
 msgstr ""

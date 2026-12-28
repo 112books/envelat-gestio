@@ -6,6 +6,7 @@
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 wp_clear_scheduled_hook( 'envelat_daily' );
+remove_role( 'envelat_room' );
 
 if ( ! get_option( 'envelatgestio_delete' ) ) {
 	return;
