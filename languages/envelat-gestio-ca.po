@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 21:38+0100\n"
+"POT-Creation-Date: 2026-12-28 22:21+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -88,6 +88,34 @@ msgstr ""
 msgid "I want to be contacted about future projects."
 msgstr "Vull que em contacteu per a propers projectes."
 
+#: includes/dashboard.php:12 includes/dossier.php:45
+msgid "New proposal"
+msgstr "Nova proposta"
+
+#: includes/dashboard.php:13 includes/dossier.php:43 includes/dossier.php:47
+msgid "Event files"
+msgstr "Expedients"
+
+#: includes/dashboard.php:14 includes/dossier-admin.php:147
+#: includes/dossier-admin.php:170
+msgid "Room occupancy"
+msgstr "Ocupació d’espais"
+
+#: includes/dashboard.php:20
+#, php-format
+msgid "%d file has something to sort out."
+msgid_plural "%d files have something to sort out."
+msgstr[0] "%d expedient té coses per resoldre."
+msgstr[1] "%d expedients tenen coses per resoldre."
+
+#: includes/dashboard.php:23
+msgid "Event day on the phone"
+msgstr "Dia de l’esdeveniment al mòbil"
+
+#: includes/dashboard.php:26
+msgid "Management"
+msgstr "Gestió"
+
 #: includes/day.php:11
 msgid "Attendees"
 msgstr "Assistents"
@@ -129,7 +157,14 @@ msgid ""
 "Closing: cleaning and waste\n"
 "Closing: lights off and windows closed\n"
 "Closing: doors, alarm and keys"
-msgstr "Obertura: portes i sortides d’emergència lliures\nObertura: llums i corrent\nObertura: farmaciola al seu lloc\nTancament: sala buida i endreçada\nTancament: neteja i residus\nTancament: llums apagats i finestres tancades\nTancament: portes, alarma i claus"
+msgstr ""
+"Obertura: portes i sortides d’emergència lliures\n"
+"Obertura: llums i corrent\n"
+"Obertura: farmaciola al seu lloc\n"
+"Tancament: sala buida i endreçada\n"
+"Tancament: neteja i residus\n"
+"Tancament: llums apagats i finestres tancades\n"
+"Tancament: portes, alarma i claus"
 
 #: includes/day.php:174
 msgid ""
@@ -141,7 +176,15 @@ msgid ""
 "Public\n"
 "Suppliers\n"
 "Other"
-msgstr "So\nLlum o corrent\nAigua\nAccés i portes\nNeteja\nPúblic\nProveïdors\nAltres"
+msgstr ""
+"So\n"
+"Llum o corrent\n"
+"Aigua\n"
+"Accés i portes\n"
+"Neteja\n"
+"Públic\n"
+"Proveïdors\n"
+"Altres"
 
 #: includes/day.php:188
 #, php-format
@@ -379,10 +422,6 @@ msgstr "Expedient"
 msgid "When"
 msgstr "Quan"
 
-#: includes/dossier-admin.php:147 includes/dossier-admin.php:170
-msgid "Room occupancy"
-msgstr "Ocupació d’espais"
-
 #: includes/dossier-admin.php:148
 msgid "Previous month"
 msgstr "Mes anterior"
@@ -446,14 +485,6 @@ msgstr "Rebutjat"
 #: includes/dossier.php:23
 msgid "Cancelled"
 msgstr "Cancel·lat"
-
-#: includes/dossier.php:43 includes/dossier.php:47
-msgid "Event files"
-msgstr "Expedients"
-
-#: includes/dossier.php:45
-msgid "New proposal"
-msgstr "Nova proposta"
 
 #: includes/dossier.php:48
 msgid "No event files yet."
@@ -986,7 +1017,9 @@ msgstr "Frase de la casella de contacte futur"
 msgid ""
 "Essential phones, one per line as \"Name | number\", the most trusted first. "
 "112 is always there."
-msgstr "Telèfons imprescindibles, un per línia com «Nom | número», primer el de més confiança. El 112 hi és sempre."
+msgstr ""
+"Telèfons imprescindibles, un per línia com «Nom | número», primer el de més "
+"confiança. El 112 hi és sempre."
 
 #: includes/settings.php:85
 msgid "Opening and closing checklist, one item per line"

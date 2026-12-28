@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat-gestio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 21:38+0100\n"
+"POT-Creation-Date: 2026-12-28 22:21+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -80,6 +80,34 @@ msgstr ""
 
 #: includes/consent.php:44
 msgid "I want to be contacted about future projects."
+msgstr ""
+
+#: includes/dashboard.php:12 includes/dossier.php:45
+msgid "New proposal"
+msgstr ""
+
+#: includes/dashboard.php:13 includes/dossier.php:43 includes/dossier.php:47
+msgid "Event files"
+msgstr ""
+
+#: includes/dashboard.php:14 includes/dossier-admin.php:147
+#: includes/dossier-admin.php:170
+msgid "Room occupancy"
+msgstr ""
+
+#: includes/dashboard.php:20
+#, php-format
+msgid "%d file has something to sort out."
+msgid_plural "%d files have something to sort out."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/dashboard.php:23
+msgid "Event day on the phone"
+msgstr ""
+
+#: includes/dashboard.php:26
+msgid "Management"
 msgstr ""
 
 #: includes/day.php:11
@@ -373,10 +401,6 @@ msgstr ""
 msgid "When"
 msgstr ""
 
-#: includes/dossier-admin.php:147 includes/dossier-admin.php:170
-msgid "Room occupancy"
-msgstr ""
-
 #: includes/dossier-admin.php:148
 msgid "Previous month"
 msgstr ""
@@ -439,14 +463,6 @@ msgstr ""
 
 #: includes/dossier.php:23
 msgid "Cancelled"
-msgstr ""
-
-#: includes/dossier.php:43 includes/dossier.php:47
-msgid "Event files"
-msgstr ""
-
-#: includes/dossier.php:45
-msgid "New proposal"
 msgstr ""
 
 #: includes/dossier.php:48

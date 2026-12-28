@@ -84,4 +84,15 @@ class DayTest extends Envelat_TestCase {
 		wp_set_current_user( $this->user( 'subscriber' ) );
 		$this->assertStringNotContainsString( 'Concert', envelat_day_render( $id ) );
 	}
+
+	public function test_the_dashboard_has_the_management_options(): void {
+		$this->dossier( array() );
+		$all = envelat_gestio_dashboard( array() );
+		$this->assertStringContainsString( '1 file has', $all['gestio']['note'] );
+		$this->assertCount( 4, $all['gestio']['links'] );
+		wp_set_current_user( $this->user( 'envelat_room' ) );
+		$this->assertCount( 1, envelat_gestio_dashboard( array() )['gestio']['links'] );
+		wp_set_current_user( $this->user( 'subscriber' ) );
+		$this->assertSame( array(), envelat_gestio_dashboard( array() ) );
+	}
 }
