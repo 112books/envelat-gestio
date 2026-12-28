@@ -12,11 +12,27 @@ People, acceptance records and a personal page for organisations that manage the
 
 == Description ==
 
-Add-on for Envelat. It keeps the suppliers, clients, collaborators and team members of your events, sends each one a personal link with an email code, records what they accepted and handles their data rights.
+Add-on for Envelat to organise events, from the proposal to the day itself.
+
+* Event files by phases, with decision, tasks and what is still to sort out.
+* Room occupancy including setting up and taking down, with clash warnings.
+* A phone screen for the event day: timetable, one-tap contacts, counters, checklist, incidents and essential phone numbers. It works with poor coverage.
+* A "Room manager" role that only sees its own events, invited by email with a QR code. Passwords are never emailed.
+* Suppliers, clients, collaborators and team, with a personal link, an email code, a record of what they accepted and their data rights.
 
 == Personal data ==
 
 The contact details stay on your site, are not public and are deleted 12 months and 1 day after their last project unless the person consents to be contacted again. The texts it ships with are templates: have them reviewed by your legal adviser.
+
+Event files keep the name and contact of whoever proposes an event and are erased one year after it. Team phone numbers are shown to other members on the event day screen, which keeps a copy on each team phone until they log out.
+
+== External services ==
+
+None. The QR code is generated on your site. The "WhatsApp" button on the event day screen opens wa.me only when a team member taps it.
+
+== Credits ==
+
+QR code generator by Kazuhiko Arase, MIT licence (includes/vendor/qrcode.php). "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
 
 == Installation ==
 
