@@ -53,6 +53,15 @@ function envelat_dossier_box( WP_Post $post ): void {
 	envelat_dossier_field( $id, 'proposer', __( 'Who proposes it', 'envelat-gestio' ) );
 	envelat_dossier_field( $id, 'expected', __( 'Expected attendees', 'envelat-gestio' ), 'number' );
 	echo '</p>';
+	$types = get_terms( array( 'taxonomy' => 'envelat_type', 'hide_empty' => false ) );
+	$types = is_array( $types ) ? array_column( $types, 'name', 'term_id' ) : array();
+	echo '<p>';
+	if ( $types ) {
+		envelat_dossier_select( 'envelat_d[type]', array( '' => '—' ) + $types, envelat_dossier_get( $id, 'type' ), __( 'Kind of activity', 'envelat-gestio' ) );
+	} else {
+		echo '<a href="' . esc_url( admin_url( 'edit-tags.php?taxonomy=envelat_type&post_type=envelat_event' ) ) . '">' . esc_html__( 'Add the kinds of activity to sort them in the reports', 'envelat-gestio' ) . '</a>';
+	}
+	echo '</p>';
 	envelat_dossier_field( $id, 'contact', __( 'Contact (name, phone, email)', 'envelat-gestio' ), 'textarea' );
 	envelat_dossier_field( $id, 'description', __( 'What it is', 'envelat-gestio' ), 'textarea' );
 
@@ -68,6 +77,9 @@ function envelat_dossier_box( WP_Post $post ): void {
 		printf( '<label style="display:inline-block;margin:0 1.2em .5em 0"><input type="checkbox" name="envelat_d[spaces][]" value="%d"%s> %s</label>', (int) $space->term_id, checked( in_array( $space->term_id, $chosen, true ), true, false ), esc_html( $space->name ) );
 	}
 	echo '</fieldset>';
+	if ( ! get_terms( array( 'taxonomy' => 'envelat_space', 'hide_empty' => false ) ) ) {
+		echo '<p><a href="' . esc_url( admin_url( 'edit-tags.php?taxonomy=envelat_space&post_type=envelat_event' ) ) . '">' . esc_html__( 'There are no rooms yet: add them here', 'envelat-gestio' ) . '</a></p>';
+	}
 
 	if ( envelat_telegram_token() && envelat_setting( 'telegram_chat' ) ) {
 		echo '<p><input type="hidden" name="envelat_d[telegram]" value="0"><label><input type="checkbox" name="envelat_d[telegram]" value="1"' . checked( envelat_telegram_on( $id ), true, false ) . '> ' . esc_html__( 'Report on Telegram what happens on the day', 'envelat-gestio' ) . '</label></p>';

@@ -75,6 +75,7 @@ function envelat_publish_data( int $id ): ?array {
 		'start'       => $start,
 		'end'         => max( $start, envelat_dossier_get( $id, 'end' ) ),
 		'spaces'      => envelat_dossier_get( $id, 'spaces' ),
+		'type'        => (int) envelat_dossier_get( $id, 'type' ),
 		'origin'      => envelat_origin( $id ),
 		'space_names' => $names,
 	);
@@ -115,6 +116,9 @@ function envelat_publish( int $id ): int {
 	update_post_meta( $event, 'envelat_from', $data['start'] );
 	update_post_meta( $event, 'envelat_until', envelat_last_end( $data['start'], $data['end'], array_filter( $repeat ) ) );
 	wp_set_object_terms( $event, $data['spaces'], 'envelat_space' );
+	if ( $data['type'] ) {
+		wp_set_object_terms( $event, array( $data['type'] ), 'envelat_type' );
+	}
 	update_post_meta( $event, 'envelat_origin', $data['origin'] );
 	update_post_meta( $id, 'envelat_d_event', $event );
 	return $event;

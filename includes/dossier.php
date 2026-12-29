@@ -152,6 +152,10 @@ function envelat_dossier_save( int $id, array $input ): void {
 		}
 		$set( 'tasks', $tasks );
 	}
+	if ( isset( $input['type'] ) ) {
+		$type = absint( $input['type'] );
+		$set( 'type', $type && term_exists( $type, 'envelat_type' ) ? (string) $type : '' );
+	}
 	if ( isset( $input['telegram'] ) ) {
 		$set( 'telegram', $input['telegram'] ? '1' : '0' );
 	}
