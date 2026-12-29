@@ -64,6 +64,39 @@ function envelat_tasks_dossiers(): array {
 	return array_keys( $found );
 }
 
+/** Com està ara cada acte pendent: el que la pàgina de tasques torna a demanar sola. */
+function envelat_tasks_state(): array {
+	$out = array();
+	foreach ( envelat_tasks_dossiers() as $id ) {
+		$done       = array_map( 'boolval', array_column( envelat_dossier_get( $id, 'tasks' ), 'done' ) );
+		$out[ $id ] = array(
+			'done'    => $done,
+			/* translators: 1: tasques fetes, 2: total. */
+			'summary' => sprintf( __( '%1$d of %2$d tasks done', 'envelat-gestio' ), count( array_filter( $done ) ), count( $done ) ),
+			'closing' => envelat_signoff_text( envelat_day_state( $id )['signoff'] ),
+		);
+	}
+	return $out;
+}
+
+function envelat_tasks_live(): void {
+	check_ajax_referer( 'envelat_tasks_live' );
+	if ( ! current_user_can( ENVELAT_DOSSIER_CAP ) ) {
+		wp_send_json_error( null, 403 );
+	}
+	wp_send_json_success( envelat_tasks_state() );
+}
+add_action( 'wp_ajax_envelat_tasks_live', 'envelat_tasks_live' );
+
+function envelat_tasks_assets( string $hook ): void {
+	if ( ! str_ends_with( $hook, 'envelat-tasks' ) ) {
+		return;
+	}
+	wp_enqueue_script( 'envelat-tasks', plugins_url( 'assets/tasks.js', ENVELAT_GESTIO_FILE ), array(), (string) filemtime( ENVELAT_GESTIO_DIR . 'assets/tasks.js' ), true );
+	wp_localize_script( 'envelat-tasks', 'envelatTasks', array( 'url' => admin_url( 'admin-ajax.php?action=envelat_tasks_live&_ajax_nonce=' . wp_create_nonce( 'envelat_tasks_live' ) ) ) );
+}
+add_action( 'admin_enqueue_scripts', 'envelat_tasks_assets' );
+
 function envelat_tasks_page(): void {
 	// phpcs:ignore WordPress.Security.NonceVerification -- només filtra la llista.
 	$dept  = isset( $_GET['dept'] ) ? sanitize_key( $_GET['dept'] ) : '';
@@ -87,9 +120,9 @@ function envelat_tasks_page(): void {
 		$range  = envelat_dossier_range( $id );
 		$done   = count( array_filter( array_column( $tasks, 'done' ) ) );
 		$title  = html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' );
-		echo '<h2><a href="' . esc_url( (string) get_edit_post_link( $id ) ) . '">' . esc_html( $title ) . '</a>' . ( $range ? ' · ' . esc_html( envelat_date( get_option( 'date_format' ), $range[0] ) ) : '' ) . '</h2>';
+		echo '<section data-dossier="' . (int) $id . '"><h2><a href="' . esc_url( (string) get_edit_post_link( $id ) ) . '">' . esc_html( $title ) . '</a>' . ( $range ? ' · ' . esc_html( envelat_date( get_option( 'date_format' ), $range[0] ) ) : '' ) . '</h2>';
 		/* translators: 1: tasques fetes, 2: total. */
-		echo '<p><progress max="' . count( $tasks ) . '" value="' . (int) $done . '" aria-hidden="true"></progress> ' . esc_html( sprintf( __( '%1$d of %2$d tasks done', 'envelat-gestio' ), $done, count( $tasks ) ) ) . '</p>';
+		echo '<p><progress max="' . count( $tasks ) . '" value="' . (int) $done . '" aria-hidden="true"></progress> <span data-summary role="status">' . esc_html( sprintf( __( '%1$d of %2$d tasks done', 'envelat-gestio' ), $done, count( $tasks ) ) ) . '</span> · <span data-closing>' . esc_html( envelat_signoff_text( envelat_day_state( $id )['signoff'] ) ) . '</span></p>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="envelat_tasks"><input type="hidden" name="dossier" value="' . (int) $id . '"><input type="hidden" name="dept" value="' . esc_attr( $dept ) . '">';
 		wp_nonce_field( "envelat_tasks_$id" );
 		echo '<table class="widefat striped" style="max-width:1100px"><thead><tr>';
@@ -99,7 +132,7 @@ function envelat_tasks_page(): void {
 		echo '</tr></thead><tbody>';
 		foreach ( $shown as $i => $task ) {
 			$name = static fn( string $what ) => esc_attr( "$what: {$task['text']}" );
-			echo '<tr><td><input type="checkbox" name="t[' . (int) $i . '][done]" value="1"' . checked( $task['done'], true, false ) . ' aria-label="' . $name( __( 'Done', 'envelat-gestio' ) ) . '"></td>';
+			echo '<tr><td><input type="checkbox" data-row="' . (int) $i . '" name="t[' . (int) $i . '][done]" value="1"' . checked( $task['done'], true, false ) . ' aria-label="' . $name( __( 'Done', 'envelat-gestio' ) ) . '"></td>';
 			echo '<td>' . esc_html( $task['text'] ) . '</td><td>' . esc_html( $depts[ $task['dept'] ?? '' ] ?? '' ) . '</td>';
 			echo '<td><select name="t[' . (int) $i . '][user]" aria-label="' . $name( __( 'Who', 'envelat-gestio' ) ) . '"><option value="0"></option>';
 			foreach ( $users as $user => $label ) {
@@ -108,7 +141,7 @@ function envelat_tasks_page(): void {
 			echo '</select></td><td><input type="date" name="t[' . (int) $i . '][due]" value="' . esc_attr( $task['due'] ) . '" aria-label="' . $name( __( 'Day', 'envelat-gestio' ) ) . '"></td>';
 			echo '<td><input type="time" name="t[' . (int) $i . '][time]" value="' . esc_attr( $task['time'] ?? '' ) . '" aria-label="' . $name( __( 'Time', 'envelat-gestio' ) ) . '"></td></tr>';
 		}
-		echo '</tbody></table><p><button class="button button-primary">' . esc_html__( 'Save', 'envelat-gestio' ) . '</button></p></form>';
+		echo '</tbody></table><p><button class="button button-primary">' . esc_html__( 'Save', 'envelat-gestio' ) . '</button></p></form></section>';
 	}
 	if ( ! $any ) {
 		echo '<p>' . esc_html__( 'No tasks pending. They are written in each accepted proposal.', 'envelat-gestio' ) . '</p>';
