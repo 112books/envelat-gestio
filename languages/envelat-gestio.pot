@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat-gestio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 16:02+0100\n"
+"POT-Creation-Date: 2026-12-29 16:03+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -63,33 +63,33 @@ msgstr ""
 msgid "Your details"
 msgstr ""
 
-#: includes/calendar.php:74 includes/calendar.php:109
+#: includes/calendar.php:75 includes/calendar.php:111
 msgid "Programme calendar"
 msgstr ""
 
-#: includes/calendar.php:75 includes/dossier-admin.php:152
+#: includes/calendar.php:76 includes/dossier-admin.php:153
 msgid "Previous month"
 msgstr ""
 
-#: includes/calendar.php:75 includes/dossier-admin.php:152
+#: includes/calendar.php:76 includes/dossier-admin.php:153
 msgid "Next month"
 msgstr ""
 
-#: includes/calendar.php:75
+#: includes/calendar.php:76
 msgid "Rooms, whole year"
 msgstr ""
 
-#: includes/calendar.php:100 includes/dossier-admin.php:172
+#: includes/calendar.php:101 includes/dossier-admin.php:173
 msgid "Overlaps"
 msgstr ""
 
-#: includes/calendar.php:105
+#: includes/calendar.php:107
 msgid ""
 "Solid line: accepted. Dashed: not decided yet. Shaded days: holidays and "
 "marked days, set in the settings."
 msgstr ""
 
-#: includes/calendar.php:109
+#: includes/calendar.php:111
 msgid "Calendar"
 msgstr ""
 
@@ -120,8 +120,8 @@ msgstr ""
 msgid "Proposals"
 msgstr ""
 
-#: includes/dashboard.php:14 includes/dossier-admin.php:150
-#: includes/dossier-admin.php:180 includes/dossier-admin.php:233
+#: includes/dashboard.php:14 includes/dossier-admin.php:151
+#: includes/dossier-admin.php:181 includes/dossier-admin.php:234
 msgid "Room occupancy"
 msgstr ""
 
@@ -246,7 +246,7 @@ msgstr ""
 msgid "%1$d of %2$d steps done"
 msgstr ""
 
-#: includes/day.php:315 includes/dossier-admin.php:81
+#: includes/day.php:315 includes/dossier-admin.php:82
 #: includes/organiser.php:187 includes/promotion.php:207
 #: includes/promotion.php:213
 msgid "Done"
@@ -272,7 +272,7 @@ msgstr ""
 msgid "Contacts"
 msgstr ""
 
-#: includes/day.php:344 includes/dossier-admin.php:76
+#: includes/day.php:344 includes/dossier-admin.php:77
 msgid "Tasks"
 msgstr ""
 
@@ -603,147 +603,152 @@ msgstr ""
 msgid "Create the starting documents"
 msgstr ""
 
-#: includes/dossier-admin.php:41 includes/dossier-admin.php:114
+#: includes/dossier-admin.php:41 includes/dossier-admin.php:115
 msgid "To sort out"
 msgstr ""
 
-#: includes/dossier-admin.php:48 includes/dossier-admin.php:112
-#: includes/programme.php:183
-msgid "Phase"
+#: includes/dossier-admin.php:48
+msgid "Programmed by"
 msgstr ""
 
 #: includes/dossier-admin.php:49 includes/dossier-admin.php:113
+#: includes/programme.php:185
+msgid "Phase"
+msgstr ""
+
+#: includes/dossier-admin.php:50 includes/dossier-admin.php:114
 msgid "Responsible"
 msgstr ""
 
-#: includes/dossier-admin.php:51 includes/dossier-admin.php:95
+#: includes/dossier-admin.php:52 includes/dossier-admin.php:96
 #: includes/dossier.php:14 includes/dossier.php:45 includes/dossier.php:47
 #: includes/promotion.php:253
 msgid "Proposal"
 msgstr ""
 
-#: includes/dossier-admin.php:52
+#: includes/dossier-admin.php:53
 msgid "Who proposes it"
 msgstr ""
 
-#: includes/dossier-admin.php:53
+#: includes/dossier-admin.php:54
 msgid "Expected attendees"
 msgstr ""
 
-#: includes/dossier-admin.php:55
+#: includes/dossier-admin.php:56
 msgid "Contact (name, phone, email)"
 msgstr ""
 
-#: includes/dossier-admin.php:56
+#: includes/dossier-admin.php:57
 msgid "What it is"
 msgstr ""
 
-#: includes/dossier-admin.php:58
+#: includes/dossier-admin.php:59
 msgid "Dates and rooms"
 msgstr ""
 
-#: includes/dossier-admin.php:59 includes/team.php:235
+#: includes/dossier-admin.php:60 includes/team.php:235
 msgid "Setting up from"
 msgstr ""
 
-#: includes/dossier-admin.php:60
+#: includes/dossier-admin.php:61
 msgid "Starts"
 msgstr ""
 
-#: includes/dossier-admin.php:61
+#: includes/dossier-admin.php:62
 msgid "Ends"
 msgstr ""
 
-#: includes/dossier-admin.php:62
+#: includes/dossier-admin.php:63
 msgid "Taken down by"
 msgstr ""
 
-#: includes/dossier-admin.php:63
+#: includes/dossier-admin.php:64
 msgid "Provisional booking until"
 msgstr ""
 
-#: includes/dossier-admin.php:64
+#: includes/dossier-admin.php:65
 msgid "Rooms (requested until the event is accepted)"
 msgstr ""
 
-#: includes/dossier-admin.php:71
+#: includes/dossier-admin.php:72
 msgid "Decision"
 msgstr ""
 
-#: includes/dossier-admin.php:72
+#: includes/dossier-admin.php:73
 msgid "In favour"
 msgstr ""
 
-#: includes/dossier-admin.php:73
+#: includes/dossier-admin.php:74
 msgid "Against"
 msgstr ""
 
-#: includes/dossier-admin.php:74
+#: includes/dossier-admin.php:75
 msgid "Reason for the decision or conditions"
 msgstr ""
 
-#: includes/dossier-admin.php:80
+#: includes/dossier-admin.php:81
 #, php-format
 msgid "Task %d"
 msgstr ""
 
-#: includes/dossier-admin.php:82
+#: includes/dossier-admin.php:83
 msgid "Task"
 msgstr ""
 
-#: includes/dossier-admin.php:83
+#: includes/dossier-admin.php:84
 msgid "Who"
 msgstr ""
 
-#: includes/dossier-admin.php:84 includes/promotion.php:188
+#: includes/dossier-admin.php:85 includes/promotion.php:188
 #: includes/promotion.php:193
 msgid "By"
 msgstr ""
 
-#: includes/dossier-admin.php:111
+#: includes/dossier-admin.php:112
 msgid "When"
 msgstr ""
 
-#: includes/dossier-admin.php:151
+#: includes/dossier-admin.php:152
 msgid "See the whole year"
 msgstr ""
 
-#: includes/dossier-admin.php:155 includes/dossier-admin.php:230
+#: includes/dossier-admin.php:156 includes/dossier-admin.php:231
 msgid "No room set"
 msgstr ""
 
-#: includes/dossier-admin.php:163
+#: includes/dossier-admin.php:164
 msgid "Free all month."
 msgstr ""
 
-#: includes/dossier-admin.php:166
+#: includes/dossier-admin.php:167
 msgid "From"
 msgstr ""
 
-#: includes/dossier-admin.php:166
+#: includes/dossier-admin.php:167
 msgid "To"
 msgstr ""
 
-#: includes/dossier-admin.php:166 includes/promotion.php:192
+#: includes/dossier-admin.php:167 includes/promotion.php:192
 #: includes/promotion.php:253
 msgid "What"
 msgstr ""
 
-#: includes/dossier-admin.php:186 includes/dossier-admin.php:191
+#: includes/dossier-admin.php:187 includes/dossier-admin.php:192
 msgid "This is the whole venue: booking it books every room"
 msgstr ""
 
-#: includes/dossier-admin.php:191
+#: includes/dossier-admin.php:192
 msgid "Whole venue"
 msgstr ""
 
-#: includes/dossier-admin.php:234
+#: includes/dossier-admin.php:235
 msgid "Month by month"
 msgstr ""
 
-#: includes/dossier-admin.php:257
+#: includes/dossier-admin.php:259
 msgid ""
-"Solid: booked. Striped: asked for, not accepted yet. Each bar opens its file."
+"Solid: booked. Striped: asked for, not accepted yet. Blue: organisations, "
+"groups and residents. Each bar opens its file."
 msgstr ""
 
 #: includes/dossier.php:15
@@ -787,54 +792,62 @@ msgstr ""
 msgid "No proposals yet."
 msgstr ""
 
-#: includes/dossier.php:256
+#: includes/dossier.php:174
+msgid "Own programme"
+msgstr ""
+
+#: includes/dossier.php:175
+msgid "Organisations, groups and residents"
+msgstr ""
+
+#: includes/dossier.php:271
 msgid "Postponed: it needs a new date"
 msgstr ""
 
-#: includes/dossier.php:270
+#: includes/dossier.php:285
 #, php-format
 msgid "%1$s is also taken by \"%2$s\""
 msgstr ""
 
-#: includes/dossier.php:275
+#: includes/dossier.php:290
 #, php-format
 msgid "The provisional booking expired on %s"
 msgstr ""
 
-#: includes/dossier.php:275
+#: includes/dossier.php:290
 #, php-format
 msgid "The provisional booking expires on %s"
 msgstr ""
 
-#: includes/dossier.php:278
+#: includes/dossier.php:293
 msgid "No date"
 msgstr ""
 
-#: includes/dossier.php:280
+#: includes/dossier.php:295
 msgid "The date has passed without a decision"
 msgstr ""
 
-#: includes/dossier.php:280
+#: includes/dossier.php:295
 msgid "Waiting for a decision"
 msgstr ""
 
-#: includes/dossier.php:286
+#: includes/dossier.php:301
 #, php-format
 msgid "%d task overdue"
 msgid_plural "%d tasks overdue"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/dossier.php:289
+#: includes/dossier.php:304
 msgid "No room assigned"
 msgstr ""
 
-#: includes/dossier.php:296
+#: includes/dossier.php:311
 #, php-format
 msgid "%1$d expected for a capacity of %2$d"
 msgstr ""
 
-#: includes/dossier.php:301
+#: includes/dossier.php:316
 msgid "Nobody responsible"
 msgstr ""
 
@@ -1880,70 +1893,70 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/programme.php:132
+#: includes/programme.php:134
 msgid "Scheduled: it is on the website."
 msgstr ""
 
-#: includes/programme.php:132
+#: includes/programme.php:134
 msgid "View"
 msgstr ""
 
-#: includes/programme.php:132
+#: includes/programme.php:134
 msgid "Edit the public event"
 msgstr ""
 
-#: includes/programme.php:133
+#: includes/programme.php:135
 msgid "Update the website"
 msgstr ""
 
-#: includes/programme.php:133
+#: includes/programme.php:135
 msgid ""
 "The website will take the title, description, dates and rooms of the "
 "proposal. Have you saved your changes?"
 msgstr ""
 
-#: includes/programme.php:134
+#: includes/programme.php:136
 msgid "Changes to the proposal do not reach the website on their own."
 msgstr ""
 
-#: includes/programme.php:137
+#: includes/programme.php:139
 msgid "Internal: the public cannot see it."
 msgstr ""
 
-#: includes/programme.php:139
+#: includes/programme.php:141
 msgid "To publish it, it must be accepted, dated and saved."
 msgstr ""
 
-#: includes/programme.php:141
+#: includes/programme.php:143
 msgid "The person responsible for the proposal publishes it."
 msgstr ""
 
-#: includes/programme.php:143
+#: includes/programme.php:145
 msgid "Publish on the website"
 msgstr ""
 
-#: includes/programme.php:143
+#: includes/programme.php:145
 msgid ""
 "It will appear on the public website right now. Have you saved your changes?"
 msgstr ""
 
-#: includes/programme.php:149
+#: includes/programme.php:151
 msgid "Public website"
 msgstr ""
 
-#: includes/programme.php:157
+#: includes/programme.php:159
 msgid "It could not be published."
 msgstr ""
 
-#: includes/programme.php:166
+#: includes/programme.php:168
 msgid "On the website"
 msgstr ""
 
-#: includes/programme.php:172
+#: includes/programme.php:174
 msgid "Scheduled"
 msgstr ""
 
-#: includes/programme.php:183
+#: includes/programme.php:185
 msgid "All phases"
 msgstr ""
 

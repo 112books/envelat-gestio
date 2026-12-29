@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 16:02+0100\n"
+"POT-Creation-Date: 2026-12-29 16:03+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -58,27 +58,27 @@ msgstr "Política de privadesa"
 msgid "Your details"
 msgstr "Les teves dades"
 
-#: includes/calendar.php:74 includes/calendar.php:109
+#: includes/calendar.php:75 includes/calendar.php:111
 msgid "Programme calendar"
 msgstr "Calendari de programació"
 
-#: includes/calendar.php:75 includes/dossier-admin.php:152
+#: includes/calendar.php:76 includes/dossier-admin.php:153
 msgid "Previous month"
 msgstr "Mes anterior"
 
-#: includes/calendar.php:75 includes/dossier-admin.php:152
+#: includes/calendar.php:76 includes/dossier-admin.php:153
 msgid "Next month"
 msgstr "Mes següent"
 
-#: includes/calendar.php:75
+#: includes/calendar.php:76
 msgid "Rooms, whole year"
 msgstr "Sales, tot l’any"
 
-#: includes/calendar.php:100 includes/dossier-admin.php:172
+#: includes/calendar.php:101 includes/dossier-admin.php:173
 msgid "Overlaps"
 msgstr "Coincideix"
 
-#: includes/calendar.php:105
+#: includes/calendar.php:107
 msgid ""
 "Solid line: accepted. Dashed: not decided yet. Shaded days: holidays and "
 "marked days, set in the settings."
@@ -86,7 +86,7 @@ msgstr ""
 "Línia plena: acceptada. Discontínua: encara sense decidir. Dies ombrejats: "
 "festius i dies assenyalats, que es trien als ajustos."
 
-#: includes/calendar.php:109
+#: includes/calendar.php:111
 msgid "Calendar"
 msgstr "Calendari"
 
@@ -128,8 +128,8 @@ msgstr "Nova proposta"
 msgid "Proposals"
 msgstr "Propostes"
 
-#: includes/dashboard.php:14 includes/dossier-admin.php:150
-#: includes/dossier-admin.php:180 includes/dossier-admin.php:233
+#: includes/dashboard.php:14 includes/dossier-admin.php:151
+#: includes/dossier-admin.php:181 includes/dossier-admin.php:234
 msgid "Room occupancy"
 msgstr "Ocupació d’espais"
 
@@ -271,7 +271,7 @@ msgstr "Dia %1$d · %2$s"
 msgid "%1$d of %2$d steps done"
 msgstr "%1$d de %2$d passos fets"
 
-#: includes/day.php:315 includes/dossier-admin.php:81
+#: includes/day.php:315 includes/dossier-admin.php:82
 #: includes/organiser.php:187 includes/promotion.php:207
 #: includes/promotion.php:213
 msgid "Done"
@@ -297,7 +297,7 @@ msgstr "El dia"
 msgid "Contacts"
 msgstr "Contactes"
 
-#: includes/day.php:344 includes/dossier-admin.php:76
+#: includes/day.php:344 includes/dossier-admin.php:77
 msgid "Tasks"
 msgstr "Tasques"
 
@@ -684,150 +684,153 @@ msgstr ""
 msgid "Create the starting documents"
 msgstr "Crea els documents de partida"
 
-#: includes/dossier-admin.php:41 includes/dossier-admin.php:114
+#: includes/dossier-admin.php:41 includes/dossier-admin.php:115
 msgid "To sort out"
 msgstr "Per resoldre"
 
-#: includes/dossier-admin.php:48 includes/dossier-admin.php:112
-#: includes/programme.php:183
+#: includes/dossier-admin.php:48
+msgid "Programmed by"
+msgstr "Qui ho programa"
+
+#: includes/dossier-admin.php:49 includes/dossier-admin.php:113
+#: includes/programme.php:185
 msgid "Phase"
 msgstr "Fase"
 
-#: includes/dossier-admin.php:49 includes/dossier-admin.php:113
+#: includes/dossier-admin.php:50 includes/dossier-admin.php:114
 msgid "Responsible"
 msgstr "Responsable"
 
-#: includes/dossier-admin.php:51 includes/dossier-admin.php:95
+#: includes/dossier-admin.php:52 includes/dossier-admin.php:96
 #: includes/dossier.php:14 includes/dossier.php:45 includes/dossier.php:47
 #: includes/promotion.php:253
 msgid "Proposal"
 msgstr "Proposta"
 
-#: includes/dossier-admin.php:52
+#: includes/dossier-admin.php:53
 msgid "Who proposes it"
 msgstr "Qui ho proposa"
 
-#: includes/dossier-admin.php:53
+#: includes/dossier-admin.php:54
 msgid "Expected attendees"
 msgstr "Assistents previstos"
 
-#: includes/dossier-admin.php:55
+#: includes/dossier-admin.php:56
 msgid "Contact (name, phone, email)"
 msgstr "Contacte (nom, telèfon, correu)"
 
-#: includes/dossier-admin.php:56
+#: includes/dossier-admin.php:57
 msgid "What it is"
 msgstr "Què és"
 
-#: includes/dossier-admin.php:58
+#: includes/dossier-admin.php:59
 msgid "Dates and rooms"
 msgstr "Dates i sales"
 
-#: includes/dossier-admin.php:59 includes/team.php:235
+#: includes/dossier-admin.php:60 includes/team.php:235
 msgid "Setting up from"
 msgstr "Muntatge des de"
 
-#: includes/dossier-admin.php:60
+#: includes/dossier-admin.php:61
 msgid "Starts"
 msgstr "Comença"
 
-#: includes/dossier-admin.php:61
+#: includes/dossier-admin.php:62
 msgid "Ends"
 msgstr "Acaba"
 
-#: includes/dossier-admin.php:62
+#: includes/dossier-admin.php:63
 msgid "Taken down by"
 msgstr "Desmuntat abans de"
 
-#: includes/dossier-admin.php:63
+#: includes/dossier-admin.php:64
 msgid "Provisional booking until"
 msgstr "Reserva provisional fins al"
 
-#: includes/dossier-admin.php:64
+#: includes/dossier-admin.php:65
 msgid "Rooms (requested until the event is accepted)"
 msgstr "Sales (demanades fins que s’accepta l’esdeveniment)"
 
-#: includes/dossier-admin.php:71
+#: includes/dossier-admin.php:72
 msgid "Decision"
 msgstr "Decisió"
 
-#: includes/dossier-admin.php:72
+#: includes/dossier-admin.php:73
 msgid "In favour"
 msgstr "A favor"
 
-#: includes/dossier-admin.php:73
+#: includes/dossier-admin.php:74
 msgid "Against"
 msgstr "En contra"
 
-#: includes/dossier-admin.php:74
+#: includes/dossier-admin.php:75
 msgid "Reason for the decision or conditions"
 msgstr "Motiu de la decisió o condicions"
 
-#: includes/dossier-admin.php:80
+#: includes/dossier-admin.php:81
 #, php-format
 msgid "Task %d"
 msgstr "Tasca %d"
 
-#: includes/dossier-admin.php:82
+#: includes/dossier-admin.php:83
 msgid "Task"
 msgstr "Tasca"
 
-#: includes/dossier-admin.php:83
+#: includes/dossier-admin.php:84
 msgid "Who"
 msgstr "Qui"
 
-#: includes/dossier-admin.php:84 includes/promotion.php:188
+#: includes/dossier-admin.php:85 includes/promotion.php:188
 #: includes/promotion.php:193
 msgid "By"
 msgstr "Abans del"
 
-#: includes/dossier-admin.php:111
+#: includes/dossier-admin.php:112
 msgid "When"
 msgstr "Quan"
 
-#: includes/dossier-admin.php:151
+#: includes/dossier-admin.php:152
 msgid "See the whole year"
 msgstr "Mira tot l’any"
 
-#: includes/dossier-admin.php:155 includes/dossier-admin.php:230
+#: includes/dossier-admin.php:156 includes/dossier-admin.php:231
 msgid "No room set"
 msgstr "Sense sala"
 
-#: includes/dossier-admin.php:163
+#: includes/dossier-admin.php:164
 msgid "Free all month."
 msgstr "Lliure tot el mes."
 
-#: includes/dossier-admin.php:166
+#: includes/dossier-admin.php:167
 msgid "From"
 msgstr "Des de"
 
-#: includes/dossier-admin.php:166
+#: includes/dossier-admin.php:167
 msgid "To"
 msgstr "Fins a"
 
-#: includes/dossier-admin.php:166 includes/promotion.php:192
+#: includes/dossier-admin.php:167 includes/promotion.php:192
 #: includes/promotion.php:253
 msgid "What"
 msgstr "Què"
 
-#: includes/dossier-admin.php:186 includes/dossier-admin.php:191
+#: includes/dossier-admin.php:187 includes/dossier-admin.php:192
 msgid "This is the whole venue: booking it books every room"
 msgstr "És tota la instal·lació: reservar-la reserva totes les sales"
 
-#: includes/dossier-admin.php:191
+#: includes/dossier-admin.php:192
 msgid "Whole venue"
 msgstr "Tota la instal·lació"
 
-#: includes/dossier-admin.php:234
+#: includes/dossier-admin.php:235
 msgid "Month by month"
 msgstr "Mes a mes"
 
-#: includes/dossier-admin.php:257
+#: includes/dossier-admin.php:259
 msgid ""
-"Solid: booked. Striped: asked for, not accepted yet. Each bar opens its file."
-msgstr ""
-"Ple: reservada. Ratllat: demanada, encara no acceptada. Cada barra obre la "
-"seva fitxa."
+"Solid: booked. Striped: asked for, not accepted yet. Blue: organisations, "
+"groups and residents. Each bar opens its file."
+msgstr "Ple: reservada. Ratllat: demanada, encara no acceptada. Blau: entitats, col·lectius i residents. Cada barra obre la seva fitxa."
 
 #: includes/dossier.php:15
 msgid "Under discussion"
@@ -870,54 +873,62 @@ msgstr "Cancel·lat"
 msgid "No proposals yet."
 msgstr "Encara no hi ha cap proposta."
 
-#: includes/dossier.php:256
+#: includes/dossier.php:174
+msgid "Own programme"
+msgstr "Programació pròpia"
+
+#: includes/dossier.php:175
+msgid "Organisations, groups and residents"
+msgstr "Entitats, col·lectius i residents"
+
+#: includes/dossier.php:271
 msgid "Postponed: it needs a new date"
 msgstr "Ajornat: cal una data nova"
 
-#: includes/dossier.php:270
+#: includes/dossier.php:285
 #, php-format
 msgid "%1$s is also taken by \"%2$s\""
 msgstr "%1$s també la té «%2$s»"
 
-#: includes/dossier.php:275
+#: includes/dossier.php:290
 #, php-format
 msgid "The provisional booking expired on %s"
 msgstr "La reserva provisional va caducar el %s"
 
-#: includes/dossier.php:275
+#: includes/dossier.php:290
 #, php-format
 msgid "The provisional booking expires on %s"
 msgstr "La reserva provisional caduca el %s"
 
-#: includes/dossier.php:278
+#: includes/dossier.php:293
 msgid "No date"
 msgstr "Sense data"
 
-#: includes/dossier.php:280
+#: includes/dossier.php:295
 msgid "The date has passed without a decision"
 msgstr "La data ha passat sense cap decisió"
 
-#: includes/dossier.php:280
+#: includes/dossier.php:295
 msgid "Waiting for a decision"
 msgstr "Pendent de decisió"
 
-#: includes/dossier.php:286
+#: includes/dossier.php:301
 #, php-format
 msgid "%d task overdue"
 msgid_plural "%d tasks overdue"
 msgstr[0] "%d tasca endarrerida"
 msgstr[1] "%d tasques endarrerides"
 
-#: includes/dossier.php:289
+#: includes/dossier.php:304
 msgid "No room assigned"
 msgstr "Sense sala assignada"
 
-#: includes/dossier.php:296
+#: includes/dossier.php:311
 #, php-format
 msgid "%1$d expected for a capacity of %2$d"
 msgstr "%1$d persones previstes per a un aforament de %2$d"
 
-#: includes/dossier.php:301
+#: includes/dossier.php:316
 msgid "Nobody responsible"
 msgstr "Sense responsable"
 
@@ -2042,23 +2053,23 @@ msgstr "Desa el meu perfil"
 msgid "Settings"
 msgstr "Ajustos"
 
-#: includes/programme.php:132
+#: includes/programme.php:134
 msgid "Scheduled: it is on the website."
 msgstr "Programada: ja és al web."
 
-#: includes/programme.php:132
+#: includes/programme.php:134
 msgid "View"
 msgstr "Mira-la"
 
-#: includes/programme.php:132
+#: includes/programme.php:134
 msgid "Edit the public event"
 msgstr "Edita l’esdeveniment públic"
 
-#: includes/programme.php:133
+#: includes/programme.php:135
 msgid "Update the website"
 msgstr "Actualitza al web"
 
-#: includes/programme.php:133
+#: includes/programme.php:135
 msgid ""
 "The website will take the title, description, dates and rooms of the "
 "proposal. Have you saved your changes?"
@@ -2066,48 +2077,48 @@ msgstr ""
 "El web agafarà el títol, la descripció, les dates i les sales de la "
 "proposta. Heu desat els canvis?"
 
-#: includes/programme.php:134
+#: includes/programme.php:136
 msgid "Changes to the proposal do not reach the website on their own."
 msgstr "Els canvis de la proposta no passen sols al web."
 
-#: includes/programme.php:137
+#: includes/programme.php:139
 msgid "Internal: the public cannot see it."
 msgstr "Intern: el públic no el veu."
 
-#: includes/programme.php:139
+#: includes/programme.php:141
 msgid "To publish it, it must be accepted, dated and saved."
 msgstr "Per publicar-la cal que estigui acceptada, amb data i desada."
 
-#: includes/programme.php:141
+#: includes/programme.php:143
 msgid "The person responsible for the proposal publishes it."
 msgstr "La publica la persona responsable de la proposta."
 
-#: includes/programme.php:143
+#: includes/programme.php:145
 msgid "Publish on the website"
 msgstr "Publica al web"
 
-#: includes/programme.php:143
+#: includes/programme.php:145
 msgid ""
 "It will appear on the public website right now. Have you saved your changes?"
 msgstr "Sortirà ara mateix al web públic. Heu desat els canvis?"
 
-#: includes/programme.php:149
+#: includes/programme.php:151
 msgid "Public website"
 msgstr "Web públic"
 
-#: includes/programme.php:157
+#: includes/programme.php:159
 msgid "It could not be published."
 msgstr "No s’ha pogut publicar."
 
-#: includes/programme.php:166
+#: includes/programme.php:168
 msgid "On the website"
 msgstr "Al web"
 
-#: includes/programme.php:172
+#: includes/programme.php:174
 msgid "Scheduled"
 msgstr "Programada"
 
-#: includes/programme.php:183
+#: includes/programme.php:185
 msgid "All phases"
 msgstr "Totes les fases"
 
@@ -2546,7 +2557,9 @@ msgstr ""
 msgid ""
 "Also show a notice when the forecast has weather alerts (needs the weather "
 "forecast switched on)."
-msgstr "Mostra també un avís quan la previsió porti alertes del temps (cal tenir activada la previsió)."
+msgstr ""
+"Mostra també un avís quan la previsió porti alertes del temps (cal tenir "
+"activada la previsió)."
 
 #: includes/settings.php:117
 msgid "General notice, without any event"

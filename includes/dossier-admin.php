@@ -45,6 +45,7 @@ function envelat_dossier_box( WP_Post $post ): void {
 		echo '</ul></div>';
 	}
 	echo '<p>';
+	envelat_dossier_select( 'envelat_d[origin]', envelat_origins(), envelat_origin( $id ), __( 'Programmed by', 'envelat-gestio' ) );
 	envelat_dossier_select( 'envelat_d[phase]', envelat_phases(), envelat_dossier_get( $id, 'phase' ), __( 'Phase', 'envelat-gestio' ) );
 	envelat_dossier_select( 'envelat_d[responsible]', $users, envelat_dossier_get( $id, 'responsible' ), __( 'Responsible', 'envelat-gestio' ) );
 	echo '</p>';
@@ -229,7 +230,7 @@ function envelat_occupancy_year(): void {
 	if ( in_array( 0, array_column( $uses, 'space' ), true ) ) {
 		$rooms = array( 0 => __( 'No room set', 'envelat-gestio' ) ) + $rooms;
 	}
-	echo '<style>.envelat-year{max-width:1200px;background:#fff;border:1px solid #c3c4c7;padding:12px}.envelat-year .row{display:grid;grid-template-columns:minmax(8em,14em) 1fr;gap:10px;align-items:center;border-top:1px solid #dcdcde;min-height:34px}.envelat-year .line{position:relative;height:22px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(8.333% - 1px),#c3c4c7 calc(8.333% - 1px),#c3c4c7 8.333%)}.envelat-year .line i{position:absolute;top:0;bottom:0;width:3px;background:#d63638;opacity:.45}.envelat-year .line a{position:absolute;top:0;bottom:0;min-width:5px;background:' . esc_attr( envelat_brand()['color'] ) . ';outline:1px solid #fff}.envelat-year .line a.asked{background:repeating-linear-gradient(45deg,#50575e 0,#50575e 2px,#dcdcde 2px,#dcdcde 5px)}.envelat-year .months{display:grid;grid-template-columns:repeat(12,1fr);font-size:12px}</style>';
+	echo '<style>.envelat-year{max-width:1200px;background:#fff;border:1px solid #c3c4c7;padding:12px}.envelat-year .row{display:grid;grid-template-columns:minmax(8em,14em) 1fr;gap:10px;align-items:center;border-top:1px solid #dcdcde;min-height:34px}.envelat-year .line{position:relative;height:22px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(8.333% - 1px),#c3c4c7 calc(8.333% - 1px),#c3c4c7 8.333%)}.envelat-year .line i{position:absolute;top:0;bottom:0;width:3px;background:#d63638;opacity:.45}.envelat-year .line a{position:absolute;top:0;bottom:0;min-width:5px;background:' . esc_attr( envelat_brand()['color'] ) . ';outline:1px solid #fff}.envelat-year .line a.community{background:#1f6f8b}.envelat-year .line a.asked{background:repeating-linear-gradient(45deg,#50575e 0,#50575e 2px,#dcdcde 2px,#dcdcde 5px)}.envelat-year .months{display:grid;grid-template-columns:repeat(12,1fr);font-size:12px}</style>';
 	echo '<div class="wrap"><h1>' . esc_html__( 'Room occupancy', 'envelat-gestio' ) . ' · ' . (int) $year . '</h1>';
 	echo '<p><a class="button" href="' . esc_url( $url( $year - 1 ) ) . '">&lsaquo; ' . (int) ( $year - 1 ) . '</a> <a class="button" href="' . esc_url( $url( $year + 1 ) ) . '">' . (int) ( $year + 1 ) . ' &rsaquo;</a> <a class="button" href="' . esc_url( admin_url( 'admin.php?page=envelat-occupancy' ) ) . '">' . esc_html__( 'Month by month', 'envelat-gestio' ) . '</a></p>';
 	echo '<div class="envelat-year"><div class="row"><span></span><div class="months" aria-hidden="true">';
@@ -250,9 +251,10 @@ function envelat_occupancy_year(): void {
 			$left  = $at( $use['from'] );
 			$label = $use['title'] . ' · ' . envelat_date( 'j M', $use['from'] ) . ( substr( $use['from'], 0, 10 ) === substr( $use['to'], 0, 10 ) ? '' : ' – ' . envelat_date( 'j M', $use['to'] ) );
 			$link  = $use['link'] ?? (string) get_edit_post_link( $use['dossier'] ?: $use['event'] );
-			echo '<a class="' . ( empty( $use['asked'] ) ? '' : 'asked' ) . '" style="left:' . esc_attr( number_format( $left, 2, '.', '' ) ) . '%;width:' . esc_attr( number_format( $at( $use['to'] ) - $left, 2, '.', '' ) ) . '%" href="' . esc_url( $link ) . '" title="' . esc_attr( $label ) . '" aria-label="' . esc_attr( $label ) . '"></a>';
+			$origin = $use['origin'] ?? ( $use['dossier'] ? envelat_origin( $use['dossier'] ) : 'own' );
+			echo '<a class="' . esc_attr( ( empty( $use['asked'] ) ? '' : 'asked ' ) . $origin ) . '" style=""left:' . esc_attr( number_format( $left, 2, '.', '' ) ) . '%;width:' . esc_attr( number_format( $at( $use['to'] ) - $left, 2, '.', '' ) ) . '%" href="' . esc_url( $link ) . '" title="' . esc_attr( $label ) . '" aria-label="' . esc_attr( $label ) . '"></a>';
 		}
 		echo '</div></div>';
 	}
-	echo '</div><p>' . esc_html__( 'Solid: booked. Striped: asked for, not accepted yet. Each bar opens its file.', 'envelat-gestio' ) . '</p></div>';
+	echo '</div><p>' . esc_html__( 'Solid: booked. Striped: asked for, not accepted yet. Blue: organisations, groups and residents. Each bar opens its file.', 'envelat-gestio' ) . '</p></div>';
 }

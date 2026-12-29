@@ -21,6 +21,7 @@ function envelat_calendar_items( string $first, string $last ): array {
 			'to'     => $range[1],
 			'state'  => envelat_dossier_assigned( $id ) ? 'booked' : 'asked',
 			'phase'  => envelat_phases()[ envelat_dossier_get( $id, 'phase' ) ],
+			'origin' => envelat_origin( $id ),
 			'link'   => (string) get_edit_post_link( $id, 'raw' ),
 		);
 	}
@@ -33,7 +34,7 @@ function envelat_calendar_items( string $first, string $last ): array {
 		$key = $use['title'] . $use['from'];
 		if ( ! isset( $seen[ $key ] ) ) {
 			$seen[ $key ] = count( $out );
-			$out[]        = array( 'title' => $use['title'], 'spaces' => array(), 'from' => $use['from'], 'to' => $use['to'], 'state' => 'other', 'phase' => '', 'link' => $use['link'] ?? (string) get_edit_post_link( $use['event'], 'raw' ) );
+			$out[]        = array( 'title' => $use['title'], 'spaces' => array(), 'from' => $use['from'], 'to' => $use['to'], 'state' => 'other', 'origin' => $use['origin'] ?? 'own', 'phase' => '', 'link' => $use['link'] ?? (string) get_edit_post_link( $use['event'], 'raw' ) );
 		}
 		if ( $use['space'] ) {
 			$out[ $seen[ $key ] ]['spaces'][] = $use['space'];
@@ -70,7 +71,7 @@ function envelat_calendar_page(): void {
 	$rooms = array_column( get_terms( array( 'taxonomy' => 'envelat_space', 'hide_empty' => false ) ), 'name', 'term_id' );
 	$url   = static fn( DateTimeImmutable $m ) => admin_url( 'admin.php?page=envelat-calendar&month=' . $m->format( 'Y-m' ) );
 	$brand = envelat_brand()['color'];
-	echo '<style>.envelat-cal{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff}.envelat-cal th,.envelat-cal td{border:1px solid #c3c4c7;padding:4px;vertical-align:top;overflow-wrap:anywhere}.envelat-cal td{height:96px}.envelat-cal td.holiday{background:#fcf0f1}.envelat-cal .num{font-weight:700}.envelat-cal .name{display:block;color:#8a2424;font-size:12px}.envelat-cal a{display:block;margin-top:4px;padding:3px 5px;font-size:12px;line-height:1.3;text-decoration:none;color:#14120f;border-left:5px solid ' . esc_attr( $brand ) . ';background:#f0f0f1}.envelat-cal a.asked{border:1px dashed #50575e;border-left-width:5px;background:#fff}.envelat-cal a.other{border-left-color:#8c8f94}.envelat-cal a .clash{display:block;color:#b32d2e;font-weight:700}@media(max-width:782px){.envelat-cal thead{display:none}.envelat-cal,.envelat-cal tbody,.envelat-cal tr,.envelat-cal td{display:block;height:auto}.envelat-cal td.empty{display:none}}</style>';
+	echo '<style>.envelat-cal{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff}.envelat-cal th,.envelat-cal td{border:1px solid #c3c4c7;padding:4px;vertical-align:top;overflow-wrap:anywhere}.envelat-cal td{height:96px}.envelat-cal td.holiday{background:#fcf0f1}.envelat-cal .num{font-weight:700}.envelat-cal .name{display:block;color:#8a2424;font-size:12px}.envelat-cal a{display:block;margin-top:4px;padding:3px 5px;font-size:12px;line-height:1.3;text-decoration:none;color:#14120f;border-left:5px solid ' . esc_attr( $brand ) . ';background:#f0f0f1}.envelat-cal a.asked{border:1px dashed #50575e;border-left-width:5px;background:#fff}.envelat-cal a.community{border-left-color:#1f6f8b;background:#e3f1f5}.envelat-cal a.asked.community{border-color:#1f6f8b;background:#fff}.envelat-cal a.other:not(.community){border-left-color:#8c8f94}.envelat-cal a .clash{display:block;color:#b32d2e;font-weight:700}@media(max-width:782px){.envelat-cal thead{display:none}.envelat-cal,.envelat-cal tbody,.envelat-cal tr,.envelat-cal td{display:block;height:auto}.envelat-cal td.empty{display:none}}</style>';
 	echo '<div class="wrap"><h1>' . esc_html__( 'Programme calendar', 'envelat-gestio' ) . ' · ' . esc_html( wp_date( 'F Y', $first->getTimestamp() + 43200 ) ) . '</h1>';
 	echo '<p><a class="button" href="' . esc_url( $url( $first->modify( '-1 month' ) ) ) . '">&lsaquo; ' . esc_html__( 'Previous month', 'envelat-gestio' ) . '</a> <a class="button" href="' . esc_url( $url( $first->modify( '+1 month' ) ) ) . '">' . esc_html__( 'Next month', 'envelat-gestio' ) . ' &rsaquo;</a> <a class="button" href="' . esc_url( admin_url( 'admin.php?page=envelat-occupancy&view=year&year=' . $first->format( 'Y' ) ) ) . '">' . esc_html__( 'Rooms, whole year', 'envelat-gestio' ) . '</a></p>';
 	$week = (int) get_option( 'start_of_week', 1 );
@@ -97,11 +98,12 @@ function envelat_calendar_page(): void {
 				continue;
 			}
 			$where = implode( ', ', array_intersect_key( $rooms, array_flip( $item['spaces'] ) ) );
-			echo '<a class="' . esc_attr( $item['state'] ) . '" href="' . esc_url( $item['link'] ) . '">' . esc_html( substr( $item['from'], 0, 10 ) === $date ? substr( $item['from'], 11, 5 ) . ' ' : '' ) . esc_html( $item['title'] ) . ( $where ? '<br><em>' . esc_html( $where ) . '</em>' : '' ) . ( 'asked' === $item['state'] ? '<br>' . esc_html( $item['phase'] ) : '' ) . ( $item['clash'] ? '<span class="clash">' . esc_html__( 'Overlaps', 'envelat-gestio' ) . '</span>' : '' ) . '</a>';
+			echo '<a class="' . esc_attr( $item['state'] . ( 'community' === $item['origin'] ? ' community' : '' ) ) . '" href="' . esc_url( $item['link'] ) . '">' . esc_html( substr( $item['from'], 0, 10 ) === $date ? substr( $item['from'], 11, 5 ) . ' ' : '' ) . esc_html( $item['title'] ) . ( $where ? '<br><em>' . esc_html( $where ) . '</em>' : '' ) . ( 'asked' === $item['state'] ? '<br>' . esc_html( $item['phase'] ) : '' ) . ( $item['clash'] ? '<span class="clash">' . esc_html__( 'Overlaps', 'envelat-gestio' ) . '</span>' : '' ) . '</a>';
 		}
 		echo '</td>';
 	}
 	echo str_repeat( '<td class="empty"></td>', ( 7 - $cell % 7 ) % 7 ) . '</tr></tbody></table>';
+	echo '<p><span style="display:inline-block;width:1em;height:1em;vertical-align:-2px;background:' . esc_attr( $brand ) . '"></span> ' . esc_html( envelat_origins()['own'] ) . ' &nbsp; <span style="display:inline-block;width:1em;height:1em;vertical-align:-2px;background:#1f6f8b"></span> ' . esc_html( envelat_origins()['community'] ) . '</p>';
 	echo '<p>' . esc_html__( 'Solid line: accepted. Dashed: not decided yet. Shaded days: holidays and marked days, set in the settings.', 'envelat-gestio' ) . '</p></div>';
 }
 

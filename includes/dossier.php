@@ -148,6 +148,9 @@ function envelat_dossier_save( int $id, array $input ): void {
 		}
 		$set( 'tasks', $tasks );
 	}
+	if ( isset( $input['origin'] ) ) {
+		$set( 'origin', 'community' === $input['origin'] ? 'community' : '' );
+	}
 	if ( isset( $input['org_email'] ) ) {
 		$set( 'org_email', sanitize_email( (string) $input['org_email'] ) );
 	}
@@ -163,6 +166,18 @@ function envelat_dossier_save( int $id, array $input ): void {
 function envelat_dossier_event( int $id ): int {
 	$event = (int) get_post_meta( $id, 'envelat_d_event', true );
 	return $event && 'envelat_event' === get_post_type( $event ) && 'trash' !== get_post_status( $event ) ? $event : 0;
+}
+
+/** Qui programa: l'entitat amb el seu equip, o entitats, col·lectius i residents pel seu compte. */
+function envelat_origins(): array {
+	return array(
+		'own'       => __( 'Own programme', 'envelat-gestio' ),
+		'community' => __( 'Organisations, groups and residents', 'envelat-gestio' ),
+	);
+}
+
+function envelat_origin( int $id ): string {
+	return 'community' === get_post_meta( $id, 'envelat_d_origin', true ) ? 'community' : 'own';
 }
 
 /** La sala només queda assignada quan l'acte està acceptat; abans és demanada. */
