@@ -208,7 +208,7 @@ function envelat_contact_route(): void {
 	}
 	defined( 'DONOTCACHEPAGE' ) || define( 'DONOTCACHEPAGE', true );
 	nocache_headers();
-	envelat_contact_result( envelat_contact_handle( (array) wp_unslash( $_POST ) ) ); // phpcs:ignore WordPress.Security
+	envelat_contact_result( envelat_contact_handle( (array) wp_unslash( $_POST['envelat_c'] ?? array() ) ) ); // phpcs:ignore WordPress.Security
 }
 add_action( 'template_redirect', 'envelat_contact_route' );
 
@@ -217,20 +217,20 @@ function envelat_contact_form(): string {
 	$result = envelat_contact_result();
 	$rules  = envelat_contact_rules();
 	// phpcs:ignore WordPress.Security -- només per tornar a mostrar el que s'havia escrit.
-	$old   = $result && ! $result['ok'] ? (array) wp_unslash( $_POST ) : array();
+	$old   = $result && ! $result['ok'] ? (array) wp_unslash( $_POST['envelat_c'] ?? array() ) : array();
 	$val   = static fn( string $key ) => esc_attr( (string) ( $old[ $key ] ?? '' ) );
 	$kind  = isset( envelat_contact_kinds()[ $old['kind'] ?? '' ] ) ? $old['kind'] : 'info';
 	$brand = envelat_brand();
 	wp_enqueue_style( 'envelat-contact', plugins_url( 'assets/contact.css', ENVELAT_GESTIO_FILE ), array(), (string) filemtime( ENVELAT_GESTIO_DIR . 'assets/contact.css' ) );
 	wp_enqueue_script( 'envelat-contact', plugins_url( 'assets/contact.js', ENVELAT_GESTIO_FILE ), array(), (string) filemtime( ENVELAT_GESTIO_DIR . 'assets/contact.js' ), true );
 	$select = static function ( string $name, string $label, array $options, string $chosen ): string {
-		$out = '<label>' . esc_html( $label ) . '<select name="' . esc_attr( $name ) . '"><option value="">' . esc_html__( 'Choose…', 'envelat-gestio' ) . '</option>';
+		$out = '<label>' . esc_html( $label ) . '<select name="envelat_c[' . esc_attr( $name ) . ']" data-f="' . esc_attr( $name ) . '"><option value="">' . esc_html__( 'Choose…', 'envelat-gestio' ) . '</option>';
 		foreach ( $options as $key => $text ) {
 			$out .= '<option value="' . esc_attr( $key ) . '"' . selected( $chosen, (string) $key, false ) . '>' . esc_html( $text ) . '</option>';
 		}
 		return $out . '</select></label>';
 	};
-	$field  = static fn( string $type, string $name, string $label, string $attr = '' ) => '<label>' . esc_html( $label ) . '<input type="' . $type . '" name="' . $name . '" value="' . $val( $name ) . '" ' . $attr . '></label>';
+	$field  = static fn( string $type, string $name, string $label, string $attr = '' ) => '<label>' . esc_html( $label ) . '<input type="' . $type . '" name="envelat_c[' . $name . ']" data-f="' . $name . '" value="' . $val( $name ) . '" ' . $attr . '></label>';
 	$rooms  = array_column( get_terms( array( 'taxonomy' => 'envelat_space', 'hide_empty' => false ) ), 'name', 'term_id' );
 
 	$out = '<div class="envelat-contact" style="--c:' . esc_attr( $brand['color'] ) . ';--on-c:' . esc_attr( $brand['on_color'] ) . '">';
@@ -240,11 +240,11 @@ function envelat_contact_form(): string {
 	if ( $result ) {
 		$out .= '<div class="error" role="alert">' . implode( '', array_map( static fn( $error ) => '<p>' . esc_html( $error ) . '</p>', $result['errors'] ) ) . '</div>';
 	}
-	$out .= '<form method="post" action="' . esc_url( (string) get_permalink() ) . '#envelat-contact" id="envelat-contact"><input type="hidden" name="envelat_contact" value="1"><input type="hidden" name="stamp" value="' . esc_attr( envelat_contact_stamp( time() ) ) . '">';
-	$out .= '<p class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>';
+	$out .= '<form method="post" action="' . esc_url( (string) get_permalink() ) . '#envelat-contact" id="envelat-contact"><input type="hidden" name="envelat_contact" value="1"><input type="hidden" name="envelat_c[stamp]" value="' . esc_attr( envelat_contact_stamp( time() ) ) . '">';
+	$out .= '<p class="hp" aria-hidden="true"><label>Website<input type="text" name="envelat_c[website]" tabindex="-1" autocomplete="off"></label></p>';
 	$out .= '<fieldset class="kinds"><legend>' . esc_html__( 'How can we help you?', 'envelat-gestio' ) . '</legend>';
 	foreach ( envelat_contact_kinds() as $key => $label ) {
-		$out .= '<label><input type="radio" name="kind" value="' . esc_attr( $key ) . '"' . checked( $kind, $key, false ) . '><span>' . esc_html( $label ) . '</span></label>';
+		$out .= '<label><input type="radio" name="envelat_c[kind]" value="' . esc_attr( $key ) . '"' . checked( $kind, $key, false ) . '><span>' . esc_html( $label ) . '</span></label>';
 	}
 	$out .= '</fieldset>';
 
@@ -260,9 +260,9 @@ function envelat_contact_form(): string {
 	$out .= '<div data-for="incident"><p class="note">' . esc_html( $brand['phone'] ? sprintf( /* translators: %s: telèfon. */ __( 'If it is urgent, call %s.', 'envelat-gestio' ), $brand['phone'] ) : __( 'If it is urgent, call us.', 'envelat-gestio' ) ) . '</p></div>';
 
 	$out .= $field( 'text', 'name', __( 'Name', 'envelat-gestio' ), 'required autocomplete="name"' ) . $field( 'email', 'email', __( 'Email', 'envelat-gestio' ), 'required autocomplete="email"' ) . $field( 'tel', 'phone', __( 'Phone', 'envelat-gestio' ), 'autocomplete="tel"' );
-	$out .= '<label>' . esc_html__( 'Message', 'envelat-gestio' ) . '<textarea name="message" rows="5" required>' . esc_textarea( (string) ( $old['message'] ?? '' ) ) . '</textarea></label>';
+	$out .= '<label>' . esc_html__( 'Message', 'envelat-gestio' ) . '<textarea name="envelat_c[message]" rows="5" required>' . esc_textarea( (string) ( $old['message'] ?? '' ) ) . '</textarea></label>';
 	$privacy = (string) $brand['privacy'];
-	$out    .= '<label class="ck"><input type="checkbox" name="consent" value="1" required><span>' . esc_html__( 'I agree that my data is used to answer me and, if I propose an activity, to manage it.', 'envelat-gestio' ) . ( $privacy ? ' <a href="' . esc_url( $privacy ) . '">' . esc_html__( 'Privacy', 'envelat-gestio' ) . '</a>' : '' ) . '</span></label>';
+	$out    .= '<label class="ck"><input type="checkbox" name="envelat_c[consent]" value="1" required><span>' . esc_html__( 'I agree that my data is used to answer me and, if I propose an activity, to manage it.', 'envelat-gestio' ) . ( $privacy ? ' <a href="' . esc_url( $privacy ) . '">' . esc_html__( 'Privacy', 'envelat-gestio' ) . '</a>' : '' ) . '</span></label>';
 	return $out . '<button type="submit">' . esc_html__( 'Send', 'envelat-gestio' ) . '</button></form></div>';
 }
 add_shortcode( 'envelat_contact', 'envelat_contact_form' );

@@ -84,7 +84,8 @@ class ContactTest extends Envelat_TestCase {
 	public function test_the_form_offers_the_four_ways_and_the_rooms(): void {
 		wp_insert_term( 'Sala nova', 'envelat_space' );
 		$form = do_shortcode( '[envelat_contact]' );
-		foreach ( array( 'value="info"', 'value="space"', 'value="join"', 'value="incident"', 'Sala nova', 'name="consent"', 'name="website"', 'value="party"' ) as $piece ) {
+		$this->assertDoesNotMatchRegularExpression( '/name="(name|title|date|day|year|s|p|m|message)"/', $form, 'cap nom reservat del WordPress' );
+		foreach ( array( 'value="info"', 'value="space"', 'value="join"', 'value="incident"', 'Sala nova', 'name="envelat_c[consent]"', 'name="envelat_c[website]"', 'name="envelat_c[name]"', 'value="party"' ) as $piece ) {
 			$this->assertStringContainsString( $piece, $form, $piece );
 		}
 	}
