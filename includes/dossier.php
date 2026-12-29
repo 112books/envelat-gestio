@@ -62,7 +62,7 @@ add_action( 'init', 'envelat_register_dossiers' );
 /** Valor d'un camp; les llistes sempre són llistes. */
 function envelat_dossier_get( int $id, string $key ): mixed {
 	$value = get_post_meta( $id, "envelat_d_$key", true );
-	if ( in_array( $key, array( 'spaces', 'tasks', 'budget', 'days', 'team' ), true ) ) {
+	if ( in_array( $key, array( 'spaces', 'tasks', 'budget', 'days', 'team', 'load', 'notice' ), true ) ) {
 		return is_array( $value ) ? $value : array();
 	}
 	if ( 'phase' === $key ) {
@@ -113,6 +113,13 @@ function envelat_dossier_save( int $id, array $input ): void {
 	}
 	if ( isset( $input['team'] ) ) {
 		$set( 'team', envelat_team_clean( (array) $input['team'] ) );
+	}
+	if ( isset( $input['load'] ) ) {
+		$set( 'load', envelat_load_clean( (array) $input['load'] ) );
+	}
+	if ( isset( $input['notice'] ) ) {
+		$notice = envelat_notice_clean( (array) $input['notice'] );
+		$set( 'notice', envelat_notice_lines( $notice ) ? $notice : array() );
 	}
 	if ( isset( $input['budget'] ) ) {
 		$set( 'budget', envelat_budget_clean( (array) $input['budget'] ) );

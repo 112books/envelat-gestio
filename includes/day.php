@@ -339,6 +339,7 @@ function envelat_day_event( int $id ): string {
 
 	$out .= '<div class="panel" data-panel="day"><div class="columns"><div>' . envelat_day_timeline( $id );
 	$tasks = envelat_dossier_get( $id, 'tasks' );
+	$out .= envelat_load_screen( $id );
 	if ( $tasks ) {
 		$out .= '<h2>' . esc_html__( 'Tasks', 'envelat-gestio' ) . '</h2>';
 		foreach ( $tasks as $i => $task ) {

@@ -69,3 +69,4 @@ ul.contacts .buttons{grid-column:1/-1}
 .profile{max-width:480px}
 @media (max-width:420px){.call{padding:0 11px}ul.contacts .buttons,.phones .buttons{gap:6px}}
 .camera{margin:8px 0}.camera [hidden],.camera[hidden]{display:none}.camera video{display:block;width:100%;max-width:320px;aspect-ratio:1;object-fit:cover;background:#14120f;margin-bottom:8px}.camera .view .btn{margin-bottom:8px}
+.load dt{margin-top:8px}.load dd{margin:0}

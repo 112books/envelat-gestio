@@ -1,0 +1,4 @@
+.envelat-notice{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:10px 16px;background:var(--notice);color:var(--on-notice);position:relative;z-index:1000}
+.envelat-notice[hidden],.envelat-notice p[hidden]{display:none}
+.envelat-notice div{flex:1;min-width:0}.envelat-notice p{margin:0;padding:2px 0;font-size:16px;line-height:1.4}
+.envelat-notice button{flex:none;width:44px;height:44px;border:2px solid currentColor;background:none;color:inherit;font-size:26px;line-height:1;cursor:pointer;padding:0}

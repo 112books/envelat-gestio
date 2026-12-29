@@ -61,6 +61,8 @@ function envelat_gestio_apply_settings( array $settings, array $input ): array {
 	}
 	$settings['day_no_whatsapp'] = ! empty( $input['day_no_whatsapp'] );
 	$settings['day_no_telegram'] = ! empty( $input['day_no_telegram'] );
+	$settings['notice_on']      = ! empty( $input['notice_on'] );
+	$settings['notice_general'] = envelat_notice_clean( (array) ( $input['notice_general'] ?? array() ) );
 	// Són caselles: si no arriben, és que estan desmarcades.
 	$settings['trust_words']        = ! empty( $input['trust_words'] );
 	$settings['delete_people_data'] = ! empty( $input['delete_people_data'] );
@@ -96,6 +98,14 @@ function envelat_gestio_settings_sections(): void {
 	envelat_check( 'day_no_telegram', __( 'Do not offer Telegram on the event day screen.', 'envelat-gestio' ) );
 
 	$brand = envelat_brand();
+	echo '<h2>' . esc_html__( 'Access notices on the website', 'envelat-gestio' ) . '</h2>';
+	envelat_check( 'notice_on', __( 'Show access notices on the public website, in a bar that visitors can close.', 'envelat-gestio' ) );
+	$general = (array) envelat_setting( 'notice_general' );
+	echo '<p><strong>' . esc_html__( 'General notice, without any event', 'envelat-gestio' ) . '</strong></p>';
+	envelat_notice_fields( 'envelat[notice_general]', $general );
+	foreach ( array( 'from' => __( 'From day', 'envelat-gestio' ), 'to' => __( 'To day', 'envelat-gestio' ) ) as $key => $label ) {
+		printf( '<label style="margin-right:1em">%s <input type="date" name="envelat[notice_general][%s]" value="%s"></label>', esc_html( $label ), esc_attr( $key ), esc_attr( $general[ $key ] ?? '' ) );
+	}
 	echo '<h2>' . esc_html__( 'Look of emails and personal page', 'envelat-gestio' ) . '</h2>';
 	echo '<p><label for="envelat-logo">' . esc_html__( 'Logo (PNG, JPG or WebP)', 'envelat-gestio' ) . '</label><br><input type="file" id="envelat-logo" name="envelat_logo" accept="image/png,image/jpeg,image/gif,image/webp"></p>';
 	if ( $brand['logo'] ) {
