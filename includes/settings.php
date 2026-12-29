@@ -54,7 +54,7 @@ function envelat_gestio_apply_settings( array $settings, array $input ): array {
 	if ( isset( $input['brand_logo'] ) ) {
 		$settings['brand_logo'] = absint( $input['brand_logo'] );
 	}
-	foreach ( array( 'day_phones', 'day_checklist', 'day_incident_kinds', 'day_roles', 'promo_material', 'promo_channels', 'payment_info' ) as $key ) {
+	foreach ( array( 'day_phones', 'day_checklist', 'day_incident_kinds', 'day_roles', 'promo_material', 'promo_channels', 'payment_info', 'contact_max_end', 'contact_min_days', 'contact_no_party', 'contact_politics' ) as $key ) {
 		if ( isset( $input[ $key ] ) ) {
 			$settings[ $key ] = sanitize_textarea_field( $input[ $key ] );
 		}
@@ -97,6 +97,13 @@ function envelat_gestio_settings_sections(): void {
 
 	envelat_check( 'day_no_whatsapp', __( 'Do not offer WhatsApp on the event day screen.', 'envelat-gestio' ) );
 	envelat_check( 'day_no_telegram', __( 'Do not offer Telegram on the event day screen.', 'envelat-gestio' ) );
+
+	echo '<h2>' . esc_html__( 'Web form', 'envelat-gestio' ) . '</h2><p>' . esc_html__( 'Add it to any page with [envelat_contact]. Messages go to the contact email of the organisation.', 'envelat-gestio' ) . '</p>';
+	$rules = envelat_contact_rules();
+	printf( '<p><label>%s <input type="time" name="envelat[contact_max_end]" value="%s"></label> <label>%s <input type="number" min="0" class="small-text" name="envelat[contact_min_days]" value="%d"></label></p>', esc_html__( 'Activities must end by', 'envelat-gestio' ), esc_attr( $rules['max_end'] ), esc_html__( 'Days of notice asked for', 'envelat-gestio' ), (int) $rules['min_days'] );
+	foreach ( array( 'contact_no_party' => array( __( 'Answer to private parties (they cannot be sent)', 'envelat-gestio' ), $rules['no_party'] ), 'contact_politics' => array( __( 'Note for events of political parties (they arrive marked to be assessed)', 'envelat-gestio' ), $rules['politics'] ) ) as $key => list( $label, $value ) ) {
+		printf( '<p><label for="envelat-%1$s">%2$s</label><br><textarea id="envelat-%1$s" name="envelat[%1$s]" rows="2" class="large-text">%3$s</textarea></p>', esc_attr( $key ), esc_html( $label ), esc_textarea( $value ) );
+	}
 
 	echo '<h2>' . esc_html__( 'File for the organiser', 'envelat-gestio' ) . '</h2>';
 	printf( '<p><label for="envelat-payment_info">%s</label><br><textarea id="envelat-payment_info" name="envelat[payment_info]" rows="4" class="large-text">%s</textarea></p>', esc_html__( 'How to pay: bank account, concept, deadlines', 'envelat-gestio' ), esc_textarea( (string) envelat_setting( 'payment_info' ) ) );

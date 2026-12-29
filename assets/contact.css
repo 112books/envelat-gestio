@@ -1,0 +1,19 @@
+/* Hereta la lletra i els colors del tema; només ordena i marca el que cal. */
+.envelat-contact{max-width:40em}
+.envelat-contact label{display:block;margin:0 0 14px;font-weight:600}
+.envelat-contact input:not([type=radio]):not([type=checkbox]),.envelat-contact select,.envelat-contact textarea{display:block;box-sizing:border-box;width:100%;min-height:44px;margin-top:4px;padding:8px 10px;font:inherit;font-weight:400;border:1px solid #6b6b6b;background:#fff;color:#111}
+.envelat-contact fieldset{border:0;padding:0;margin:0 0 20px}.envelat-contact legend{font-size:1.3em;font-weight:700;margin-bottom:8px;padding:0}
+.envelat-contact .kinds{display:flex;flex-wrap:wrap;gap:8px}
+.envelat-contact .kinds label{margin:0}.envelat-contact .kinds input{position:absolute;opacity:0}
+.envelat-contact .kinds span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid #111;cursor:pointer}
+.envelat-contact .kinds input:checked+span{background:var(--c);border-color:var(--c);color:var(--on-c)}
+.envelat-contact .kinds input:focus-visible+span{outline:3px solid #111;outline-offset:2px}
+.envelat-contact .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:0 12px}
+.envelat-contact .note{border-left:5px solid var(--c);padding:8px 12px;margin:0 0 14px}.envelat-contact .stop{font-weight:700}
+.envelat-contact .hint{font-size:.9em;margin-top:-6px}
+.envelat-contact .ck{display:flex;gap:10px;font-weight:400}.envelat-contact .ck input{width:20px;height:20px;flex:none}
+.envelat-contact button{min-height:48px;padding:0 28px;border:0;background:var(--c);color:var(--on-c);font:700 1.15em/1 inherit;cursor:pointer}
+.envelat-contact button:disabled{opacity:.5;cursor:default}
+.envelat-contact .error{border:2px solid #a4161a;color:#a4161a;padding:8px 12px;margin-bottom:16px}.envelat-contact .ok{border:2px solid #1b5e20;color:#1b5e20;padding:12px}
+.envelat-contact .hp{position:absolute;left:-10000px}
+.envelat-contact [hidden]{display:none!important}

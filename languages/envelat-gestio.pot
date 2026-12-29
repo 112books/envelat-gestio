@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat-gestio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 16:21+0100\n"
+"POT-Creation-Date: 2026-12-29 16:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -110,6 +110,249 @@ msgstr ""
 
 #: includes/consent.php:44
 msgid "I want to be contacted about future projects."
+msgstr ""
+
+#: includes/contact.php:13
+msgid "General information"
+msgstr ""
+
+#: includes/contact.php:14
+msgid "Use of a space"
+msgstr ""
+
+#: includes/contact.php:15
+msgid "I want to take part"
+msgstr ""
+
+#: includes/contact.php:16
+msgid "Incident"
+msgstr ""
+
+#: includes/contact.php:22
+msgid "Cultural, social or community activity"
+msgstr ""
+
+#: includes/contact.php:23
+msgid "Filming or photography"
+msgstr ""
+
+#: includes/contact.php:24
+msgid "Private party (wedding, birthday, friends)"
+msgstr ""
+
+#: includes/contact.php:25
+msgid "Event of a political party"
+msgstr ""
+
+#: includes/contact.php:26
+msgid "Something else"
+msgstr ""
+
+#: includes/contact.php:32
+msgid "Propose a one-off activity"
+msgstr ""
+
+#: includes/contact.php:33
+msgid "Residency as a group"
+msgstr ""
+
+#: includes/contact.php:34
+msgid "Volunteering"
+msgstr ""
+
+#: includes/contact.php:35
+msgid "Other"
+msgstr ""
+
+#: includes/contact.php:44
+msgid ""
+"We do not lend our spaces for private parties (weddings, birthdays, "
+"gatherings of friends or similar)."
+msgstr ""
+
+#: includes/contact.php:45
+msgid ""
+"Events of political parties are assessed one by one; sending this form does "
+"not mean acceptance."
+msgstr ""
+
+#: includes/contact.php:68
+msgid "It could not be sent. Reload the page and try again in a few seconds."
+msgstr ""
+
+#: includes/contact.php:71
+msgid "Too many messages in a short time. Try again in an hour or call us."
+msgstr ""
+
+#: includes/contact.php:89
+msgid "Choose what you need."
+msgstr ""
+
+#: includes/contact.php:92
+msgid "Write your name, a correct email address and your message."
+msgstr ""
+
+#: includes/contact.php:95
+msgid "You must accept how your data is handled."
+msgstr ""
+
+#: includes/contact.php:102
+msgid "Say what kind of activity it is."
+msgstr ""
+
+#: includes/contact.php:105
+msgid "Say which party organises it."
+msgstr ""
+
+#: includes/contact.php:108
+msgid "Choose a future date."
+msgstr ""
+
+#: includes/contact.php:112
+#, php-format
+msgid "Activities must end by %s."
+msgstr ""
+
+#: includes/contact.php:121 includes/contact.php:262 includes/invite.php:178
+#: includes/invite.php:189 includes/people-admin.php:109
+#: includes/portal.php:213 includes/profile.php:92 includes/team.php:256
+msgid "Name"
+msgstr ""
+
+#: includes/contact.php:122 includes/contact.php:262 includes/invite.php:178
+#: includes/invite.php:189 includes/people.php:123 includes/portal.php:214
+#: includes/profile.php:97
+msgid "Email"
+msgstr ""
+
+#: includes/contact.php:123 includes/contact.php:262 includes/invite.php:178
+#: includes/invite.php:189 includes/people.php:124 includes/portal.php:215
+#: includes/profile.php:94 includes/team.php:257
+msgid "Phone"
+msgstr ""
+
+#: includes/contact.php:126 includes/contact.php:251
+msgid "Kind of activity"
+msgstr ""
+
+#: includes/contact.php:127
+msgid "Political party"
+msgstr ""
+
+#: includes/contact.php:128
+msgid "Organisation"
+msgstr ""
+
+#: includes/contact.php:129
+msgid "Room"
+msgstr ""
+
+#: includes/contact.php:130 includes/contact.php:257 includes/promotion.php:253
+#: includes/team.php:234
+msgid "Date"
+msgstr ""
+
+#: includes/contact.php:131 includes/contact.php:257
+#: includes/dossier-admin.php:54
+msgid "Expected attendees"
+msgstr ""
+
+#: includes/contact.php:142
+#, php-format
+msgid "To be assessed: event of a political party (%s)"
+msgstr ""
+
+#: includes/contact.php:145
+msgid "Short notice"
+msgstr ""
+
+#: includes/contact.php:184
+msgid "Open the proposal"
+msgstr ""
+
+#: includes/contact.php:188
+#, php-format
+msgid "Web form: %s"
+msgstr ""
+
+#: includes/contact.php:191
+msgid "We have received your message. We will answer you as soon as we can."
+msgstr ""
+
+#: includes/contact.php:192
+msgid "Message received"
+msgstr ""
+
+#: includes/contact.php:227
+msgid "Choose…"
+msgstr ""
+
+#: includes/contact.php:238
+msgid "Message received. We will answer you as soon as we can."
+msgstr ""
+
+#: includes/contact.php:245
+msgid "How can we help you?"
+msgstr ""
+
+#: includes/contact.php:253
+msgid "Which party organises it"
+msgstr ""
+
+#: includes/contact.php:254
+msgid "How do you want to take part?"
+msgstr ""
+
+#: includes/contact.php:254
+msgid "Name of the activity"
+msgstr ""
+
+#: includes/contact.php:255
+msgid "Organisation or group, if any"
+msgstr ""
+
+#: includes/contact.php:256
+msgid "Room you have in mind"
+msgstr ""
+
+#: includes/contact.php:257 includes/dossier-admin.php:167
+msgid "From"
+msgstr ""
+
+#: includes/contact.php:257 includes/dossier-admin.php:167
+msgid "To"
+msgstr ""
+
+#: includes/contact.php:259
+#, php-format
+msgid "Everything must end by %1$s. Please ask at least %2$d days ahead."
+msgstr ""
+
+#: includes/contact.php:260
+#, php-format
+msgid "If it is urgent, call %s."
+msgstr ""
+
+#: includes/contact.php:260
+msgid "If it is urgent, call us."
+msgstr ""
+
+#: includes/contact.php:263
+msgid "Message"
+msgstr ""
+
+#: includes/contact.php:265
+msgid ""
+"I agree that my data is used to answer me and, if I propose an activity, to "
+"manage it."
+msgstr ""
+
+#: includes/contact.php:265
+msgid "Privacy"
+msgstr ""
+
+#: includes/contact.php:266
+msgid "Send"
 msgstr ""
 
 #: includes/dashboard.php:12 includes/dossier.php:46 includes/programme.php:32
@@ -630,10 +873,6 @@ msgstr ""
 msgid "Who proposes it"
 msgstr ""
 
-#: includes/dossier-admin.php:54
-msgid "Expected attendees"
-msgstr ""
-
 #: includes/dossier-admin.php:56
 msgid "Contact (name, phone, email)"
 msgstr ""
@@ -720,14 +959,6 @@ msgstr ""
 msgid "Free all month."
 msgstr ""
 
-#: includes/dossier-admin.php:167
-msgid "From"
-msgstr ""
-
-#: includes/dossier-admin.php:167
-msgid "To"
-msgstr ""
-
 #: includes/dossier-admin.php:167 includes/promotion.php:192
 #: includes/promotion.php:253
 msgid "What"
@@ -764,7 +995,7 @@ msgid "Production"
 msgstr ""
 
 #: includes/dossier.php:18 includes/promotion.php:219
-#: includes/promotion.php:261 includes/settings.php:104 includes/team.php:21
+#: includes/promotion.php:261 includes/settings.php:111 includes/team.php:21
 msgid "Promotion"
 msgstr ""
 
@@ -804,50 +1035,50 @@ msgstr ""
 msgid "Postponed: it needs a new date"
 msgstr ""
 
-#: includes/dossier.php:285
+#: includes/dossier.php:286
 #, php-format
 msgid "%1$s is also taken by \"%2$s\""
 msgstr ""
 
-#: includes/dossier.php:290
+#: includes/dossier.php:291
 #, php-format
 msgid "The provisional booking expired on %s"
 msgstr ""
 
-#: includes/dossier.php:290
+#: includes/dossier.php:291
 #, php-format
 msgid "The provisional booking expires on %s"
 msgstr ""
 
-#: includes/dossier.php:293
+#: includes/dossier.php:294
 msgid "No date"
 msgstr ""
 
-#: includes/dossier.php:295
+#: includes/dossier.php:296
 msgid "The date has passed without a decision"
 msgstr ""
 
-#: includes/dossier.php:295
+#: includes/dossier.php:296
 msgid "Waiting for a decision"
 msgstr ""
 
-#: includes/dossier.php:301
+#: includes/dossier.php:302
 #, php-format
 msgid "%d task overdue"
 msgid_plural "%d tasks overdue"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/dossier.php:304
+#: includes/dossier.php:305
 msgid "No room assigned"
 msgstr ""
 
-#: includes/dossier.php:311
+#: includes/dossier.php:312
 #, php-format
 msgid "%1$d expected for a capacity of %2$d"
 msgstr ""
 
-#: includes/dossier.php:316
+#: includes/dossier.php:317
 msgid "Nobody responsible"
 msgstr ""
 
@@ -1047,22 +1278,6 @@ msgstr ""
 msgid ""
 "Each person receives an email with the QR code of the event day screen. "
 "Passwords are never sent: room managers get a link to choose their own."
-msgstr ""
-
-#: includes/invite.php:178 includes/invite.php:189
-#: includes/people-admin.php:109 includes/portal.php:213
-#: includes/profile.php:92 includes/team.php:256
-msgid "Name"
-msgstr ""
-
-#: includes/invite.php:178 includes/invite.php:189 includes/people.php:123
-#: includes/portal.php:214 includes/profile.php:97
-msgid "Email"
-msgstr ""
-
-#: includes/invite.php:178 includes/invite.php:189 includes/people.php:124
-#: includes/portal.php:215 includes/profile.php:94 includes/team.php:257
-msgid "Phone"
 msgstr ""
 
 #: includes/invite.php:178
@@ -1407,7 +1622,7 @@ msgstr ""
 msgid "Not accepted yet."
 msgstr ""
 
-#: includes/organiser.php:328 includes/settings.php:101
+#: includes/organiser.php:328 includes/settings.php:108
 msgid "File for the organiser"
 msgstr ""
 
@@ -2112,10 +2327,6 @@ msgstr ""
 msgid "Nothing pending."
 msgstr ""
 
-#: includes/promotion.php:253 includes/team.php:234
-msgid "Date"
-msgstr ""
-
 #: includes/promotion.php:253
 msgid "Action"
 msgstr ""
@@ -2350,80 +2561,107 @@ msgstr ""
 msgid "Do not offer Telegram on the event day screen."
 msgstr ""
 
-#: includes/settings.php:102
+#: includes/settings.php:101
+msgid "Web form"
+msgstr ""
+
+#: includes/settings.php:101
+msgid ""
+"Add it to any page with [envelat_contact]. Messages go to the contact email "
+"of the organisation."
+msgstr ""
+
+#: includes/settings.php:103
+msgid "Activities must end by"
+msgstr ""
+
+#: includes/settings.php:103
+msgid "Days of notice asked for"
+msgstr ""
+
+#: includes/settings.php:104
+msgid "Answer to private parties (they cannot be sent)"
+msgstr ""
+
+#: includes/settings.php:104
+msgid ""
+"Note for events of political parties (they arrive marked to be assessed)"
+msgstr ""
+
+#: includes/settings.php:109
 msgid "How to pay: bank account, concept, deadlines"
 msgstr ""
 
-#: includes/settings.php:106
+#: includes/settings.php:113
 msgid "Usual material, one per line as \"Name | size or format | days before\""
 msgstr ""
 
-#: includes/settings.php:107
+#: includes/settings.php:114
 msgid "Usual channels, one per line as \"Name | days before\""
 msgstr ""
 
-#: includes/settings.php:113
+#: includes/settings.php:120
 msgid "Access notices on the website"
 msgstr ""
 
-#: includes/settings.php:114
+#: includes/settings.php:121
 msgid ""
 "Show access notices on the public website, in a side card that visitors can "
 "hide."
 msgstr ""
 
-#: includes/settings.php:115
+#: includes/settings.php:122
 msgid ""
 "Also show a notice when the forecast has weather alerts (needs the weather "
 "forecast switched on)."
 msgstr ""
 
-#: includes/settings.php:117
+#: includes/settings.php:124
 msgid "General notice, without any event"
 msgstr ""
 
-#: includes/settings.php:119
+#: includes/settings.php:126
 msgid "From day"
 msgstr ""
 
-#: includes/settings.php:119
+#: includes/settings.php:126
 msgid "To day"
 msgstr ""
 
-#: includes/settings.php:122
+#: includes/settings.php:129
 msgid "Look of emails and personal page"
 msgstr ""
 
-#: includes/settings.php:123
+#: includes/settings.php:130
 msgid "Logo (PNG, JPG or WebP)"
 msgstr ""
 
-#: includes/settings.php:125
+#: includes/settings.php:132
 msgid "Remove the logo"
 msgstr ""
 
-#: includes/settings.php:127
+#: includes/settings.php:134
 msgid "Brand colour"
 msgstr ""
 
-#: includes/settings.php:130
+#: includes/settings.php:137
 msgid "Profile"
 msgstr ""
 
-#: includes/settings.php:133
+#: includes/settings.php:140
 msgid "Light header"
 msgstr ""
 
-#: includes/settings.php:134
+#: includes/settings.php:141
 msgid "Dark header"
 msgstr ""
 
-#: includes/settings.php:139
+#: includes/settings.php:146
 msgid ""
 "Use a trust word for each person. Tell it to them before sending the link."
 msgstr ""
 
-#: includes/settings.php:141
+#: includes/settings.php:148
 msgid "Delete people and acceptance records when Envelat Gestió is deleted."
 msgstr ""
 

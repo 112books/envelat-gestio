@@ -273,7 +273,8 @@ function envelat_dossier_missing( int $id ): array {
 	if ( in_array( $phase, array( 'tancat', 'rebutjat', 'cancellat' ), true ) ) {
 		return array();
 	}
-	$out      = array();
+	// El que el formulari del web ha marcat per revisar, mentre no s'hagi decidit.
+	$out      = in_array( $phase, envelat_approved_phases(), true ) ? array() : array_values( array_filter( (array) get_post_meta( $id, 'envelat_d_flags', true ) ) );
 	$today    = current_datetime()->format( 'Y-m-d' );
 	$approved = in_array( $phase, envelat_approved_phases(), true );
 	$start    = envelat_dossier_get( $id, 'start' );
