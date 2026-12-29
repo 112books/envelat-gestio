@@ -168,6 +168,10 @@ function envelat_promo_message( int $id ): string {
 }
 
 function envelat_promo_box( WP_Post $post ): void {
+	$visits = envelat_visits_line( $post->ID );
+	if ( $visits ) {
+		echo '<p><strong>' . esc_html( $visits ) . '</strong></p>';
+	}
 	$id       = $post->ID;
 	$material = envelat_dossier_get( $id, 'material' );
 	$channels = envelat_dossier_get( $id, 'channels' );

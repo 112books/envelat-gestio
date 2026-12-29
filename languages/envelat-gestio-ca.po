@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 22:07+0100\n"
+"POT-Creation-Date: 2026-12-29 22:42+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -263,7 +263,7 @@ msgstr "Entitat"
 msgid "Room"
 msgstr "Sala"
 
-#: includes/contact.php:131 includes/contact.php:260 includes/promotion.php:253
+#: includes/contact.php:131 includes/contact.php:260 includes/promotion.php:257
 #: includes/team.php:243
 msgid "Date"
 msgstr "Data"
@@ -533,10 +533,10 @@ msgstr "Dia %1$d · %2$s"
 msgid "%1$d of %2$d steps done"
 msgstr "%1$d de %2$d passos fets"
 
-#: includes/day.php:341 includes/departments.php:96
-#: includes/departments.php:102 includes/dossier-admin.php:97
-#: includes/organiser.php:187 includes/promotion.php:207
-#: includes/promotion.php:213
+#: includes/day.php:341 includes/departments.php:129
+#: includes/departments.php:135 includes/dossier-admin.php:97
+#: includes/organiser.php:187 includes/promotion.php:211
+#: includes/promotion.php:217
 msgid "Done"
 msgstr "Feta"
 
@@ -568,7 +568,7 @@ msgstr "El dia"
 msgid "Contacts"
 msgstr "Contactes"
 
-#: includes/day.php:378 includes/departments.php:134
+#: includes/day.php:378 includes/departments.php:167
 #: includes/dossier-admin.php:92
 msgid "Tasks"
 msgstr "Tasques"
@@ -729,72 +729,72 @@ msgstr ""
 "Programació\n"
 "Festes"
 
-#: includes/departments.php:72 includes/departments.php:134
-msgid "Tasks by department"
-msgstr "Tasques per departament"
-
-#: includes/departments.php:73
-msgid "All"
-msgstr "Totes"
-
-#: includes/departments.php:92
+#: includes/departments.php:75 includes/departments.php:125
 #, php-format
 msgid "%1$d of %2$d tasks done"
 msgstr "%1$d de %2$d tasques fetes"
 
-#: includes/departments.php:96 includes/dossier-admin.php:98
+#: includes/departments.php:105 includes/departments.php:167
+msgid "Tasks by department"
+msgstr "Tasques per departament"
+
+#: includes/departments.php:106
+msgid "All"
+msgstr "Totes"
+
+#: includes/departments.php:129 includes/dossier-admin.php:98
 msgid "Task"
 msgstr "Tasca"
 
-#: includes/departments.php:96 includes/dossier-admin.php:99
+#: includes/departments.php:129 includes/dossier-admin.php:99
 msgid "Department"
 msgstr "Departament"
 
-#: includes/departments.php:96 includes/departments.php:104
+#: includes/departments.php:129 includes/departments.php:137
 #: includes/dossier-admin.php:100
 msgid "Who"
 msgstr "Qui"
 
-#: includes/departments.php:96 includes/departments.php:108
+#: includes/departments.php:129 includes/departments.php:141
 msgid "Day"
 msgstr "Dia"
 
-#: includes/departments.php:96 includes/departments.php:109
+#: includes/departments.php:129 includes/departments.php:142
 #: includes/dossier-admin.php:102
 msgid "Time"
 msgstr "Hora"
 
-#: includes/departments.php:111
+#: includes/departments.php:144
 msgid "Save"
 msgstr "Desa"
 
-#: includes/departments.php:114
+#: includes/departments.php:147
 msgid "No tasks pending. They are written in each accepted proposal."
 msgstr "No hi ha tasques pendents. S’escriuen a cada proposta acceptada."
 
-#: includes/departments.php:123 includes/import-nau.php:102
+#: includes/departments.php:156 includes/import-nau.php:102
 #: includes/invite.php:113 includes/invite.php:202 includes/organiser.php:359
 #: includes/organiser.php:386 includes/people-admin.php:174
 #: includes/profile.php:31 includes/services.php:278
 msgid "You are not allowed to do this."
 msgstr "No teniu permís per fer això."
 
-#: includes/departments.php:140
+#: includes/departments.php:173
 msgid "Departments"
 msgstr "Departaments"
 
-#: includes/departments.php:141
+#: includes/departments.php:174
 msgid ""
 "One department or committee per line. Save to choose who heads each new one."
 msgstr ""
 "Un departament o comissió per línia. Deseu per triar el cap de cada un de "
 "nou."
 
-#: includes/departments.php:142
+#: includes/departments.php:175
 msgid "Nobody"
 msgstr "Ningú"
 
-#: includes/departments.php:146
+#: includes/departments.php:179
 #, php-format
 msgid "Head of %s"
 msgstr "Cap de %s"
@@ -1089,7 +1089,7 @@ msgstr "Responsable"
 
 #: includes/dossier-admin.php:52 includes/dossier-admin.php:113
 #: includes/dossier-admin.php:129 includes/dossier.php:14
-#: includes/dossier.php:45 includes/dossier.php:47 includes/promotion.php:253
+#: includes/dossier.php:45 includes/dossier.php:47 includes/promotion.php:257
 msgid "Proposal"
 msgstr "Proposta"
 
@@ -1166,8 +1166,8 @@ msgstr "Motiu de la decisió o condicions"
 msgid "Task %d"
 msgstr "Tasca %d"
 
-#: includes/dossier-admin.php:101 includes/promotion.php:188
-#: includes/promotion.php:193
+#: includes/dossier-admin.php:101 includes/promotion.php:192
+#: includes/promotion.php:197
 msgid "By"
 msgstr "Abans del"
 
@@ -1181,7 +1181,7 @@ msgid "Days and team"
 msgstr "Dies i equip"
 
 #: includes/dossier-admin.php:133 includes/dossier.php:18
-#: includes/promotion.php:219 includes/promotion.php:261
+#: includes/promotion.php:223 includes/promotion.php:265
 #: includes/settings.php:115 includes/team.php:21
 msgid "Promotion"
 msgstr "Difusió"
@@ -1206,8 +1206,8 @@ msgstr "Sense sala"
 msgid "Free all month."
 msgstr "Lliure tot el mes."
 
-#: includes/dossier-admin.php:207 includes/promotion.php:192
-#: includes/promotion.php:253
+#: includes/dossier-admin.php:207 includes/promotion.php:196
+#: includes/promotion.php:257
 msgid "What"
 msgstr "Què"
 
@@ -2603,7 +2603,7 @@ msgstr "abans del %s"
 msgid "Thank you."
 msgstr "Gràcies."
 
-#: includes/promotion.php:185
+#: includes/promotion.php:189
 msgid ""
 "Add the usual material and channels when saving, with dates counted back "
 "from the event"
@@ -2611,63 +2611,63 @@ msgstr ""
 "En desar, afegeix el material i els canals habituals, amb dates comptades "
 "des del dia de l’esdeveniment"
 
-#: includes/promotion.php:187
+#: includes/promotion.php:191
 msgid "Material"
 msgstr "Material"
 
-#: includes/promotion.php:188
+#: includes/promotion.php:192
 msgid "What, and its size or format"
 msgstr "Què, i mida o format"
 
-#: includes/promotion.php:188 includes/promotion.php:194
+#: includes/promotion.php:192 includes/promotion.php:198
 msgid "State"
 msgstr "Estat"
 
-#: includes/promotion.php:188 includes/promotion.php:198
+#: includes/promotion.php:192 includes/promotion.php:202
 msgid "Sent by the organiser"
 msgstr "L’envia l’organitzador"
 
-#: includes/promotion.php:192
+#: includes/promotion.php:196
 msgid "Size or format"
 msgstr "Mida o format"
 
-#: includes/promotion.php:203
+#: includes/promotion.php:207
 msgid "Message to ask the organiser for what is missing (copy it)"
 msgstr "Missatge per demanar a l’organitzador el que falta (copieu-lo)"
 
-#: includes/promotion.php:206
+#: includes/promotion.php:210
 msgid "Channels"
 msgstr "Canals"
 
-#: includes/promotion.php:207 includes/promotion.php:211
+#: includes/promotion.php:211 includes/promotion.php:215
 msgid "Where"
 msgstr "On"
 
-#: includes/promotion.php:207 includes/promotion.php:212
+#: includes/promotion.php:211 includes/promotion.php:216
 msgid "When to publish"
 msgstr "Quan es publica"
 
-#: includes/promotion.php:238
+#: includes/promotion.php:242
 msgid "Publish"
 msgstr "Publicar"
 
-#: includes/promotion.php:243
+#: includes/promotion.php:247
 msgid "Receive"
 msgstr "Rebre"
 
-#: includes/promotion.php:248
+#: includes/promotion.php:252
 msgid "Promotion: the next 30 days"
 msgstr "Promoció: els pròxims 30 dies"
 
-#: includes/promotion.php:250
+#: includes/promotion.php:254
 msgid "Nothing pending."
 msgstr "Res pendent."
 
-#: includes/promotion.php:253
+#: includes/promotion.php:257
 msgid "Action"
 msgstr "Acció"
 
-#: includes/promotion.php:255
+#: includes/promotion.php:259
 msgid "Late"
 msgstr "Fora de termini"
 
@@ -3180,3 +3180,14 @@ msgid ""
 msgstr ""
 "Els noms de l’equip s’envien a Telegram: digueu-ho al text de protecció de "
 "dades. Entrar al grup és voluntari."
+
+#: includes/visits.php:43
+msgid ""
+"Website: the event page is not among the 100 most visited of the last 90 "
+"days."
+msgstr "Web: la pàgina de l’esdeveniment no és entre les 100 més visitades dels últims 90 dies."
+
+#: includes/visits.php:46
+#, php-format
+msgid "Website: %s visits to the event page in the last 90 days."
+msgstr "Web: %s visites a la pàgina de l’esdeveniment els últims 90 dies."
