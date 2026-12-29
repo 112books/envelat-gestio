@@ -6,3 +6,9 @@ Forma part d'"Envelat - Agenda i gestió d'esdeveniments", de [LinuxBCN.com](htt
     tests/run.sh    # cal Node; l'agenda s'agafa de ../lliure
 
 GPL-2.0 o posterior.
+
+## Envelat
+
+- Project page: https://linuxbcn.com/en/projectes/envelat/
+- Demo and documentation: https://envelat.linuxbcn.com/en/
+- Made by [LinuxBCN](https://linuxbcn.com/)
