@@ -21,7 +21,9 @@ function envelat_load_clean( array $input ): array {
 	);
 	$chairs        = min( 100000, max( 0, (int) ( $input['chairs'] ?? 0 ) ) );
 	$out['chairs'] = $chairs ? (string) $chairs : '';
-	$out['chairs_who'] = sanitize_text_field( (string) ( $input['chairs_who'] ?? '' ) );
+	$out['chairs_who']  = sanitize_text_field( (string) ( $input['chairs_who'] ?? '' ) );
+	$user               = absint( $input['chairs_user'] ?? 0 );
+	$out['chairs_user'] = $user && get_userdata( $user ) ? (string) $user : '';
 	foreach ( array( 'in_from', 'in_to', 'out_from', 'out_to' ) as $key ) {
 		$out[ $key ] = envelat_clean_datetime( (string) ( $input[ $key ] ?? '' ) );
 	}
@@ -121,6 +123,14 @@ function envelat_load_box( WP_Post $post ): void {
 
 	printf( '<h3>%s</h3><p><label style="margin-right:1em">%s <input type="number" min="0" class="small-text" name="envelat_d[load][chairs]" value="%s"></label><label>%s <input type="text" class="regular-text" name="envelat_d[load][chairs_who]" value="%s"></label></p>', esc_html__( 'Chairs', 'envelat-gestio' ), esc_html__( 'How many chairs are needed', 'envelat-gestio' ), esc_attr( $load['chairs'] ?? '' ), esc_html__( 'Who sets them out and puts them away', 'envelat-gestio' ), esc_attr( $load['chairs_who'] ?? '' ) );
 
+	$people = array( '' => __( 'Nobody yet', 'envelat-gestio' ) );
+	foreach ( get_users( array( 'capability__in' => array( 'envelat_day', ENVELAT_DOSSIER_CAP ), 'number' => 200 ) ) as $user ) {
+		$people[ $user->ID ] = $user->display_name;
+	}
+	echo '<p>';
+	envelat_dossier_select( 'envelat_d[load][chairs_user]', $people, $load['chairs_user'] ?? '', __( 'Task for', 'envelat-gestio' ) );
+	echo '</p><p class="description">' . esc_html__( 'With a number of chairs, a task is created for that person, to be ticked on the event day screen.', 'envelat-gestio' ) . '</p>';
+
 	echo '<h3>' . esc_html__( 'Access notice on the website', 'envelat-gestio' ) . '</h3><p>' . esc_html__( 'Shown to everyone from a few days before until the event ends, only once it is accepted.', 'envelat-gestio' ) . '</p>';
 	if ( ! envelat_setting( 'notice_on' ) ) {
 		echo '<p><strong>' . esc_html__( 'Website notices are switched off. Switch them on in the Envelat settings.', 'envelat-gestio' ) . '</strong></p>';
@@ -141,6 +151,43 @@ function envelat_load_boxes(): void {
 	add_meta_box( 'envelat-load', __( 'Loading, unloading and access', 'envelat-gestio' ), 'envelat_load_box', 'envelat_dossier', 'normal', 'default' );
 }
 add_action( 'add_meta_boxes', 'envelat_load_boxes' );
+
+/** Posar cadires és feina d'algú: una tasca que segueix el nombre i el responsable. */
+function envelat_chairs_task( int $id ): void {
+	$load  = envelat_dossier_get( $id, 'load' );
+	$tasks = envelat_dossier_get( $id, 'tasks' );
+	$key   = false;
+	foreach ( $tasks as $i => $task ) {
+		if ( 'chairs' === ( $task['auto'] ?? '' ) ) {
+			$key = $i;
+		}
+	}
+	if ( empty( $load['chairs'] ) ) {
+		if ( false === $key ) {
+			return;
+		}
+		unset( $tasks[ $key ] );
+	} else {
+		$task = array(
+			/* translators: %s: nombre de cadires. */
+			'text' => sprintf( __( 'Set out and put away %s chairs', 'envelat-gestio' ), $load['chairs'] ),
+			'user' => (int) ( $load['chairs_user'] ?? 0 ),
+			'due'  => substr( (string) envelat_dossier_get( $id, 'start' ), 0, 10 ),
+			'done' => false !== $key && $tasks[ $key ]['done'],
+			'auto' => 'chairs',
+		);
+		if ( false === $key ) {
+			$tasks[] = $task;
+		} else {
+			$tasks[ $key ] = $task;
+		}
+	}
+	if ( $tasks ) {
+		update_post_meta( $id, 'envelat_d_tasks', wp_slash( array_values( $tasks ) ) );
+	} else {
+		delete_post_meta( $id, 'envelat_d_tasks' );
+	}
+}
 
 /** El bloc a la pantalla del dia; '' si no hi ha res escrit. */
 function envelat_load_screen( int $id ): string {

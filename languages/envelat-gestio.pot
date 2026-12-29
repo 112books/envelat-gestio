@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat-gestio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 12:36+0100\n"
+"POT-Creation-Date: 2026-12-29 12:40+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -82,16 +82,16 @@ msgstr ""
 msgid "I want to be contacted about future projects."
 msgstr ""
 
-#: includes/dashboard.php:12 includes/dossier.php:45
+#: includes/dashboard.php:12 includes/dossier.php:46
 msgid "New proposal"
 msgstr ""
 
-#: includes/dashboard.php:13 includes/dossier.php:43 includes/dossier.php:47
+#: includes/dashboard.php:13 includes/dossier.php:44 includes/dossier.php:48
 msgid "Event files"
 msgstr ""
 
-#: includes/dashboard.php:14 includes/dossier-admin.php:147
-#: includes/dossier-admin.php:170
+#: includes/dashboard.php:14 includes/dossier-admin.php:150
+#: includes/dossier-admin.php:173
 msgid "Room occupancy"
 msgstr ""
 
@@ -330,7 +330,7 @@ msgstr ""
 msgid "Your session has ended. Log in again to send what is waiting."
 msgstr ""
 
-#: includes/day.php:450 includes/day.php:529 includes/dossier.php:18
+#: includes/day.php:450 includes/day.php:529 includes/dossier.php:19
 #: includes/invite.php:102 includes/settings.php:86
 msgid "Event day"
 msgstr ""
@@ -355,15 +355,15 @@ msgstr ""
 msgid "Open the phone screen"
 msgstr ""
 
-#: includes/dossier-admin.php:41 includes/dossier-admin.php:116
+#: includes/dossier-admin.php:41 includes/dossier-admin.php:119
 msgid "To sort out"
 msgstr ""
 
-#: includes/dossier-admin.php:48 includes/dossier-admin.php:114
+#: includes/dossier-admin.php:48 includes/dossier-admin.php:117
 msgid "Phase"
 msgstr ""
 
-#: includes/dossier-admin.php:49 includes/dossier-admin.php:115
+#: includes/dossier-admin.php:49 includes/dossier-admin.php:118
 msgid "Responsible"
 msgstr ""
 
@@ -371,7 +371,7 @@ msgstr ""
 msgid "Open the event in the agenda"
 msgstr ""
 
-#: includes/dossier-admin.php:56 includes/dossier.php:13
+#: includes/dossier-admin.php:56 includes/dossier.php:14
 msgid "Proposal"
 msgstr ""
 
@@ -452,131 +452,131 @@ msgstr ""
 msgid "By"
 msgstr ""
 
-#: includes/dossier-admin.php:97 includes/dossier.php:44
-#: includes/dossier.php:46
+#: includes/dossier-admin.php:100 includes/dossier.php:45
+#: includes/dossier.php:47
 msgid "Event file"
 msgstr ""
 
-#: includes/dossier-admin.php:113
+#: includes/dossier-admin.php:116
 msgid "When"
 msgstr ""
 
-#: includes/dossier-admin.php:148
+#: includes/dossier-admin.php:151
 msgid "Previous month"
 msgstr ""
 
-#: includes/dossier-admin.php:148
+#: includes/dossier-admin.php:151
 msgid "Next month"
 msgstr ""
 
-#: includes/dossier-admin.php:153
+#: includes/dossier-admin.php:156
 msgid "Free all month."
 msgstr ""
 
-#: includes/dossier-admin.php:156
+#: includes/dossier-admin.php:159
 msgid "From"
 msgstr ""
 
-#: includes/dossier-admin.php:156
+#: includes/dossier-admin.php:159
 msgid "To"
 msgstr ""
 
-#: includes/dossier-admin.php:156
+#: includes/dossier-admin.php:159
 msgid "What"
 msgstr ""
 
-#: includes/dossier-admin.php:162
+#: includes/dossier-admin.php:165
 msgid "Overlaps"
 msgstr ""
 
-#: includes/dossier.php:14
+#: includes/dossier.php:15
 msgid "Under discussion"
 msgstr ""
 
-#: includes/dossier.php:15 includes/help.php:52
+#: includes/dossier.php:16 includes/help.php:52
 msgid "Accepted"
 msgstr ""
 
-#: includes/dossier.php:16
+#: includes/dossier.php:17
 msgid "Production"
 msgstr ""
 
-#: includes/dossier.php:17 includes/team.php:21
+#: includes/dossier.php:18 includes/team.php:21
 msgid "Promotion"
 msgstr ""
 
-#: includes/dossier.php:19
+#: includes/dossier.php:20
 msgid "Evaluation"
 msgstr ""
 
-#: includes/dossier.php:20
+#: includes/dossier.php:21
 msgid "Closed"
 msgstr ""
 
-#: includes/dossier.php:21
+#: includes/dossier.php:22
 msgid "Postponed"
 msgstr ""
 
-#: includes/dossier.php:22
+#: includes/dossier.php:23
 msgid "Rejected"
 msgstr ""
 
-#: includes/dossier.php:23
+#: includes/dossier.php:24
 msgid "Cancelled"
 msgstr ""
 
-#: includes/dossier.php:48
+#: includes/dossier.php:49
 msgid "No event files yet."
 msgstr ""
 
-#: includes/dossier.php:271
+#: includes/dossier.php:275
 msgid "Postponed: it needs a new date"
 msgstr ""
 
-#: includes/dossier.php:285
+#: includes/dossier.php:289
 #, php-format
 msgid "%1$s is also taken by \"%2$s\""
 msgstr ""
 
-#: includes/dossier.php:290
+#: includes/dossier.php:294
 #, php-format
 msgid "The provisional booking expired on %s"
 msgstr ""
 
-#: includes/dossier.php:290
+#: includes/dossier.php:294
 #, php-format
 msgid "The provisional booking expires on %s"
 msgstr ""
 
-#: includes/dossier.php:293
+#: includes/dossier.php:297
 msgid "No date"
 msgstr ""
 
-#: includes/dossier.php:295
+#: includes/dossier.php:299
 msgid "The date has passed without a decision"
 msgstr ""
 
-#: includes/dossier.php:295
+#: includes/dossier.php:299
 msgid "Waiting for a decision"
 msgstr ""
 
-#: includes/dossier.php:301
+#: includes/dossier.php:305
 #, php-format
 msgid "%d task overdue"
 msgid_plural "%d tasks overdue"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/dossier.php:304
+#: includes/dossier.php:308
 msgid "No room assigned"
 msgstr ""
 
-#: includes/dossier.php:311
+#: includes/dossier.php:315
 #, php-format
 msgid "%1$d expected for a capacity of %2$d"
 msgstr ""
 
-#: includes/dossier.php:316
+#: includes/dossier.php:320
 msgid "Nobody responsible"
 msgstr ""
 
@@ -840,94 +840,113 @@ msgstr ""
 msgid "You need to identify yourself or show accreditation to get in."
 msgstr ""
 
-#: includes/notices.php:104
+#: includes/notices.php:106
 msgid "Access notice"
 msgstr ""
 
-#: includes/notices.php:104
+#: includes/notices.php:106
 msgid "Close the notice"
 msgstr ""
 
-#: includes/notices.php:116
+#: includes/notices.php:118
 msgid "Loading and unloading zone"
 msgstr ""
 
-#: includes/notices.php:117
+#: includes/notices.php:119
 msgid "Loading from"
 msgstr ""
 
-#: includes/notices.php:117
+#: includes/notices.php:119
 msgid "Loading to"
 msgstr ""
 
-#: includes/notices.php:117
+#: includes/notices.php:119
 msgid "Unloading from"
 msgstr ""
 
-#: includes/notices.php:117
+#: includes/notices.php:119
 msgid "Unloading to"
 msgstr ""
 
-#: includes/notices.php:120 includes/notices.php:159
+#: includes/notices.php:122 includes/notices.php:206
 msgid "Permits and instructions"
 msgstr ""
 
-#: includes/notices.php:122 includes/notices.php:160
+#: includes/notices.php:124 includes/notices.php:207
 msgid "Chairs"
 msgstr ""
 
-#: includes/notices.php:122
+#: includes/notices.php:124
 msgid "How many chairs are needed"
 msgstr ""
 
-#: includes/notices.php:122
+#: includes/notices.php:124
 msgid "Who sets them out and puts them away"
 msgstr ""
 
-#: includes/notices.php:124
+#: includes/notices.php:126
+msgid "Nobody yet"
+msgstr ""
+
+#: includes/notices.php:131
+msgid "Task for"
+msgstr ""
+
+#: includes/notices.php:132
+msgid ""
+"With a number of chairs, a task is created for that person, to be ticked on "
+"the event day screen."
+msgstr ""
+
+#: includes/notices.php:134
 msgid "Access notice on the website"
 msgstr ""
 
-#: includes/notices.php:124
+#: includes/notices.php:134
 msgid ""
 "Shown to everyone from a few days before until the event ends, only once it "
 "is accepted."
 msgstr ""
 
-#: includes/notices.php:126
+#: includes/notices.php:136
 msgid ""
 "Website notices are switched off. Switch them on in the Envelat settings."
 msgstr ""
 
-#: includes/notices.php:129
+#: includes/notices.php:139
 msgid "Days before"
 msgstr ""
 
-#: includes/notices.php:129
+#: includes/notices.php:139
 msgid "Show the name of the event"
 msgstr ""
 
-#: includes/notices.php:137
+#: includes/notices.php:147
 msgid "Your own message"
 msgstr ""
 
-#: includes/notices.php:141
+#: includes/notices.php:151
 msgid "Loading, unloading and access"
 msgstr ""
 
-#: includes/notices.php:156
+#: includes/notices.php:173
+#, php-format
+msgid "Set out and put away %s chairs"
+msgstr ""
+
+#: includes/notices.php:203
 msgid "Zone"
 msgstr ""
 
-#: includes/notices.php:157
+#: includes/notices.php:204
 msgid "Loading"
 msgstr ""
 
-#: includes/notices.php:158
+#: includes/notices.php:205
 msgid "Unloading"
 msgstr ""
 
-#: includes/notices.php:164
+#: includes/notices.php:211
 msgid "Loading and room setup"
 msgstr ""
 

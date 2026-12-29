@@ -6,7 +6,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** Qui pot veure i tocar les dades de les persones. */
-const ENVELAT_PEOPLE_CAP = 'edit_others_posts';
+defined( 'ENVELAT_PEOPLE_CAP' ) || define( 'ENVELAT_PEOPLE_CAP', 'edit_others_posts' );
 
 function envelat_person_kinds(): array {
 	return array(

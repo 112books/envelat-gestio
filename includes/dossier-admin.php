@@ -87,6 +87,9 @@ function envelat_dossier_box( WP_Post $post ): void {
 		printf( '<label style="margin-right:1em">%s <input type="text" name="envelat_d[tasks][%d][text]" value="%s" class="regular-text"></label>', esc_html__( 'Task', 'envelat-gestio' ), (int) $n, esc_attr( $task['text'] ) );
 		envelat_dossier_select( "envelat_d[tasks][$n][user]", $users, $task['user'], __( 'Who', 'envelat-gestio' ) );
 		printf( '<label>%s<br><input type="date" name="envelat_d[tasks][%d][due]" value="%s"></label></fieldset>', esc_html__( 'By', 'envelat-gestio' ), (int) $n, esc_attr( $task['due'] ) );
+		if ( 'chairs' === ( $task['auto'] ?? '' ) ) {
+			printf( '<input type="hidden" name="envelat_d[tasks][%d][auto]" value="chairs">', (int) $n );
+		}
 	}
 	if ( 'auto-draft' !== $post->post_status && in_array( envelat_dossier_get( $id, 'phase' ), envelat_approved_phases(), true ) ) {
 		envelat_day_summary( $id );

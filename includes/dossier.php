@@ -5,7 +5,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const ENVELAT_DOSSIER_CAP = 'edit_others_posts';
+// Un web pot limitar la gestió a un permís propi definint-ho abans (mu-plugin).
+defined( 'ENVELAT_DOSSIER_CAP' ) || define( 'ENVELAT_DOSSIER_CAP', 'edit_others_posts' );
 
 /** @return array<string,string> fase => nom. */
 function envelat_phases(): array {
@@ -142,12 +143,15 @@ function envelat_dossier_save( int $id, array $input ): void {
 					'user' => absint( $task['user'] ?? 0 ),
 					'due'  => envelat_clean_date( $task['due'] ?? '' ),
 					'done' => ! empty( $task['done'] ),
-				);
+				) + ( 'chairs' === ( $task['auto'] ?? '' ) ? array( 'auto' => 'chairs' ) : array() );
 			}
 		}
 		$set( 'tasks', $tasks );
 	}
-	if ( in_array( envelat_dossier_get( $id, 'phase' ), envelat_approved_phases(), true ) && 'tancat' !== envelat_dossier_get( $id, 'phase' ) && empty( $input['no_event'] ) ) {
+	if ( isset( $input['load'] ) ) {
+		envelat_chairs_task( $id );
+	}
+	if ( apply_filters( 'envelat_dossier_auto_event', true, $id ) && in_array( envelat_dossier_get( $id, 'phase' ), envelat_approved_phases(), true ) && 'tancat' !== envelat_dossier_get( $id, 'phase' ) && empty( $input['no_event'] ) ) {
 		envelat_dossier_create_event( $id );
 	}
 }
