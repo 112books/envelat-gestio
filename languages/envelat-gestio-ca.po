@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 12:17+0100\n"
+"POT-Creation-Date: 2026-12-29 12:36+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -554,54 +554,54 @@ msgstr "Cancel·lat"
 msgid "No event files yet."
 msgstr "Encara no hi ha cap expedient."
 
-#: includes/dossier.php:263
+#: includes/dossier.php:271
 msgid "Postponed: it needs a new date"
 msgstr "Ajornat: cal una data nova"
 
-#: includes/dossier.php:277
+#: includes/dossier.php:285
 #, php-format
 msgid "%1$s is also taken by \"%2$s\""
 msgstr "%1$s també la té «%2$s»"
 
-#: includes/dossier.php:282
+#: includes/dossier.php:290
 #, php-format
 msgid "The provisional booking expired on %s"
 msgstr "La reserva provisional va caducar el %s"
 
-#: includes/dossier.php:282
+#: includes/dossier.php:290
 #, php-format
 msgid "The provisional booking expires on %s"
 msgstr "La reserva provisional caduca el %s"
 
-#: includes/dossier.php:285
+#: includes/dossier.php:293
 msgid "No date"
 msgstr "Sense data"
 
-#: includes/dossier.php:287
+#: includes/dossier.php:295
 msgid "The date has passed without a decision"
 msgstr "La data ha passat sense cap decisió"
 
-#: includes/dossier.php:287
+#: includes/dossier.php:295
 msgid "Waiting for a decision"
 msgstr "Pendent de decisió"
 
-#: includes/dossier.php:293
+#: includes/dossier.php:301
 #, php-format
 msgid "%d task overdue"
 msgid_plural "%d tasks overdue"
 msgstr[0] "%d tasca endarrerida"
 msgstr[1] "%d tasques endarrerides"
 
-#: includes/dossier.php:296
+#: includes/dossier.php:304
 msgid "No room assigned"
 msgstr "Sense sala assignada"
 
-#: includes/dossier.php:303
+#: includes/dossier.php:311
 #, php-format
 msgid "%1$d expected for a capacity of %2$d"
 msgstr "%1$d persones previstes per a un aforament de %2$d"
 
-#: includes/dossier.php:308
+#: includes/dossier.php:316
 msgid "Nobody responsible"
 msgstr "Sense responsable"
 
@@ -900,84 +900,98 @@ msgstr "L’espai roman tancat al públic."
 msgid "You need to identify yourself or show accreditation to get in."
 msgstr "Cal identificar-se o mostrar acreditació per entrar."
 
-#: includes/notices.php:99
+#: includes/notices.php:104
 msgid "Access notice"
 msgstr "Avís d’accés"
 
-#: includes/notices.php:99
+#: includes/notices.php:104
 msgid "Close the notice"
 msgstr "Tanca l’avís"
 
-#: includes/notices.php:111
+#: includes/notices.php:116
 msgid "Loading and unloading zone"
 msgstr "Zona de càrrega i descàrrega"
 
-#: includes/notices.php:112
+#: includes/notices.php:117
 msgid "Loading from"
 msgstr "Càrrega des de"
 
-#: includes/notices.php:112
+#: includes/notices.php:117
 msgid "Loading to"
 msgstr "Càrrega fins a"
 
-#: includes/notices.php:112
+#: includes/notices.php:117
 msgid "Unloading from"
 msgstr "Descàrrega des de"
 
-#: includes/notices.php:112
+#: includes/notices.php:117
 msgid "Unloading to"
 msgstr "Descàrrega fins a"
 
-#: includes/notices.php:115 includes/notices.php:152
+#: includes/notices.php:120 includes/notices.php:159
 msgid "Permits and instructions"
 msgstr "Permisos i indicacions"
 
-#: includes/notices.php:117
+#: includes/notices.php:122 includes/notices.php:160
+msgid "Chairs"
+msgstr "Cadires"
+
+#: includes/notices.php:122
+msgid "How many chairs are needed"
+msgstr "Quantes cadires calen"
+
+#: includes/notices.php:122
+msgid "Who sets them out and puts them away"
+msgstr "Qui les col·loca i les recull"
+
+#: includes/notices.php:124
 msgid "Access notice on the website"
 msgstr "Avís d’accés al web"
 
-#: includes/notices.php:117
+#: includes/notices.php:124
 msgid ""
 "Shown to everyone from a few days before until the event ends, only once it "
 "is accepted."
-msgstr "El veu tothom des d’uns dies abans fins que acaba l’esdeveniment, només quan està acceptat."
+msgstr ""
+"El veu tothom des d’uns dies abans fins que acaba l’esdeveniment, només quan "
+"està acceptat."
 
-#: includes/notices.php:119
+#: includes/notices.php:126
 msgid ""
 "Website notices are switched off. Switch them on in the Envelat settings."
 msgstr "Els avisos al web estan apagats. Activeu-los als ajustos d’Envelat."
 
-#: includes/notices.php:122
+#: includes/notices.php:129
 msgid "Days before"
 msgstr "Dies abans"
 
-#: includes/notices.php:122
+#: includes/notices.php:129
 msgid "Show the name of the event"
 msgstr "Mostra el nom de l’esdeveniment"
 
-#: includes/notices.php:130
+#: includes/notices.php:137
 msgid "Your own message"
 msgstr "Missatge propi"
 
-#: includes/notices.php:134
+#: includes/notices.php:141
 msgid "Loading, unloading and access"
 msgstr "Càrrega, descàrrega i accés"
 
-#: includes/notices.php:149
+#: includes/notices.php:156
 msgid "Zone"
 msgstr "Zona"
 
-#: includes/notices.php:150
+#: includes/notices.php:157
 msgid "Loading"
 msgstr "Càrrega"
 
-#: includes/notices.php:151
+#: includes/notices.php:158
 msgid "Unloading"
 msgstr "Descàrrega"
 
-#: includes/notices.php:156
-msgid "Loading and unloading"
-msgstr "Càrrega i descàrrega"
+#: includes/notices.php:164
+msgid "Loading and room setup"
+msgstr "Càrrega i preparació de la sala"
 
 #: includes/people-admin.php:41
 #, php-format
@@ -1741,7 +1755,8 @@ msgstr "Avisos d’accés al web"
 #: includes/settings.php:102
 msgid ""
 "Show access notices on the public website, in a bar that visitors can close."
-msgstr "Mostra els avisos d’accés al web públic, en una franja que es pot tancar."
+msgstr ""
+"Mostra els avisos d’accés al web públic, en una franja que es pot tancar."
 
 #: includes/settings.php:104
 msgid "General notice, without any event"

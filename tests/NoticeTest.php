@@ -68,4 +68,10 @@ class NoticeTest extends Envelat_TestCase {
 		update_option( 'envelat_settings', array_merge( (array) get_option( 'envelat_settings' ), array( 'notice_on' => false ) ) );
 		$this->assertSame( '', $this->banner() );
 	}
+
+	public function test_chairs_say_how_many_and_who(): void {
+		$id = $this->dossier( array( 'load' => array( 'chairs' => '80', 'chairs_who' => 'Ho fa l’organitzador' ) ) );
+		$this->assertStringContainsString( '80 · Ho fa l’organitzador', envelat_load_screen( $id ) );
+		$this->assertSame( array(), envelat_dossier_get( $this->dossier( array( 'load' => array( 'chairs' => '0' ) ) ), 'load' ) ?: array() );
+	}
 }

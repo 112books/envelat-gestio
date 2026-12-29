@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat-gestio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 12:17+0100\n"
+"POT-Creation-Date: 2026-12-29 12:36+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -529,54 +529,54 @@ msgstr ""
 msgid "No event files yet."
 msgstr ""
 
-#: includes/dossier.php:263
+#: includes/dossier.php:271
 msgid "Postponed: it needs a new date"
 msgstr ""
 
-#: includes/dossier.php:277
+#: includes/dossier.php:285
 #, php-format
 msgid "%1$s is also taken by \"%2$s\""
 msgstr ""
 
-#: includes/dossier.php:282
+#: includes/dossier.php:290
 #, php-format
 msgid "The provisional booking expired on %s"
 msgstr ""
 
-#: includes/dossier.php:282
+#: includes/dossier.php:290
 #, php-format
 msgid "The provisional booking expires on %s"
 msgstr ""
 
-#: includes/dossier.php:285
+#: includes/dossier.php:293
 msgid "No date"
 msgstr ""
 
-#: includes/dossier.php:287
+#: includes/dossier.php:295
 msgid "The date has passed without a decision"
 msgstr ""
 
-#: includes/dossier.php:287
+#: includes/dossier.php:295
 msgid "Waiting for a decision"
 msgstr ""
 
-#: includes/dossier.php:293
+#: includes/dossier.php:301
 #, php-format
 msgid "%d task overdue"
 msgid_plural "%d tasks overdue"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/dossier.php:296
+#: includes/dossier.php:304
 msgid "No room assigned"
 msgstr ""
 
-#: includes/dossier.php:303
+#: includes/dossier.php:311
 #, php-format
 msgid "%1$d expected for a capacity of %2$d"
 msgstr ""
 
-#: includes/dossier.php:308
+#: includes/dossier.php:316
 msgid "Nobody responsible"
 msgstr ""
 
@@ -840,83 +840,95 @@ msgstr ""
 msgid "You need to identify yourself or show accreditation to get in."
 msgstr ""
 
-#: includes/notices.php:99
+#: includes/notices.php:104
 msgid "Access notice"
 msgstr ""
 
-#: includes/notices.php:99
+#: includes/notices.php:104
 msgid "Close the notice"
 msgstr ""
 
-#: includes/notices.php:111
+#: includes/notices.php:116
 msgid "Loading and unloading zone"
 msgstr ""
 
-#: includes/notices.php:112
+#: includes/notices.php:117
 msgid "Loading from"
 msgstr ""
 
-#: includes/notices.php:112
+#: includes/notices.php:117
 msgid "Loading to"
 msgstr ""
 
-#: includes/notices.php:112
+#: includes/notices.php:117
 msgid "Unloading from"
 msgstr ""
 
-#: includes/notices.php:112
+#: includes/notices.php:117
 msgid "Unloading to"
 msgstr ""
 
-#: includes/notices.php:115 includes/notices.php:152
+#: includes/notices.php:120 includes/notices.php:159
 msgid "Permits and instructions"
 msgstr ""
 
-#: includes/notices.php:117
+#: includes/notices.php:122 includes/notices.php:160
+msgid "Chairs"
+msgstr ""
+
+#: includes/notices.php:122
+msgid "How many chairs are needed"
+msgstr ""
+
+#: includes/notices.php:122
+msgid "Who sets them out and puts them away"
+msgstr ""
+
+#: includes/notices.php:124
 msgid "Access notice on the website"
 msgstr ""
 
-#: includes/notices.php:117
+#: includes/notices.php:124
 msgid ""
 "Shown to everyone from a few days before until the event ends, only once it "
 "is accepted."
 msgstr ""
 
-#: includes/notices.php:119
+#: includes/notices.php:126
 msgid ""
 "Website notices are switched off. Switch them on in the Envelat settings."
 msgstr ""
 
-#: includes/notices.php:122
+#: includes/notices.php:129
 msgid "Days before"
 msgstr ""
 
-#: includes/notices.php:122
+#: includes/notices.php:129
 msgid "Show the name of the event"
 msgstr ""
 
-#: includes/notices.php:130
+#: includes/notices.php:137
 msgid "Your own message"
 msgstr ""
 
-#: includes/notices.php:134
+#: includes/notices.php:141
 msgid "Loading, unloading and access"
 msgstr ""
 
-#: includes/notices.php:149
+#: includes/notices.php:156
 msgid "Zone"
 msgstr ""
 
-#: includes/notices.php:150
+#: includes/notices.php:157
 msgid "Loading"
 msgstr ""
 
-#: includes/notices.php:151
+#: includes/notices.php:158
 msgid "Unloading"
 msgstr ""
 
-#: includes/notices.php:156
-msgid "Loading and unloading"
+#: includes/notices.php:164
+msgid "Loading and room setup"
 msgstr ""
 
 #: includes/people-admin.php:41

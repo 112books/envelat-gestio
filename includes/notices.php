@@ -19,6 +19,9 @@ function envelat_load_clean( array $input ): array {
 		'zone'    => sanitize_text_field( (string) ( $input['zone'] ?? '' ) ),
 		'permits' => sanitize_textarea_field( (string) ( $input['permits'] ?? '' ) ),
 	);
+	$chairs        = min( 100000, max( 0, (int) ( $input['chairs'] ?? 0 ) ) );
+	$out['chairs'] = $chairs ? (string) $chairs : '';
+	$out['chairs_who'] = sanitize_text_field( (string) ( $input['chairs_who'] ?? '' ) );
 	foreach ( array( 'in_from', 'in_to', 'out_from', 'out_to' ) as $key ) {
 		$out[ $key ] = envelat_clean_datetime( (string) ( $input[ $key ] ?? '' ) );
 	}
@@ -116,6 +119,8 @@ function envelat_load_box( WP_Post $post ): void {
 	}
 	printf( '</p><p><label>%s<br><textarea class="large-text" rows="2" name="envelat_d[load][permits]">%s</textarea></label></p>', esc_html__( 'Permits and instructions', 'envelat-gestio' ), esc_textarea( $load['permits'] ?? '' ) );
 
+	printf( '<h3>%s</h3><p><label style="margin-right:1em">%s <input type="number" min="0" class="small-text" name="envelat_d[load][chairs]" value="%s"></label><label>%s <input type="text" class="regular-text" name="envelat_d[load][chairs_who]" value="%s"></label></p>', esc_html__( 'Chairs', 'envelat-gestio' ), esc_html__( 'How many chairs are needed', 'envelat-gestio' ), esc_attr( $load['chairs'] ?? '' ), esc_html__( 'Who sets them out and puts them away', 'envelat-gestio' ), esc_attr( $load['chairs_who'] ?? '' ) );
+
 	echo '<h3>' . esc_html__( 'Access notice on the website', 'envelat-gestio' ) . '</h3><p>' . esc_html__( 'Shown to everyone from a few days before until the event ends, only once it is accepted.', 'envelat-gestio' ) . '</p>';
 	if ( ! envelat_setting( 'notice_on' ) ) {
 		echo '<p><strong>' . esc_html__( 'Website notices are switched off. Switch them on in the Envelat settings.', 'envelat-gestio' ) . '</strong></p>';
@@ -152,8 +157,9 @@ function envelat_load_screen( int $id ): string {
 		__( 'Loading', 'envelat-gestio' )   => $span( $load['in_from'] ?? '', $load['in_to'] ?? '' ),
 		__( 'Unloading', 'envelat-gestio' ) => $span( $load['out_from'] ?? '', $load['out_to'] ?? '' ),
 		__( 'Permits and instructions', 'envelat-gestio' ) => $load['permits'] ?? '',
+		__( 'Chairs', 'envelat-gestio' )    => implode( ' · ', array_filter( array( $load['chairs'] ?? '', $load['chairs_who'] ?? '' ) ) ),
 	) as $label => $value ) {
 		$rows .= $value ? '<dt><strong>' . esc_html( $label ) . '</strong></dt><dd>' . nl2br( esc_html( $value ) ) . '</dd>' : '';
 	}
-	return $rows ? '<h2>' . esc_html__( 'Loading and unloading', 'envelat-gestio' ) . '</h2><dl class="load">' . $rows . '</dl>' : '';
+	return $rows ? '<h2>' . esc_html__( 'Loading and room setup', 'envelat-gestio' ) . '</h2><dl class="load">' . $rows . '</dl>' : '';
 }
