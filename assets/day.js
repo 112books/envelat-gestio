@@ -123,28 +123,62 @@
     form.reset();
   });
 
-  /* La foto es retalla quadrada i es redueix al mòbil: així no puja sencera ni amb la ubicació. */
+  /* La foto es retalla quadrada i es redueix a l'aparell: així no puja sencera ni amb la ubicació. */
   var photo = document.querySelector('[data-photo]');
+  function usePhoto(source, width, height) {
+    var side = Math.min(width, height), canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 320;
+    canvas.getContext('2d').drawImage(source, (width - side) / 2, (height - side) / 2, side, side, 0, 0, 320, 320);
+    var data = canvas.toDataURL('image/jpeg', 0.82);
+    document.querySelector('[name="photo"]').value = data;
+    var preview = document.createElement('img');
+    preview.className = 'avatar';
+    preview.src = data;
+    preview.alt = '';
+    document.querySelector('.photo .avatar').replaceWith(preview);
+  }
   if (photo) photo.addEventListener('change', function () {
     var file = photo.files[0];
     if (!file) return;
     var img = new Image();
     img.onload = function () {
-      var side = Math.min(img.width, img.height), canvas = document.createElement('canvas');
-      canvas.width = canvas.height = 320;
-      canvas.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 320, 320);
-      var data = canvas.toDataURL('image/jpeg', 0.82);
-      document.querySelector('[name="photo"]').value = data;
-      var old = document.querySelector('.photo .avatar');
-      var preview = document.createElement('img');
-      preview.className = 'avatar';
-      preview.src = data;
-      preview.alt = '';
-      old.replaceWith(preview);
+      usePhoto(img, img.width, img.height);
       URL.revokeObjectURL(img.src);
     };
     img.src = URL.createObjectURL(file);
   });
+
+  var camera = document.querySelector('.camera');
+  if (camera && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+    var video = camera.querySelector('video'), view = camera.querySelector('.view');
+    var open = camera.querySelector('[data-camera-open]'), error = camera.querySelector('.camera-error'), stream = null;
+    var stop = function () {
+      if (stream) stream.getTracks().forEach(function (track) { track.stop(); });
+      stream = null;
+      view.hidden = true;
+      open.hidden = false;
+    };
+    camera.hidden = false;
+    open.addEventListener('click', function () {
+      error.hidden = true;
+      open.hidden = true;
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false })
+        .then(function (s) {
+          stream = s;
+          video.srcObject = s;
+          view.hidden = false;
+          return video.play();
+        })
+        .catch(function () { stop(); error.hidden = false; });
+    });
+    camera.querySelector('[data-camera-shot]').addEventListener('click', function () {
+      if (!video.videoWidth) return;
+      usePhoto(video, video.videoWidth, video.videoHeight);
+      stop();
+    });
+    camera.querySelector('[data-camera-close]').addEventListener('click', stop);
+    window.addEventListener('pagehide', stop);
+  }
 
   if (C.act) queue().forEach(function (i) { if (i.act === C.act) show(i.op); });
   window.addEventListener('online', flush);

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat-gestio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 11:40+0100\n"
+"POT-Creation-Date: 2026-12-29 11:57+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -395,7 +395,7 @@ msgstr ""
 msgid "Dates and rooms"
 msgstr ""
 
-#: includes/dossier-admin.php:64 includes/team.php:234
+#: includes/dossier-admin.php:64 includes/team.php:235
 msgid "Setting up from"
 msgstr ""
 
@@ -779,17 +779,17 @@ msgstr ""
 
 #: includes/invite.php:178 includes/invite.php:189
 #: includes/people-admin.php:109 includes/portal.php:213
-#: includes/profile.php:90 includes/team.php:255
+#: includes/profile.php:92 includes/team.php:256
 msgid "Name"
 msgstr ""
 
 #: includes/invite.php:178 includes/invite.php:189 includes/people.php:123
-#: includes/portal.php:214 includes/profile.php:95
+#: includes/portal.php:214 includes/profile.php:97
 msgid "Email"
 msgstr ""
 
 #: includes/invite.php:178 includes/invite.php:189 includes/people.php:124
-#: includes/portal.php:215 includes/profile.php:92 includes/team.php:256
+#: includes/portal.php:215 includes/profile.php:94 includes/team.php:257
 msgid "Phone"
 msgstr ""
 
@@ -982,7 +982,7 @@ msgstr ""
 msgid "People"
 msgstr ""
 
-#: includes/people.php:30 includes/team.php:254
+#: includes/people.php:30 includes/team.php:255
 msgid "Person"
 msgstr ""
 
@@ -1254,27 +1254,49 @@ msgstr ""
 msgid "Take or choose a photo"
 msgstr ""
 
-#: includes/profile.php:89
-msgid "Remove the photo"
+#: includes/profile.php:90
+msgid "Use the camera"
+msgstr ""
+
+#: includes/profile.php:90
+msgid "Camera preview"
+msgstr ""
+
+#: includes/profile.php:90
+msgid "Take the photo"
+msgstr ""
+
+#: includes/profile.php:90
+msgid "Cancel"
+msgstr ""
+
+#: includes/profile.php:90
+msgid ""
+"The camera cannot be used. Allow it in the browser or choose a photo from "
+"the device."
 msgstr ""
 
 #: includes/profile.php:91
-msgid "Nickname, if people know you by it"
+msgid "Remove the photo"
 msgstr ""
 
 #: includes/profile.php:93
+msgid "Nickname, if people know you by it"
+msgstr ""
+
+#: includes/profile.php:95
 msgid "WhatsApp, only if it is another number"
 msgstr ""
 
-#: includes/profile.php:94
+#: includes/profile.php:96
 msgid "Telegram user name (without it, your phone is used)"
 msgstr ""
 
-#: includes/profile.php:96
+#: includes/profile.php:98
 msgid "Current password, only to change the email"
 msgstr ""
 
-#: includes/profile.php:97
+#: includes/profile.php:99
 msgid "Save my profile"
 msgstr ""
 
@@ -1589,11 +1611,11 @@ msgstr ""
 msgid "Lighting"
 msgstr ""
 
-#: includes/team.php:198 includes/team.php:234
+#: includes/team.php:198 includes/team.php:235
 msgid "Doors open"
 msgstr ""
 
-#: includes/team.php:199 includes/team.php:234
+#: includes/team.php:199 includes/team.php:235
 msgid "Start"
 msgstr ""
 
@@ -1601,51 +1623,51 @@ msgstr ""
 msgid "End and closing"
 msgstr ""
 
-#: includes/team.php:227
+#: includes/team.php:228
 msgid "Days and times"
 msgstr ""
 
-#: includes/team.php:232
+#: includes/team.php:233
 #, php-format
 msgid "Day %d"
 msgstr ""
 
-#: includes/team.php:233
+#: includes/team.php:234
 msgid "Date"
 msgstr ""
 
-#: includes/team.php:234
+#: includes/team.php:235
 msgid "Setting up to"
 msgstr ""
 
-#: includes/team.php:234
+#: includes/team.php:235
 msgid "End"
 msgstr ""
 
-#: includes/team.php:239
+#: includes/team.php:240
 msgid "write it by hand"
 msgstr ""
 
-#: includes/team.php:247
+#: includes/team.php:248
 msgid "Team: who does what"
 msgstr ""
 
-#: includes/team.php:247
+#: includes/team.php:248
 msgid ""
 "Each one appears on the event day screen with buttons to call or write. "
 "Choose a person or write name and phone. More roles can be added in the "
 "settings."
 msgstr ""
 
-#: includes/team.php:252
+#: includes/team.php:253
 #, php-format
 msgid "Team member %d"
 msgstr ""
 
-#: includes/team.php:253
+#: includes/team.php:254
 msgid "Role"
 msgstr ""
 
-#: includes/team.php:262
+#: includes/team.php:263
 msgid "Days and team"
 msgstr ""

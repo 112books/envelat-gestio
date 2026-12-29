@@ -50,7 +50,7 @@ class ProfileTest extends Envelat_TestCase {
 	public function test_the_page_and_the_privacy_tools(): void {
 		envelat_profile_save( array( 'name' => 'Sònia', 'photo' => $this->photo(), 'telegram' => 'soni' ) );
 		$page = envelat_profile_page();
-		foreach ( array( 'capture="user"', 'name="nick"', 'name="whatsapp"', 'name="telegram"', 'envelat_profile_nonce', 'data:image/png' ) as $piece ) {
+		foreach ( array( 'capture="user"', 'data-camera-open', 'data-camera-shot', 'name="nick"', 'name="whatsapp"', 'name="telegram"', 'envelat_profile_nonce', 'data:image/png' ) as $piece ) {
 			$this->assertStringContainsString( $piece, $page, $piece );
 		}
 		$email = get_userdata( $this->user )->user_email;

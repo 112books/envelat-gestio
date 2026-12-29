@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 11:40+0100\n"
+"POT-Creation-Date: 2026-12-29 11:57+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -12,7 +12,9 @@ msgstr ""
 #: envelat-gestio.php:25
 msgid ""
 "Envelat Gestió needs a newer version of Envelat. Update Envelat to use it."
-msgstr "Envelat Gestió necessita una versió més nova d’Envelat. Actualitzeu Envelat per fer-la servir."
+msgstr ""
+"Envelat Gestió necessita una versió més nova d’Envelat. Actualitzeu Envelat "
+"per fer-la servir."
 
 #: includes/access.php:67
 #, php-format
@@ -27,7 +29,9 @@ msgstr "Escriu-lo a la pàgina que tens oberta."
 msgid ""
 "It is valid for 10 minutes. If you did not ask for it, do nothing: without "
 "your email nobody can get in."
-msgstr "És vàlid durant 10 minuts. Si no l’heu demanat, no feu res: sense el vostre correu ningú no hi pot entrar."
+msgstr ""
+"És vàlid durant 10 minuts. Si no l’heu demanat, no feu res: sense el vostre "
+"correu ningú no hi pot entrar."
 
 #: includes/access.php:71
 msgid "Your code"
@@ -67,7 +71,18 @@ msgid ""
 "Your rights: access, correct, delete, object, restrict and take your data "
 "with you, and withdraw consent at any time: %2$s. You can also complain to "
 "the data protection authority."
-msgstr "[Plantilla, cal revisió legal]\nResponsable: %1$s.\nPer a què: organitzar els projectes en què participeu (contracte o interès legítim). Per contactar-vos sobre projectes futurs cal el vostre consentiment.\nQui veu les vostres dades: l’equip organitzador. No les venem.\nQuant de temps: 12 mesos i 1 dia després del darrer projecte, si no accepteu que us tornem a contactar. Les proves d’acceptació es guarden 3 anys.\nEls vostres drets: accedir, rectificar, suprimir, oposar-vos, limitar i endur-vos les dades, i retirar el consentiment en qualsevol moment: %2$s. També podeu reclamar davant l’autoritat de protecció de dades."
+msgstr ""
+"[Plantilla, cal revisió legal]\n"
+"Responsable: %1$s.\n"
+"Per a què: organitzar els projectes en què participeu (contracte o interès "
+"legítim). Per contactar-vos sobre projectes futurs cal el vostre "
+"consentiment.\n"
+"Qui veu les vostres dades: l’equip organitzador. No les venem.\n"
+"Quant de temps: 12 mesos i 1 dia després del darrer projecte, si no accepteu "
+"que us tornem a contactar. Les proves d’acceptació es guarden 3 anys.\n"
+"Els vostres drets: accedir, rectificar, suprimir, oposar-vos, limitar i "
+"endur-vos les dades, i retirar el consentiment en qualsevol moment: %2$s. "
+"També podeu reclamar davant l’autoritat de protecció de dades."
 
 #: includes/consent.php:44
 msgid "I want to be contacted about future projects."
@@ -148,7 +163,16 @@ msgid ""
 "Closing: doors, alarm and keys\n"
 "Closing: sound and light material collected\n"
 "Closing: lost property noted"
-msgstr "Obertura: portes i sortides d’emergència lliures\nObertura: llums i corrent\nObertura: farmaciola al seu lloc\nTancament: sala buida i endreçada\nTancament: neteja i residus\nTancament: llums apagats i finestres tancades\nTancament: portes, alarma i claus\nTancament: material de so i llum recollit\nTancament: objectes perduts anotats"
+msgstr ""
+"Obertura: portes i sortides d’emergència lliures\n"
+"Obertura: llums i corrent\n"
+"Obertura: farmaciola al seu lloc\n"
+"Tancament: sala buida i endreçada\n"
+"Tancament: neteja i residus\n"
+"Tancament: llums apagats i finestres tancades\n"
+"Tancament: portes, alarma i claus\n"
+"Tancament: material de so i llum recollit\n"
+"Tancament: objectes perduts anotats"
 
 #: includes/day.php:209
 msgid ""
@@ -160,7 +184,15 @@ msgid ""
 "Public\n"
 "Suppliers\n"
 "Other"
-msgstr "So\nLlums o corrent\nAigua\nAccés i portes\nNeteja\nPúblic\nProveïdors\nAltres"
+msgstr ""
+"So\n"
+"Llums o corrent\n"
+"Aigua\n"
+"Accés i portes\n"
+"Neteja\n"
+"Públic\n"
+"Proveïdors\n"
+"Altres"
 
 #: includes/day.php:223
 #, php-format
@@ -311,7 +343,9 @@ msgstr "Tot està desat."
 msgid ""
 "There are notes not sent yet. They stay on this phone until you log in "
 "again. Log out anyway?"
-msgstr "Hi ha anotacions que encara no s’han enviat. Es quedaran en aquest telèfon fins que torneu a entrar. Voleu sortir igualment?"
+msgstr ""
+"Hi ha anotacions que encara no s’han enviat. Es quedaran en aquest telèfon "
+"fins que torneu a entrar. Voleu sortir igualment?"
 
 #: includes/day.php:445
 msgid "Saved on the phone. It will be sent when there is coverage."
@@ -386,7 +420,7 @@ msgstr "Què és"
 msgid "Dates and rooms"
 msgstr "Dates i sales"
 
-#: includes/dossier-admin.php:64 includes/team.php:234
+#: includes/dossier-admin.php:64 includes/team.php:235
 msgid "Setting up from"
 msgstr "Muntatge des de"
 
@@ -576,44 +610,60 @@ msgid ""
 "People are the contacts you need to make each event happen: suppliers, "
 "clients, collaborators and team. Here you keep how to reach them and whether "
 "they have accepted how their data is handled (GDPR)."
-msgstr "Les persones són els contactes que calen per fer possible cada esdeveniment: proveïdors, clients, col·laboradors i equip. Aquí es guarda com contactar-hi i si han acceptat com es tracten les seves dades (RGPD)."
+msgstr ""
+"Les persones són els contactes que calen per fer possible cada esdeveniment: "
+"proveïdors, clients, col·laboradors i equip. Aquí es guarda com contactar-hi "
+"i si han acceptat com es tracten les seves dades (RGPD)."
 
 #: includes/help.php:10
 msgid ""
 "An event file follows each event from the proposal to the closing: who "
 "proposes it, dates, rooms, decision and tasks. It is internal; the public "
 "never sees it."
-msgstr "L’expedient acompanya cada esdeveniment des de la proposta fins al tancament: qui el proposa, dates, sales, decisió i tasques. És intern; el públic no el veu mai."
+msgstr ""
+"L’expedient acompanya cada esdeveniment des de la proposta fins al "
+"tancament: qui el proposa, dates, sales, decisió i tasques. És intern; el "
+"públic no el veu mai."
 
 #: includes/help.php:16
 msgid ""
 "What the organisation can offer to whoever organises an event: services and "
 "material, with price, conditions and, for material, how many units there are."
-msgstr "El que l’entitat pot oferir a qui organitza un esdeveniment: serveis i material, amb preu, condicions i, per al material, quantes unitats n’hi ha."
+msgstr ""
+"El que l’entitat pot oferir a qui organitza un esdeveniment: serveis i "
+"material, amb preu, condicions i, per al material, quantes unitats n’hi ha."
 
 #: includes/help.php:17
 msgid ""
 "A service or a piece of material of the catalogue. Its price is copied into "
 "each budget when you add it."
-msgstr "Un servei o un material del catàleg. El preu es copia a cada pressupost quan l’afegiu."
+msgstr ""
+"Un servei o un material del catàleg. El preu es copia a cada pressupost quan "
+"l’afegiu."
 
 #: includes/help.php:18
 msgid ""
 "Which room is taken and when, month by month, counting setting up and taking "
 "down. Check it before saying yes to a proposal."
-msgstr "Quina sala està ocupada i quan, mes a mes, comptant muntatge i desmuntatge. Mireu-ho abans de dir que sí a una proposta."
+msgstr ""
+"Quina sala està ocupada i quan, mes a mes, comptant muntatge i desmuntatge. "
+"Mireu-ho abans de dir que sí a una proposta."
 
 #: includes/help.php:19
 msgid ""
 "The people who look after the event day. Each gets access to the phone "
 "screen with the timetable, contacts, counters and incidents."
-msgstr "Les persones que cuiden el dia de l’esdeveniment. Cadascuna té accés a la pantalla del mòbil amb horaris, contactes, comptadors i incidències."
+msgstr ""
+"Les persones que cuiden el dia de l’esdeveniment. Cadascuna té accés a la "
+"pantalla del mòbil amb horaris, contactes, comptadors i incidències."
 
 #: includes/help.php:20
 msgid ""
 "Copies the files of the previous management tool into event files. The "
 "originals are not changed."
-msgstr "Copia els expedients de l’eina de gestió anterior. Els originals no es toquen."
+msgstr ""
+"Copia els expedients de l’eina de gestió anterior. Els originals no es "
+"toquen."
 
 #: includes/help.php:33
 #, php-format
@@ -628,7 +678,8 @@ msgstr "Consentiment retirat el %s"
 #: includes/help.php:40
 #, php-format
 msgid "Must accept again (texts or conditions have changed since %s)"
-msgstr "Ha de tornar a acceptar (els textos o les condicions han canviat des del %s)"
+msgstr ""
+"Ha de tornar a acceptar (els textos o les condicions han canviat des del %s)"
 
 #: includes/help.php:40
 msgid "Not accepted yet"
@@ -639,7 +690,10 @@ msgid ""
 "To ask for it, save the person with an email address and use \"Email the "
 "link\" in the list: they review their data and accept from their own phone "
 "or computer."
-msgstr "Per demanar-ho, deseu la persona amb una adreça de correu i feu servir «Envia l’enllaç per correu» a la llista: revisa les seves dades i accepta des del seu mòbil o ordinador."
+msgstr ""
+"Per demanar-ho, deseu la persona amb una adreça de correu i feu servir "
+"«Envia l’enllaç per correu» a la llista: revisa les seves dades i accepta "
+"des del seu mòbil o ordinador."
 
 #: includes/help.php:52
 msgid "Consent withdrawn"
@@ -674,7 +728,9 @@ msgstr "Importa els expedients de gestió"
 msgid ""
 "%d files from the previous management tool are waiting. The originals are "
 "not changed. Make a backup first."
-msgstr "Hi ha %d expedients de l’eina de gestió anterior esperant. Els originals no es toquen. Feu abans una còpia de seguretat."
+msgstr ""
+"Hi ha %d expedients de l’eina de gestió anterior esperant. Els originals no "
+"es toquen. Feu abans una còpia de seguretat."
 
 #: includes/import-nau.php:96
 msgid "Import (up to 100 at a time)"
@@ -699,7 +755,9 @@ msgstr "El vostre accés per als dies d’esdeveniment a %s"
 msgid ""
 "On event days, use your phone to see the timetable, call the team, count the "
 "public and note incidents."
-msgstr "Els dies d’esdeveniment, feu servir el mòbil per veure els horaris, trucar a l’equip, comptar el públic i anotar incidències."
+msgstr ""
+"Els dies d’esdeveniment, feu servir el mòbil per veure els horaris, trucar a "
+"l’equip, comptar el públic i anotar incidències."
 
 #: includes/invite.php:82
 msgid "1. First, choose your password"
@@ -710,7 +768,10 @@ msgid ""
 "You do not have a password yet. This button lets you choose it. It works for "
 "24 hours; after that use \"Lost your password?\" on the login page. Do not "
 "forward this email."
-msgstr "Encara no teniu contrasenya. Amb aquest botó la podeu triar. Funciona durant 24 hores; després feu servir «Heu perdut la contrasenya?» a la pàgina d’entrada. No reenvieu aquest correu."
+msgstr ""
+"Encara no teniu contrasenya. Amb aquest botó la podeu triar. Funciona durant "
+"24 hores; després feu servir «Heu perdut la contrasenya?» a la pàgina "
+"d’entrada. No reenvieu aquest correu."
 
 #: includes/invite.php:84
 msgid "Choose my password"
@@ -731,7 +792,8 @@ msgstr "Escanegeu aquest codi amb la càmera del mòbil o premeu el botó."
 #: includes/invite.php:91
 #, php-format
 msgid "Log in with your user name, %s, and the password you have just chosen."
-msgstr "Entreu amb el vostre nom d’usuari, %s, i la contrasenya que acabeu de triar."
+msgstr ""
+"Entreu amb el vostre nom d’usuari, %s, i la contrasenya que acabeu de triar."
 
 #: includes/invite.php:91
 #, php-format
@@ -750,7 +812,8 @@ msgstr "Cal un nom i una adreça de correu vàlida."
 msgid ""
 "There is already a user with this address. Send them the access from the "
 "list."
-msgstr "Ja hi ha un usuari amb aquesta adreça. Envieu-li l’accés des de la llista."
+msgstr ""
+"Ja hi ha un usuari amb aquesta adreça. Envieu-li l’accés des de la llista."
 
 #: includes/invite.php:168
 msgid "Access sent."
@@ -760,27 +823,31 @@ msgstr "Accés enviat."
 msgid ""
 "It could not be sent. Check the email address and that the site can send "
 "mail."
-msgstr "No s’ha pogut enviar. Comproveu l’adreça i que el web pugui enviar correu."
+msgstr ""
+"No s’ha pogut enviar. Comproveu l’adreça i que el web pugui enviar correu."
 
 #: includes/invite.php:177
 msgid ""
 "Each person receives an email with the QR code of the event day screen. "
 "Passwords are never sent: room managers get a link to choose their own."
-msgstr "Cada persona rep un correu amb el codi QR de la pantalla del dia de l’esdeveniment. No s’envien mai contrasenyes: els encarregats de sala reben un enllaç per triar la seva."
+msgstr ""
+"Cada persona rep un correu amb el codi QR de la pantalla del dia de "
+"l’esdeveniment. No s’envien mai contrasenyes: els encarregats de sala reben "
+"un enllaç per triar la seva."
 
 #: includes/invite.php:178 includes/invite.php:189
 #: includes/people-admin.php:109 includes/portal.php:213
-#: includes/profile.php:90 includes/team.php:255
+#: includes/profile.php:92 includes/team.php:256
 msgid "Name"
 msgstr "Nom"
 
 #: includes/invite.php:178 includes/invite.php:189 includes/people.php:123
-#: includes/portal.php:214 includes/profile.php:95
+#: includes/portal.php:214 includes/profile.php:97
 msgid "Email"
 msgstr "Correu"
 
 #: includes/invite.php:178 includes/invite.php:189 includes/people.php:124
-#: includes/portal.php:215 includes/profile.php:92 includes/team.php:256
+#: includes/portal.php:215 includes/profile.php:94 includes/team.php:257
 msgid "Phone"
 msgstr "Telèfon"
 
@@ -813,7 +880,9 @@ msgstr "Codi per imprimir"
 msgid ""
 "For the venue office. It only opens the login: without an account nothing "
 "can be seen."
-msgstr "Per a l’oficina de l’espai. Només obre la pàgina d’entrada: sense un compte no es veu res."
+msgstr ""
+"Per a l’oficina de l’espai. Només obre la pàgina d’entrada: sense un compte "
+"no es veu res."
 
 #: includes/invite.php:196
 msgid "Print"
@@ -855,7 +924,9 @@ msgstr "Escriu el codi i ja hi ets."
 msgid ""
 "The button takes you to %s. The link is only yours and works for 30 days. Do "
 "not forward it."
-msgstr "El botó us porta a %s. L’enllaç és només vostre i funciona durant 30 dies. No el reenvieu."
+msgstr ""
+"El botó us porta a %s. L’enllaç és només vostre i funciona durant 30 dies. "
+"No el reenvieu."
 
 #: includes/people-admin.php:54
 msgid "We will never ask you for passwords, card numbers or payments."
@@ -937,7 +1008,9 @@ msgstr "Enllaç enviat."
 msgid ""
 "The link could not be sent. Check the email address and that the site can "
 "send mail."
-msgstr "No s’ha pogut enviar l’enllaç. Comproveu l’adreça i que el web pugui enviar correu."
+msgstr ""
+"No s’ha pogut enviar l’enllaç. Comproveu l’adreça i que el web pugui enviar "
+"correu."
 
 #: includes/people-admin.php:208
 msgid "Link revoked."
@@ -947,7 +1020,9 @@ msgstr "Enllaç revocat."
 msgid ""
 "Before sending links, fill in the organisation name, contact email and phone "
 "in Events, Settings."
-msgstr "Abans d’enviar enllaços, ompliu el nom de l’entitat, el correu i el telèfon de contacte a Esdeveniments, Ajustos."
+msgstr ""
+"Abans d’enviar enllaços, ompliu el nom de l’entitat, el correu i el telèfon "
+"de contacte a Esdeveniments, Ajustos."
 
 #: includes/people-admin.php:210
 msgid "Person erased. Acceptance records are kept."
@@ -973,7 +1048,7 @@ msgstr "Equip"
 msgid "People"
 msgstr "Persones"
 
-#: includes/people.php:30 includes/team.php:254
+#: includes/people.php:30 includes/team.php:255
 msgid "Person"
 msgstr "Persona"
 
@@ -1013,7 +1088,9 @@ msgstr "No s'ha pogut fer. Torna a obrir el teu enllaç."
 msgid ""
 "The code could not be sent. Wait a minute and try again, or contact the "
 "organisation."
-msgstr "No s’ha pogut enviar el codi. Espereu un minut i torneu-ho a provar, o contacteu amb l’entitat."
+msgstr ""
+"No s’ha pogut enviar el codi. Espereu un minut i torneu-ho a provar, o "
+"contacteu amb l’entitat."
 
 #: includes/portal.php:44
 msgid "We have sent you a code."
@@ -1029,7 +1106,8 @@ msgstr "La sessió s'ha acabat. Demana un codi nou."
 
 #: includes/portal.php:64
 msgid "The texts have changed while the page was open. Read them again."
-msgstr "Els textos han canviat mentre la pàgina era oberta. Torneu-los a llegir."
+msgstr ""
+"Els textos han canviat mentre la pàgina era oberta. Torneu-los a llegir."
 
 #: includes/portal.php:69
 msgid "To continue you have to accept the conditions."
@@ -1046,7 +1124,9 @@ msgstr "Desat. L'entitat comprovarà la teva adreça abans de fer-la servir."
 #: includes/portal.php:110
 msgid ""
 "Saved. To change your email, type the code we have sent to the new address."
-msgstr "Desat. Per canviar el correu, escriviu el codi que hem enviat a l’adreça nova."
+msgstr ""
+"Desat. Per canviar el correu, escriviu el codi que hem enviat a l’adreça "
+"nova."
 
 #: includes/portal.php:113
 msgid "Saved. Thank you."
@@ -1056,7 +1136,9 @@ msgstr "Desat. Gràcies."
 msgid ""
 "The email address of your details has been changed. If it was not you, "
 "contact the organisation."
-msgstr "S’ha canviat l’adreça de correu de les vostres dades. Si no heu estat vós, contacteu amb l’entitat."
+msgstr ""
+"S’ha canviat l’adreça de correu de les vostres dades. Si no heu estat vós, "
+"contacteu amb l’entitat."
 
 #: includes/portal.php:125
 msgid "Your email address was changed"
@@ -1106,7 +1188,8 @@ msgstr "Còpia del que has acceptat"
 #: includes/portal.php:186
 msgid ""
 "This link is not valid or has expired. Ask the organisation for a new one."
-msgstr "Aquest enllaç no és vàlid o ha caducat. Demaneu-ne un de nou a l’entitat."
+msgstr ""
+"Aquest enllaç no és vàlid o ha caducat. Demaneu-ne un de nou a l’entitat."
 
 #: includes/portal.php:192
 msgid "6-digit code"
@@ -1196,7 +1279,9 @@ msgstr "Demana que les esborrin"
 
 #: includes/privacy.php:231
 msgid "Acceptance records are kept for 3 years to defend legal claims."
-msgstr "Les proves d’acceptació es guarden 3 anys per defensar possibles reclamacions."
+msgstr ""
+"Les proves d’acceptació es guarden 3 anys per defensar possibles "
+"reclamacions."
 
 #: includes/privacy.php:263
 msgid ""
@@ -1205,7 +1290,12 @@ msgid ""
 "organiser names inside the event text. External videos load only when "
 "clicked. If the weather block is on, the venue coordinates are sent to Open-"
 "Meteo."
-msgstr "Envelat desa les dades de contacte de qui treballa als vostres esdeveniments, les proves d’acceptació i, si importeu de The Events Calendar, els noms dels organitzadors dins del text de l’esdeveniment. Els vídeos externs només es carreguen quan s’hi clica. Si el bloc del temps és actiu, les coordenades de l’espai s’envien a Open-Meteo."
+msgstr ""
+"Envelat desa les dades de contacte de qui treballa als vostres "
+"esdeveniments, les proves d’acceptació i, si importeu de The Events "
+"Calendar, els noms dels organitzadors dins del text de l’esdeveniment. Els "
+"vídeos externs només es carreguen quan s’hi clica. Si el bloc del temps és "
+"actiu, les coordenades de l’espai s’envien a Open-Meteo."
 
 #: includes/privacy.php:263
 msgid ""
@@ -1214,14 +1304,23 @@ msgid ""
 "are shown to the other members on the event day screen. That screen keeps a "
 "copy on each team phone so it works without coverage; logging out removes "
 "it. Incident notes must not name the people affected."
-msgstr "Els expedients guarden el nom i el contacte de qui proposa un esdeveniment i s’esborren un any després; les xifres es mantenen. Els telèfons de l’equip es mostren als altres membres a la pantalla del dia de l’esdeveniment. Aquesta pantalla en guarda una còpia a cada mòbil de l’equip perquè funcioni sense cobertura; en tancar la sessió s’esborra. Les anotacions d’incidències no han de dir el nom de les persones afectades."
+msgstr ""
+"Els expedients guarden el nom i el contacte de qui proposa un esdeveniment i "
+"s’esborren un any després; les xifres es mantenen. Els telèfons de l’equip "
+"es mostren als altres membres a la pantalla del dia de l’esdeveniment. "
+"Aquesta pantalla en guarda una còpia a cada mòbil de l’equip perquè funcioni "
+"sense cobertura; en tancar la sessió s’esborra. Les anotacions d’incidències "
+"no han de dir el nom de les persones afectades."
 
 #: includes/privacy.php:263
 msgid ""
 "Each team member may add a photo, nickname and messaging contacts to their "
 "own profile, seen only by people with access and removable at any time. The "
 "photo is stored with the account, not in the media library."
-msgstr "Cada membre de l’equip pot afegir al seu perfil una foto, un malnom i contactes de missatgeria, que només veu qui té accés i que pot treure quan vulgui. La foto es desa amb el compte, no a la mediateca."
+msgstr ""
+"Cada membre de l’equip pot afegir al seu perfil una foto, un malnom i "
+"contactes de missatgeria, que només veu qui té accés i que pot treure quan "
+"vulgui. La foto es desa amb el compte, no a la mediateca."
 
 #: includes/profile.php:35
 msgid "Your name is needed."
@@ -1239,33 +1338,58 @@ msgstr "Aquesta adreça de correu és d’un altre compte."
 msgid ""
 "What you write here is what the rest of the team sees on the event day, to "
 "recognise you and get in touch. Only people with access see it."
-msgstr "El que escriviu aquí és el que veu la resta de l’equip el dia de l’esdeveniment, per reconèixer-vos i contactar-vos. Només ho veu qui té accés."
+msgstr ""
+"El que escriviu aquí és el que veu la resta de l’equip el dia de "
+"l’esdeveniment, per reconèixer-vos i contactar-vos. Només ho veu qui té "
+"accés."
 
 #: includes/profile.php:88
 msgid "Take or choose a photo"
 msgstr "Fes o tria una foto"
 
-#: includes/profile.php:89
+#: includes/profile.php:90
+msgid "Use the camera"
+msgstr "Fes servir la càmera"
+
+#: includes/profile.php:90
+msgid "Camera preview"
+msgstr "Vista de la càmera"
+
+#: includes/profile.php:90
+msgid "Take the photo"
+msgstr "Fes la foto"
+
+#: includes/profile.php:90
+msgid "Cancel"
+msgstr "Cancel·la"
+
+#: includes/profile.php:90
+msgid ""
+"The camera cannot be used. Allow it in the browser or choose a photo from "
+"the device."
+msgstr "No es pot fer servir la càmera. Permeteu-la al navegador o trieu una foto de l’aparell."
+
+#: includes/profile.php:91
 msgid "Remove the photo"
 msgstr "Treu la foto"
 
-#: includes/profile.php:91
+#: includes/profile.php:93
 msgid "Nickname, if people know you by it"
 msgstr "Malnom, si us coneixen així"
 
-#: includes/profile.php:93
+#: includes/profile.php:95
 msgid "WhatsApp, only if it is another number"
 msgstr "WhatsApp, només si és un altre número"
 
-#: includes/profile.php:94
+#: includes/profile.php:96
 msgid "Telegram user name (without it, your phone is used)"
 msgstr "Usuari de Telegram (si no en poseu, es fa servir el telèfon)"
 
-#: includes/profile.php:96
+#: includes/profile.php:98
 msgid "Current password, only to change the email"
 msgstr "Contrasenya actual, només per canviar el correu"
 
-#: includes/profile.php:97
+#: includes/profile.php:99
 msgid "Save my profile"
 msgstr "Desa el meu perfil"
 
@@ -1409,7 +1533,9 @@ msgstr "Imprimeix o desa en PDF"
 msgid ""
 "Choose from the catalogue or write a line by hand. Leave the price empty to "
 "take the one in the catalogue. Included lines are listed but not added up."
-msgstr "Trieu del catàleg o escriviu una línia a mà. Deixeu el preu buit per agafar el del catàleg. Les línies incloses es llisten però no sumen."
+msgstr ""
+"Trieu del catàleg o escriviu una línia a mà. Deixeu el preu buit per agafar "
+"el del catàleg. Les línies incloses es llisten però no sumen."
 
 #: includes/services.php:247
 #, php-format
@@ -1447,7 +1573,9 @@ msgstr "El presta algú de fora de l’entitat"
 
 #: includes/services.php:288
 msgid "Units you have (only for material: warns when two events ask for more)"
-msgstr "Unitats que teniu (només per a material: avisa quan dos esdeveniments en demanen més)"
+msgstr ""
+"Unitats que teniu (només per a material: avisa quan dos esdeveniments en "
+"demanen més)"
 
 #: includes/services.php:289
 msgid "Conditions or technical details (shown on the budget)"
@@ -1469,7 +1597,9 @@ msgstr "Textos de dades personals"
 msgid ""
 "Shown to each person before they accept. Have them reviewed by your legal "
 "adviser. Empty uses the template."
-msgstr "Es mostra a cada persona abans que accepti. Feu-ho revisar per la vostra assessoria legal. Si es deixa buit s’usa la plantilla."
+msgstr ""
+"Es mostra a cada persona abans que accepti. Feu-ho revisar per la vostra "
+"assessoria legal. Si es deixa buit s’usa la plantilla."
 
 #: includes/settings.php:77
 msgid "Conditions for projects (optional)"
@@ -1483,7 +1613,9 @@ msgstr "Frase de la casella de contacte futur"
 msgid ""
 "Essential phones, one per line as \"Name | number\", the most trusted first. "
 "112 is always there."
-msgstr "Telèfons imprescindibles, un per línia com a «Nom | número», els de més confiança primer. El 112 hi és sempre."
+msgstr ""
+"Telèfons imprescindibles, un per línia com a «Nom | número», els de més "
+"confiança primer. El 112 hi és sempre."
 
 #: includes/settings.php:87
 msgid "Opening and closing checklist, one item per line"
@@ -1497,7 +1629,9 @@ msgstr "Tipus d’incidència, un per línia"
 msgid ""
 "Other team roles of your organisation, one per line (cloakroom, box "
 "office...)"
-msgstr "Altres funcions de l’equip de la vostra entitat, una per línia (guarda-roba, taquilla...)"
+msgstr ""
+"Altres funcions de l’equip de la vostra entitat, una per línia (guarda-roba, "
+"taquilla...)"
 
 #: includes/settings.php:95
 msgid "Do not offer WhatsApp on the event day screen."
@@ -1538,7 +1672,9 @@ msgstr "Capçalera fosca"
 #: includes/settings.php:116
 msgid ""
 "Use a trust word for each person. Tell it to them before sending the link."
-msgstr "Feu servir una paraula de confiança per a cada persona. Digueu-la-hi abans d’enviar l’enllaç."
+msgstr ""
+"Feu servir una paraula de confiança per a cada persona. Digueu-la-hi abans "
+"d’enviar l’enllaç."
 
 #: includes/settings.php:118
 msgid "Delete people and acceptance records when Envelat Gestió is deleted."
@@ -1580,11 +1716,11 @@ msgstr "So"
 msgid "Lighting"
 msgstr "Il·luminació"
 
-#: includes/team.php:198 includes/team.php:234
+#: includes/team.php:198 includes/team.php:235
 msgid "Doors open"
 msgstr "Obertura de portes"
 
-#: includes/team.php:199 includes/team.php:234
+#: includes/team.php:199 includes/team.php:235
 msgid "Start"
 msgstr "Inici"
 
@@ -1592,51 +1728,54 @@ msgstr "Inici"
 msgid "End and closing"
 msgstr "Finalització i tancament"
 
-#: includes/team.php:227
+#: includes/team.php:228
 msgid "Days and times"
 msgstr "Dies i horaris"
 
-#: includes/team.php:232
+#: includes/team.php:233
 #, php-format
 msgid "Day %d"
 msgstr "Dia %d"
 
-#: includes/team.php:233
+#: includes/team.php:234
 msgid "Date"
 msgstr "Data"
 
-#: includes/team.php:234
+#: includes/team.php:235
 msgid "Setting up to"
 msgstr "Muntatge fins a"
 
-#: includes/team.php:234
+#: includes/team.php:235
 msgid "End"
 msgstr "Finalització"
 
-#: includes/team.php:239
+#: includes/team.php:240
 msgid "write it by hand"
 msgstr "escriu-ho a mà"
 
-#: includes/team.php:247
+#: includes/team.php:248
 msgid "Team: who does what"
 msgstr "Equip: qui fa què"
 
-#: includes/team.php:247
+#: includes/team.php:248
 msgid ""
 "Each one appears on the event day screen with buttons to call or write. "
 "Choose a person or write name and phone. More roles can be added in the "
 "settings."
-msgstr "Cadascú surt a la pantalla del dia de l’esdeveniment amb botons per trucar o escriure. Trieu una persona o escriviu nom i telèfon. Als ajustos es poden afegir més funcions."
+msgstr ""
+"Cadascú surt a la pantalla del dia de l’esdeveniment amb botons per trucar o "
+"escriure. Trieu una persona o escriviu nom i telèfon. Als ajustos es poden "
+"afegir més funcions."
 
-#: includes/team.php:252
+#: includes/team.php:253
 #, php-format
 msgid "Team member %d"
 msgstr "Membre de l’equip %d"
 
-#: includes/team.php:253
+#: includes/team.php:254
 msgid "Role"
 msgstr "Funció"
 
-#: includes/team.php:262
+#: includes/team.php:263
 msgid "Days and team"
 msgstr "Dies i equip"
