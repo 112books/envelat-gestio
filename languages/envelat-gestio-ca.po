@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 13:41+0100\n"
+"POT-Creation-Date: 2026-12-29 13:55+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -112,7 +112,7 @@ msgid_plural "%d files have something to sort out."
 msgstr[0] "%d expedient té coses per resoldre."
 msgstr[1] "%d expedients tenen coses per resoldre."
 
-#: includes/dashboard.php:24 includes/programme.php:37
+#: includes/dashboard.php:24 includes/programme.php:38
 msgid "Event day on the phone"
 msgstr "Dia de l’esdeveniment al mòbil"
 
@@ -240,6 +240,7 @@ msgid "%1$d of %2$d steps done"
 msgstr "%1$d de %2$d passos fets"
 
 #: includes/day.php:315 includes/dossier-admin.php:81
+#: includes/promotion.php:207 includes/promotion.php:213
 msgid "Done"
 msgstr "Feta"
 
@@ -385,7 +386,7 @@ msgid "To sort out"
 msgstr "Per resoldre"
 
 #: includes/dossier-admin.php:48 includes/dossier-admin.php:112
-#: includes/programme.php:180
+#: includes/programme.php:181
 msgid "Phase"
 msgstr "Fase"
 
@@ -395,6 +396,7 @@ msgstr "Responsable"
 
 #: includes/dossier-admin.php:51 includes/dossier-admin.php:95
 #: includes/dossier.php:14 includes/dossier.php:45 includes/dossier.php:47
+#: includes/promotion.php:253
 msgid "Proposal"
 msgstr "Proposta"
 
@@ -471,7 +473,8 @@ msgstr "Tasca"
 msgid "Who"
 msgstr "Qui"
 
-#: includes/dossier-admin.php:84
+#: includes/dossier-admin.php:84 includes/promotion.php:188
+#: includes/promotion.php:193
 msgid "By"
 msgstr "Abans del"
 
@@ -503,7 +506,8 @@ msgstr "Des de"
 msgid "To"
 msgstr "Fins a"
 
-#: includes/dossier-admin.php:160
+#: includes/dossier-admin.php:160 includes/promotion.php:192
+#: includes/promotion.php:253
 msgid "What"
 msgstr "Què"
 
@@ -531,7 +535,8 @@ msgstr "Acceptat"
 msgid "Production"
 msgstr "Producció"
 
-#: includes/dossier.php:18 includes/team.php:21
+#: includes/dossier.php:18 includes/promotion.php:219
+#: includes/promotion.php:261 includes/settings.php:100 includes/team.php:21
 msgid "Promotion"
 msgstr "Difusió"
 
@@ -559,54 +564,54 @@ msgstr "Cancel·lat"
 msgid "No proposals yet."
 msgstr "Encara no hi ha cap proposta."
 
-#: includes/dossier.php:249
+#: includes/dossier.php:250
 msgid "Postponed: it needs a new date"
 msgstr "Ajornat: cal una data nova"
 
-#: includes/dossier.php:263
+#: includes/dossier.php:264
 #, php-format
 msgid "%1$s is also taken by \"%2$s\""
 msgstr "%1$s també la té «%2$s»"
 
-#: includes/dossier.php:268
+#: includes/dossier.php:269
 #, php-format
 msgid "The provisional booking expired on %s"
 msgstr "La reserva provisional va caducar el %s"
 
-#: includes/dossier.php:268
+#: includes/dossier.php:269
 #, php-format
 msgid "The provisional booking expires on %s"
 msgstr "La reserva provisional caduca el %s"
 
-#: includes/dossier.php:271
+#: includes/dossier.php:272
 msgid "No date"
 msgstr "Sense data"
 
-#: includes/dossier.php:273
+#: includes/dossier.php:274
 msgid "The date has passed without a decision"
 msgstr "La data ha passat sense cap decisió"
 
-#: includes/dossier.php:273
+#: includes/dossier.php:274
 msgid "Waiting for a decision"
 msgstr "Pendent de decisió"
 
-#: includes/dossier.php:279
+#: includes/dossier.php:280
 #, php-format
 msgid "%d task overdue"
 msgid_plural "%d tasks overdue"
 msgstr[0] "%d tasca endarrerida"
 msgstr[1] "%d tasques endarrerides"
 
-#: includes/dossier.php:282
+#: includes/dossier.php:283
 msgid "No room assigned"
 msgstr "Sense sala assignada"
 
-#: includes/dossier.php:289
+#: includes/dossier.php:290
 #, php-format
 msgid "%1$d expected for a capacity of %2$d"
 msgstr "%1$d persones previstes per a un aforament de %2$d"
 
-#: includes/dossier.php:294
+#: includes/dossier.php:295
 msgid "Nobody responsible"
 msgstr "Sense responsable"
 
@@ -1526,31 +1531,31 @@ msgstr "Contrasenya actual, només per canviar el correu"
 msgid "Save my profile"
 msgstr "Desa el meu perfil"
 
-#: includes/programme.php:33
+#: includes/programme.php:34
 msgid "Rooms"
 msgstr "Sales"
 
-#: includes/programme.php:38
+#: includes/programme.php:39
 msgid "Settings"
 msgstr "Ajustos"
 
-#: includes/programme.php:129
+#: includes/programme.php:130
 msgid "Scheduled: it is on the website."
 msgstr "Programada: ja és al web."
 
-#: includes/programme.php:129
+#: includes/programme.php:130
 msgid "View"
 msgstr "Mira-la"
 
-#: includes/programme.php:129
+#: includes/programme.php:130
 msgid "Edit the public event"
 msgstr "Edita l’esdeveniment públic"
 
-#: includes/programme.php:130
+#: includes/programme.php:131
 msgid "Update the website"
 msgstr "Actualitza al web"
 
-#: includes/programme.php:130
+#: includes/programme.php:131
 msgid ""
 "The website will take the title, description, dates and rooms of the "
 "proposal. Have you saved your changes?"
@@ -1558,50 +1563,220 @@ msgstr ""
 "El web agafarà el títol, la descripció, les dates i les sales de la "
 "proposta. Heu desat els canvis?"
 
-#: includes/programme.php:131
+#: includes/programme.php:132
 msgid "Changes to the proposal do not reach the website on their own."
 msgstr "Els canvis de la proposta no passen sols al web."
 
-#: includes/programme.php:134
+#: includes/programme.php:135
 msgid "Internal: the public cannot see it."
 msgstr "Intern: el públic no el veu."
 
-#: includes/programme.php:136
+#: includes/programme.php:137
 msgid "To publish it, it must be accepted, dated and saved."
 msgstr "Per publicar-la cal que estigui acceptada, amb data i desada."
 
-#: includes/programme.php:138
+#: includes/programme.php:139
 msgid "The person responsible for the proposal publishes it."
 msgstr "La publica la persona responsable de la proposta."
 
-#: includes/programme.php:140
+#: includes/programme.php:141
 msgid "Publish on the website"
 msgstr "Publica al web"
 
-#: includes/programme.php:140
+#: includes/programme.php:141
 msgid ""
 "It will appear on the public website right now. Have you saved your changes?"
 msgstr "Sortirà ara mateix al web públic. Heu desat els canvis?"
 
-#: includes/programme.php:146
+#: includes/programme.php:147
 msgid "Public website"
 msgstr "Web públic"
 
-#: includes/programme.php:154
+#: includes/programme.php:155
 msgid "It could not be published."
 msgstr "No s’ha pogut publicar."
 
-#: includes/programme.php:163
+#: includes/programme.php:164
 msgid "On the website"
 msgstr "Al web"
 
-#: includes/programme.php:169
+#: includes/programme.php:170
 msgid "Scheduled"
 msgstr "Programada"
 
-#: includes/programme.php:180
+#: includes/programme.php:181
 msgid "All phases"
 msgstr "Totes les fases"
+
+#: includes/promotion.php:11
+msgid "To ask for"
+msgstr "Per demanar"
+
+#: includes/promotion.php:12
+msgid "Asked for"
+msgstr "Demanat"
+
+#: includes/promotion.php:13
+msgid "Received"
+msgstr "Rebut"
+
+#: includes/promotion.php:14
+msgid "Checked and good"
+msgstr "Revisat i bo"
+
+#: includes/promotion.php:15
+msgid "Not needed"
+msgstr "No cal"
+
+#: includes/promotion.php:21
+msgid ""
+"Vertical poster for the website | 1080 × 1350 px, JPG or PNG | 30\n"
+"Wide image for the front page | 1920 × 575 px | 30\n"
+"Text about the activity | Short (2 lines) and long versions | 30\n"
+"Logos of organisers and partners | PNG, transparent background | 30\n"
+"Image credits and permissions | Author and consent of the people shown | 30\n"
+"Social media post | 1080 × 1350 px | 21\n"
+"Story | 1080 × 1920 px | 21\n"
+"Poster to print | A3, PDF | 21"
+msgstr ""
+"Cartell vertical per al web | 1080 × 1350 px, JPG o PNG | 30\n"
+"Imatge apaïsada per a la portada | 1920 × 575 px | 30\n"
+"Text de l’activitat | Versió curta (2 línies) i llarga | 30\n"
+"Logotips d’organitzadors i col·laboradors | PNG amb fons transparent | 30\n"
+"Crèdits i permisos de les imatges | Autoria i consentiment de qui hi surt | "
+"30\n"
+"Publicació per a xarxes | 1080 × 1350 px | 21\n"
+"Història (stories) | 1080 × 1920 px | 21\n"
+"Cartell per imprimir | A3, PDF | 21"
+
+#: includes/promotion.php:26
+msgid ""
+"Event page on the website | 21\n"
+"District and neighbourhood listings | 20\n"
+"Social media announcement | 15\n"
+"Press release | 15\n"
+"Posters at the venue | 10\n"
+"Community messaging group | 7\n"
+"Story the day before | 1"
+msgstr ""
+"Fitxa de l’activitat al web | 21\n"
+"Agenda del districte i entitats veïnals | 20\n"
+"Anunci a les xarxes | 15\n"
+"Nota de premsa als mitjans | 15\n"
+"Cartells a l’espai | 10\n"
+"Grup de missatgeria de la comunitat | 7\n"
+"Història de la vigília | 1"
+
+#: includes/promotion.php:142
+#, php-format
+msgid "%d material is past its deadline"
+msgid_plural "%d materials are past their deadline"
+msgstr[0] "%d material fora de termini"
+msgstr[1] "%d materials fora de termini"
+
+#: includes/promotion.php:146
+#, php-format
+msgid "%d material is due in the next days"
+msgid_plural "%d materials are due in the next days"
+msgstr[0] "%d material venç aquests dies"
+msgstr[1] "%d materials vencen aquests dies"
+
+#: includes/promotion.php:150
+#, php-format
+msgid "%d publication is pending"
+msgid_plural "%d publications are pending"
+msgstr[0] "%d publicació pendent"
+msgstr[1] "%d publicacions pendents"
+
+#: includes/promotion.php:162
+msgid "Hello,"
+msgstr "Hola,"
+
+#: includes/promotion.php:162
+#, php-format
+msgid "To announce \"%s\" we still need this material:"
+msgstr "Per difondre «%s» encara ens falta aquest material:"
+
+#: includes/promotion.php:165
+#, php-format
+msgid "by %s"
+msgstr "abans del %s"
+
+#: includes/promotion.php:167
+msgid "Thank you."
+msgstr "Gràcies."
+
+#: includes/promotion.php:185
+msgid ""
+"Add the usual material and channels when saving, with dates counted back "
+"from the event"
+msgstr ""
+"En desar, afegeix el material i els canals habituals, amb dates comptades "
+"des del dia de l’esdeveniment"
+
+#: includes/promotion.php:187
+msgid "Material"
+msgstr "Material"
+
+#: includes/promotion.php:188
+msgid "What, and its size or format"
+msgstr "Què, i mida o format"
+
+#: includes/promotion.php:188 includes/promotion.php:194
+msgid "State"
+msgstr "Estat"
+
+#: includes/promotion.php:188 includes/promotion.php:198
+msgid "Sent by the organiser"
+msgstr "L’envia l’organitzador"
+
+#: includes/promotion.php:192
+msgid "Size or format"
+msgstr "Mida o format"
+
+#: includes/promotion.php:203
+msgid "Message to ask the organiser for what is missing (copy it)"
+msgstr "Missatge per demanar a l’organitzador el que falta (copieu-lo)"
+
+#: includes/promotion.php:206
+msgid "Channels"
+msgstr "Canals"
+
+#: includes/promotion.php:207 includes/promotion.php:211
+msgid "Where"
+msgstr "On"
+
+#: includes/promotion.php:207 includes/promotion.php:212
+msgid "When to publish"
+msgstr "Quan es publica"
+
+#: includes/promotion.php:238
+msgid "Publish"
+msgstr "Publicar"
+
+#: includes/promotion.php:243
+msgid "Receive"
+msgstr "Rebre"
+
+#: includes/promotion.php:248
+msgid "Promotion: the next 30 days"
+msgstr "Promoció: els pròxims 30 dies"
+
+#: includes/promotion.php:250
+msgid "Nothing pending."
+msgstr "Res pendent."
+
+#: includes/promotion.php:253 includes/team.php:234
+msgid "Date"
+msgstr "Data"
+
+#: includes/promotion.php:253
+msgid "Action"
+msgstr "Acció"
+
+#: includes/promotion.php:255
+msgid "Late"
+msgstr "Fora de termini"
 
 #: includes/services.php:13 includes/services.php:17
 msgid "Services and material"
@@ -1851,11 +2026,20 @@ msgstr "No oferir WhatsApp a la pantalla del dia de l’esdeveniment."
 msgid "Do not offer Telegram on the event day screen."
 msgstr "No oferir Telegram a la pantalla del dia de l’esdeveniment."
 
-#: includes/settings.php:101
+#: includes/settings.php:102
+msgid "Usual material, one per line as \"Name | size or format | days before\""
+msgstr ""
+"Material habitual, un per línia com a «Nom | mida o format | dies abans»"
+
+#: includes/settings.php:103
+msgid "Usual channels, one per line as \"Name | days before\""
+msgstr "Canals habituals, un per línia com a «Nom | dies abans»"
+
+#: includes/settings.php:109
 msgid "Access notices on the website"
 msgstr "Avisos d’accés al web"
 
-#: includes/settings.php:102
+#: includes/settings.php:110
 msgid ""
 "Show access notices on the public website, in a side card that visitors can "
 "hide."
@@ -1863,54 +2047,54 @@ msgstr ""
 "Mostra els avisos d’accés al web públic, en una targeta lateral que es pot "
 "amagar."
 
-#: includes/settings.php:104
+#: includes/settings.php:112
 msgid "General notice, without any event"
 msgstr "Avís general, sense cap esdeveniment"
 
-#: includes/settings.php:106
+#: includes/settings.php:114
 msgid "From day"
 msgstr "Des del dia"
 
-#: includes/settings.php:106
+#: includes/settings.php:114
 msgid "To day"
 msgstr "Fins al dia"
 
-#: includes/settings.php:109
+#: includes/settings.php:117
 msgid "Look of emails and personal page"
 msgstr "Aspecte dels correus i de la pàgina personal"
 
-#: includes/settings.php:110
+#: includes/settings.php:118
 msgid "Logo (PNG, JPG or WebP)"
 msgstr "Logotip (PNG, JPG o WebP)"
 
-#: includes/settings.php:112
+#: includes/settings.php:120
 msgid "Remove the logo"
 msgstr "Treu el logotip"
 
-#: includes/settings.php:114
+#: includes/settings.php:122
 msgid "Brand colour"
 msgstr "Color de la marca"
 
-#: includes/settings.php:117
+#: includes/settings.php:125
 msgid "Profile"
 msgstr "Perfil"
 
-#: includes/settings.php:120
+#: includes/settings.php:128
 msgid "Light header"
 msgstr "Capçalera clara"
 
-#: includes/settings.php:121
+#: includes/settings.php:129
 msgid "Dark header"
 msgstr "Capçalera fosca"
 
-#: includes/settings.php:126
+#: includes/settings.php:134
 msgid ""
 "Use a trust word for each person. Tell it to them before sending the link."
 msgstr ""
 "Feu servir una paraula de confiança per a cada persona. Digueu-la-hi abans "
 "d’enviar l’enllaç."
 
-#: includes/settings.php:128
+#: includes/settings.php:136
 msgid "Delete people and acceptance records when Envelat Gestió is deleted."
 msgstr "Esborra persones i proves d’acceptació quan s’elimini Envelat Gestió."
 
@@ -1970,10 +2154,6 @@ msgstr "Dies i horaris"
 #, php-format
 msgid "Day %d"
 msgstr "Dia %d"
-
-#: includes/team.php:234
-msgid "Date"
-msgstr "Data"
 
 #: includes/team.php:235
 msgid "Setting up to"

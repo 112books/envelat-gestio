@@ -54,7 +54,7 @@ function envelat_gestio_apply_settings( array $settings, array $input ): array {
 	if ( isset( $input['brand_logo'] ) ) {
 		$settings['brand_logo'] = absint( $input['brand_logo'] );
 	}
-	foreach ( array( 'day_phones', 'day_checklist', 'day_incident_kinds', 'day_roles' ) as $key ) {
+	foreach ( array( 'day_phones', 'day_checklist', 'day_incident_kinds', 'day_roles', 'promo_material', 'promo_channels' ) as $key ) {
 		if ( isset( $input[ $key ] ) ) {
 			$settings[ $key ] = sanitize_textarea_field( $input[ $key ] );
 		}
@@ -96,6 +96,14 @@ function envelat_gestio_settings_sections(): void {
 
 	envelat_check( 'day_no_whatsapp', __( 'Do not offer WhatsApp on the event day screen.', 'envelat-gestio' ) );
 	envelat_check( 'day_no_telegram', __( 'Do not offer Telegram on the event day screen.', 'envelat-gestio' ) );
+
+	echo '<h2>' . esc_html__( 'Promotion', 'envelat-gestio' ) . '</h2>';
+	foreach ( array(
+		'promo_material' => array( __( 'Usual material, one per line as "Name | size or format | days before"', 'envelat-gestio' ), envelat_promo_default_material() ),
+		'promo_channels' => array( __( 'Usual channels, one per line as "Name | days before"', 'envelat-gestio' ), envelat_promo_default_channels() ),
+	) as $key => list( $label, $default ) ) {
+		printf( '<p><label for="envelat-%1$s">%2$s</label><br><textarea id="envelat-%1$s" name="envelat[%1$s]" rows="9" class="large-text">%3$s</textarea></p>', esc_attr( $key ), esc_html( $label ), esc_textarea( (string) envelat_setting( $key ) ?: $default ) );
+	}
 
 	$brand = envelat_brand();
 	echo '<h2>' . esc_html__( 'Access notices on the website', 'envelat-gestio' ) . '</h2>';

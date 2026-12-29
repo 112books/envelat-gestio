@@ -30,6 +30,7 @@ function envelat_programme_order(): void {
 		'edit.php?post_type=envelat_dossier'     => null,
 		'post-new.php?post_type=envelat_dossier' => $item( __( 'New proposal', 'envelat-gestio' ), 'post-new.php?post_type=envelat_dossier' ),
 		'envelat-occupancy'                      => null,
+		'envelat-promotion'                      => null,
 		'spaces'                                 => $item( __( 'Rooms', 'envelat-gestio' ), 'edit-tags.php?taxonomy=envelat_space&amp;post_type=envelat_event', 'manage_categories' ),
 		'edit.php?post_type=envelat_service'     => null,
 		'edit.php?post_type=envelat_person'      => null,
