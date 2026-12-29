@@ -199,8 +199,12 @@ function envelat_organiser_render( int $id, string $token, string $message = '',
 	$url    = envelat_organiser_url( $token );
 	$title  = html_entity_decode( (string) get_post_field( 'post_title', $id, 'raw' ), ENT_QUOTES, 'UTF-8' );
 	$css    = plugins_url( 'assets/organiser.css', ENVELAT_GESTIO_FILE ) . '?ver=' . filemtime( ENVELAT_GESTIO_DIR . 'assets/organiser.css' );
+	// A la pàgina, muntatge i desmuntatge van cadascun a la seva línia.
+	$load            = envelat_dossier_get( $id, 'load' );
+	$from            = envelat_dossier_get( $id, 'setup_start' ) ?: ( $load['in_from'] ?? '' );
+	$values['setup'] = $from ? esc_html( envelat_date( get_option( 'date_format' ) . ', H:i', $from ) ) : '';
 	$rows   = '';
-	foreach ( array( 'dates' => __( 'Date and times', 'envelat-gestio' ), 'setup' => __( 'Setting up and taking down', 'envelat-gestio' ), 'rooms' => __( 'Rooms', 'envelat-gestio' ), 'chairs' => __( 'Chairs', 'envelat-gestio' ), 'organiser' => __( 'Organiser', 'envelat-gestio' ), 'responsible' => __( 'Person responsible', 'envelat-gestio' ), 'contacts' => __( 'Contacts of the organisation', 'envelat-gestio' ) ) as $key => $label ) {
+	foreach ( array( 'dates' => __( 'Date and times', 'envelat-gestio' ), 'setup' => __( 'Setting up', 'envelat-gestio' ), 'rooms' => __( 'Rooms', 'envelat-gestio' ), 'chairs' => __( 'Chairs', 'envelat-gestio' ), 'organiser' => __( 'Organiser', 'envelat-gestio' ), 'responsible' => __( 'Person responsible', 'envelat-gestio' ), 'contacts' => __( 'Contacts of the organisation', 'envelat-gestio' ) ) as $key => $label ) {
 		$rows .= '' === $values[ $key ] ? '' : '<dt>' . esc_html( $label ) . '</dt><dd>' . $values[ $key ] . '</dd>';
 	}
 	$out  = '<!doctype html><html ' . get_language_attributes() . '><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>' . esc_html( "$title · {$brand['name']}" ) . '</title><link rel="stylesheet" href="' . esc_url( $css ) . '"></head><body style="--brand:' . esc_attr( $brand['color'] ) . ';--on-brand:' . esc_attr( $brand['on_color'] ) . '"><main>';

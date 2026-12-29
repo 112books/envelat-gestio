@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 16:16+0100\n"
+"POT-Creation-Date: 2026-12-29 16:21+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -463,33 +463,33 @@ msgstr "Nom de la vostra entitat"
 msgid "Name of the event"
 msgstr "Nom de l’esdeveniment"
 
-#: includes/documents.php:47 includes/organiser.php:203
+#: includes/documents.php:47 includes/organiser.php:207
 msgid "Date and times"
 msgstr "Dia i horaris"
 
-#: includes/documents.php:48 includes/organiser.php:203
+#: includes/documents.php:48
 msgid "Setting up and taking down"
 msgstr "Muntatge i desmuntatge"
 
-#: includes/documents.php:49 includes/organiser.php:203
+#: includes/documents.php:49 includes/organiser.php:207
 #: includes/programme.php:36
 msgid "Rooms"
 msgstr "Sales"
 
 #: includes/documents.php:50 includes/notices.php:143 includes/notices.php:226
-#: includes/organiser.php:203
+#: includes/organiser.php:207
 msgid "Chairs"
 msgstr "Cadires"
 
-#: includes/documents.php:51 includes/organiser.php:203 includes/team.php:13
+#: includes/documents.php:51 includes/organiser.php:207 includes/team.php:13
 msgid "Organiser"
 msgstr "Organitzador"
 
-#: includes/documents.php:52 includes/organiser.php:203
+#: includes/documents.php:52 includes/organiser.php:207
 msgid "Person responsible"
 msgstr "Persona responsable"
 
-#: includes/documents.php:53 includes/organiser.php:203
+#: includes/documents.php:53 includes/organiser.php:207
 msgid "Contacts of the organisation"
 msgstr "Contactes de l’entitat"
 
@@ -506,7 +506,7 @@ msgstr "Total del pressupost"
 msgid "Deposit"
 msgstr "Fiança"
 
-#: includes/documents.php:57 includes/organiser.php:213
+#: includes/documents.php:57 includes/organiser.php:217
 msgid "Payment details"
 msgstr "Dades per al pagament"
 
@@ -1066,7 +1066,7 @@ msgid "Import (up to 100 at a time)"
 msgstr "Importa (fins a 100 cada vegada)"
 
 #: includes/import-nau.php:102 includes/invite.php:113 includes/invite.php:202
-#: includes/organiser.php:355 includes/organiser.php:382
+#: includes/organiser.php:359 includes/organiser.php:386
 #: includes/people-admin.php:174 includes/profile.php:31
 #: includes/services.php:278
 msgid "You are not allowed to do this."
@@ -1340,7 +1340,7 @@ msgstr "Descàrrega"
 msgid "Loading and room setup"
 msgstr "Càrrega i preparació de la sala"
 
-#: includes/organiser.php:112 includes/organiser.php:263
+#: includes/organiser.php:112 includes/organiser.php:267
 msgid "The file does not exist."
 msgstr "El fitxer no existeix."
 
@@ -1372,56 +1372,60 @@ msgstr "Pendent"
 msgid "How your event is going"
 msgstr "Com va el vostre esdeveniment"
 
-#: includes/organiser.php:207
+#: includes/organiser.php:207 includes/team.php:14 includes/team.php:197
+msgid "Setting up"
+msgstr "Muntatge"
+
+#: includes/organiser.php:211
 msgid "Information for the organiser"
 msgstr "Informació per a l’organització"
 
-#: includes/organiser.php:210
+#: includes/organiser.php:214
 msgid "Taking down"
 msgstr "Desmuntatge"
 
-#: includes/organiser.php:211
+#: includes/organiser.php:215
 msgid "Your event"
 msgstr "El vostre esdeveniment"
 
-#: includes/organiser.php:217
+#: includes/organiser.php:221
 msgid "Attached files"
 msgstr "Fitxers adjunts"
 
-#: includes/organiser.php:224
+#: includes/organiser.php:228
 msgid "Acceptance"
 msgstr "Acceptació"
 
-#: includes/organiser.php:227 includes/organiser.php:317
+#: includes/organiser.php:231 includes/organiser.php:321
 #, php-format
 msgid "Accepted by %1$s on %2$s."
 msgstr "Acceptat per %1$s el %2$s."
 
-#: includes/organiser.php:227
+#: includes/organiser.php:231
 msgid "The texts have changed since then: please accept them again."
 msgstr "Els textos han canviat des de llavors: torneu-los a acceptar."
 
-#: includes/organiser.php:230
+#: includes/organiser.php:234
 msgid "Your name and surname"
 msgstr "Nom i cognoms"
 
-#: includes/organiser.php:230
+#: includes/organiser.php:234
 msgid "I have read and accept the rules and the contract."
 msgstr "He llegit i accepto la normativa i el contracte."
 
-#: includes/organiser.php:230
+#: includes/organiser.php:234
 msgid "I have read the data protection information."
 msgstr "He llegit la informació de protecció de dades."
 
-#: includes/organiser.php:230
+#: includes/organiser.php:234
 msgid "Accept"
 msgstr "Accepta"
 
-#: includes/organiser.php:232
+#: includes/organiser.php:236
 msgid "Or send it signed"
 msgstr "O envieu-lo signat"
 
-#: includes/organiser.php:232
+#: includes/organiser.php:236
 msgid ""
 "Print this page, sign it and upload the scan or a photo (PDF or picture, up "
 "to 10 MB)."
@@ -1429,111 +1433,111 @@ msgstr ""
 "Imprimiu aquesta pàgina, signeu-la i pugeu l’escaneig o una foto (PDF o "
 "imatge, fins a 10 MB)."
 
-#: includes/organiser.php:234
+#: includes/organiser.php:238
 msgid "Received:"
 msgstr "Rebut:"
 
-#: includes/organiser.php:236
+#: includes/organiser.php:240
 msgid "Signed document"
 msgstr "Document signat"
 
-#: includes/organiser.php:236
+#: includes/organiser.php:240
 msgid "Upload"
 msgstr "Puja"
 
-#: includes/organiser.php:237
+#: includes/organiser.php:241
 msgid "Signature"
 msgstr "Signatura"
 
-#: includes/organiser.php:237 includes/services.php:239
+#: includes/organiser.php:241 includes/services.php:239
 msgid "Print or save as PDF"
 msgstr "Imprimeix o desa en PDF"
 
-#: includes/organiser.php:253 includes/portal.php:186
+#: includes/organiser.php:257 includes/portal.php:186
 msgid ""
 "This link is not valid or has expired. Ask the organisation for a new one."
 msgstr ""
 "Aquest enllaç no és vàlid o ha caducat. Demaneu-ne un de nou a l’entitat."
 
-#: includes/organiser.php:271
+#: includes/organiser.php:275
 msgid "Thank you. Your acceptance has been recorded."
 msgstr "Gràcies. La vostra acceptació ha quedat registrada."
 
-#: includes/organiser.php:275
+#: includes/organiser.php:279
 msgid "Thank you. The signed document has arrived."
 msgstr "Gràcies. El document signat ha arribat."
 
-#: includes/organiser.php:275
+#: includes/organiser.php:279
 msgid ""
 "It could not be uploaded. It must be a PDF or a picture of at most 10 MB."
 msgstr ""
 "No s’ha pogut pujar. Ha de ser un PDF o una imatge de 10 MB com a màxim."
 
-#: includes/organiser.php:290
+#: includes/organiser.php:294
 msgid "Email of the organiser"
 msgstr "Correu de l’organitzador"
 
-#: includes/organiser.php:291
+#: includes/organiser.php:295
 msgid "Documents (with none ticked, the ones that go to everyone)"
 msgstr "Documents (si no en marqueu cap, els que van a tothom)"
 
-#: includes/organiser.php:295
+#: includes/organiser.php:299
 msgid "There are no published documents yet."
 msgstr "Encara no hi ha documents publicats."
 
-#: includes/organiser.php:296
+#: includes/organiser.php:300
 msgid "Attach files (invoice, technical sheets): PDF or pictures"
 msgstr "Adjunteu fitxers (factura, fitxes tècniques): PDF o imatges"
 
-#: includes/organiser.php:299
+#: includes/organiser.php:303
 msgid "signed by the organiser"
 msgstr "signat per l’organitzador"
 
-#: includes/organiser.php:299
+#: includes/organiser.php:303
 msgid "attached"
 msgstr "adjunt"
 
-#: includes/organiser.php:299
+#: includes/organiser.php:303
 msgid "Delete"
 msgstr "Esborra"
 
-#: includes/organiser.php:302
+#: includes/organiser.php:306
 msgid "Save the proposal to create the link."
 msgstr "Deseu la proposta per crear l’enllaç."
 
-#: includes/organiser.php:308
+#: includes/organiser.php:312
 msgid "Private link of the organiser (copy it)"
 msgstr "Enllaç privat de l’organitzador (copieu-lo)"
 
-#: includes/organiser.php:308
+#: includes/organiser.php:312
 msgid "See it"
 msgstr "Mira’l"
 
-#: includes/organiser.php:309
+#: includes/organiser.php:313
 msgid "Send it by email"
 msgstr "Envia’l per correu"
 
-#: includes/organiser.php:310
+#: includes/organiser.php:314
 msgid "Cancel the link"
 msgstr "Anul·la l’enllaç"
 
-#: includes/organiser.php:312
+#: includes/organiser.php:316
 msgid "Create the private link"
 msgstr "Crea l’enllaç privat"
 
-#: includes/organiser.php:317
+#: includes/organiser.php:321
 msgid "The texts have changed since then."
 msgstr "Els textos han canviat des de llavors."
 
-#: includes/organiser.php:319
+#: includes/organiser.php:323
 msgid "Not accepted yet."
 msgstr "Encara no s’ha acceptat."
 
-#: includes/organiser.php:324 includes/settings.php:101
+#: includes/organiser.php:328 includes/settings.php:101
 msgid "File for the organiser"
 msgstr "Dossier de l’organitzador"
 
-#: includes/organiser.php:369
+#: includes/organiser.php:373
 #, php-format
 msgid ""
 "Here you have the information about \"%s\": rules, services, amounts and how "
@@ -1542,11 +1546,11 @@ msgstr ""
 "Aquí teniu la informació de «%s»: normativa, serveis, imports i com pagar, i "
 "on acceptar-ho."
 
-#: includes/organiser.php:370
+#: includes/organiser.php:374
 msgid "Open your file"
 msgstr "Obre el vostre dossier"
 
-#: includes/organiser.php:370
+#: includes/organiser.php:374
 msgid "The link is only yours. Do not forward it."
 msgstr "L’enllaç és només vostre. No el reenvieu."
 
@@ -2629,10 +2633,6 @@ msgstr "Responsable del lloc"
 #: includes/team.php:12
 msgid "In charge of the event (organisation)"
 msgstr "Responsable de l’esdeveniment (organització)"
-
-#: includes/team.php:14 includes/team.php:197
-msgid "Setting up"
-msgstr "Muntatge"
 
 #: includes/team.php:15
 msgid "Opening the doors"

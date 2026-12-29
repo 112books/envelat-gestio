@@ -115,6 +115,7 @@ class OrganiserTest extends Envelat_TestCase {
 			'team'         => array( array( 'role' => 'sound', 'who' => '', 'name' => 'Sònia So', 'phone' => '+34 600 111 222' ) ),
 		) );
 		$page = envelat_organiser_render( $id, envelat_organiser_link_create( $id ) );
+		$this->assertSame( 1, substr_count( $page, 'Taking down' ), 'una sola vegada' );
 		foreach ( array( 'Taking down', '12:00', 'Sònia So', 'tel:+34600111222', 'wa.me/34600111222', 't.me/+34600111222', 'How your event is going', 'Doors open', 'Pending' ) as $piece ) {
 			$this->assertStringContainsString( $piece, $page, $piece );
 		}
