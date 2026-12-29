@@ -19,7 +19,7 @@ function envelat_register_services(): void {
 			),
 			'public'       => false,
 			'show_ui'      => true,
-			'show_in_menu' => 'edit.php?post_type=envelat_event',
+			'show_in_menu' => 'envelat-programme',
 			'supports'     => array( 'title' ),
 			'map_meta_cap' => false,
 			'capabilities' => array_fill_keys( array( 'edit_post', 'read_post', 'delete_post', 'edit_posts', 'edit_others_posts', 'publish_posts', 'read_private_posts', 'delete_posts', 'create_posts' ), ENVELAT_DOSSIER_CAP ),

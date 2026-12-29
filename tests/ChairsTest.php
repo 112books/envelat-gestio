@@ -25,13 +25,4 @@ class ChairsTest extends Envelat_TestCase {
 		envelat_dossier_save( $id, array( 'no_event' => true, 'load' => array( 'chairs' => '0' ) ) );
 		$this->assertSame( array(), envelat_dossier_get( $id, 'tasks' ) );
 	}
-
-	public function test_a_site_can_stop_events_from_being_created(): void {
-		wp_set_current_user( 1 );
-		add_filter( 'envelat_dossier_auto_event', '__return_false' );
-		$id = wp_insert_post( array( 'post_type' => 'envelat_dossier', 'post_status' => 'publish', 'post_title' => 'Intern' ) );
-		envelat_dossier_save( $id, array( 'phase' => 'acceptat', 'start' => '2027-02-01T20:00' ) );
-		remove_filter( 'envelat_dossier_auto_event', '__return_false' );
-		$this->assertSame( 0, envelat_dossier_event( $id ) );
-	}
 }

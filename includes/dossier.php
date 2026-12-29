@@ -19,7 +19,7 @@ function envelat_phases(): array {
 		'dia_d'     => __( 'Event day', 'envelat-gestio' ),
 		'balanc'    => __( 'Evaluation', 'envelat-gestio' ),
 		'tancat'    => __( 'Closed', 'envelat-gestio' ),
-		'ajornat'   => __( 'Postponed', 'envelat-gestio' ),
+		'ajornat'   => __( 'Postponed or rescheduled', 'envelat-gestio' ),
 		'rebutjat'  => __( 'Rejected', 'envelat-gestio' ),
 		'cancellat' => __( 'Cancelled', 'envelat-gestio' ),
 	);
@@ -41,17 +41,17 @@ function envelat_register_dossiers(): void {
 		'envelat_dossier',
 		array(
 			'labels'          => array(
-				'name'          => __( 'Event files', 'envelat-gestio' ),
-				'singular_name' => __( 'Event file', 'envelat-gestio' ),
+				'name'          => __( 'Proposals', 'envelat-gestio' ),
+				'singular_name' => __( 'Proposal', 'envelat-gestio' ),
 				'add_new_item'  => __( 'New proposal', 'envelat-gestio' ),
-				'edit_item'     => __( 'Event file', 'envelat-gestio' ),
-				'all_items'     => __( 'Event files', 'envelat-gestio' ),
-				'not_found'     => __( 'No event files yet.', 'envelat-gestio' ),
+				'edit_item'     => __( 'Proposal', 'envelat-gestio' ),
+				'all_items'     => __( 'Proposals', 'envelat-gestio' ),
+				'not_found'     => __( 'No proposals yet.', 'envelat-gestio' ),
 			),
 			// Privat: no té pàgina pública, ni cerca, ni REST.
 			'public'          => false,
 			'show_ui'         => true,
-			'show_in_menu'    => 'edit.php?post_type=envelat_event',
+			'show_in_menu'    => 'envelat-programme',
 			'supports'        => array( 'title' ),
 			'map_meta_cap'    => false,
 			'capabilities'    => array_fill_keys( array( 'edit_post', 'read_post', 'delete_post', 'edit_posts', 'edit_others_posts', 'publish_posts', 'read_private_posts', 'delete_posts', 'create_posts' ), $cap ),
@@ -151,45 +151,11 @@ function envelat_dossier_save( int $id, array $input ): void {
 	if ( isset( $input['load'] ) ) {
 		envelat_chairs_task( $id );
 	}
-	if ( apply_filters( 'envelat_dossier_auto_event', true, $id ) && in_array( envelat_dossier_get( $id, 'phase' ), envelat_approved_phases(), true ) && 'tancat' !== envelat_dossier_get( $id, 'phase' ) && empty( $input['no_event'] ) ) {
-		envelat_dossier_create_event( $id );
-	}
 }
 
 function envelat_dossier_event( int $id ): int {
 	$event = (int) get_post_meta( $id, 'envelat_d_event', true );
 	return $event && 'envelat_event' === get_post_type( $event ) && 'trash' !== get_post_status( $event ) ? $event : 0;
-}
-
-/** L'esdeveniment neix en esborrany, amb el que ja s'ha escrit. Després, cada cosa es mou pel seu compte. */
-function envelat_dossier_create_event( int $id ): int {
-	$start = envelat_dossier_get( $id, 'start' );
-	if ( envelat_dossier_event( $id ) || ! $start ) {
-		return envelat_dossier_event( $id );
-	}
-	$event = (int) wp_insert_post(
-		wp_slash(
-			array(
-				'post_type'    => 'envelat_event',
-				'post_status'  => 'draft',
-				'post_title'   => get_post_field( 'post_title', $id ),
-				'post_content' => envelat_dossier_get( $id, 'description' ),
-			)
-		)
-	);
-	if ( ! $event ) {
-		return 0;
-	}
-	envelat_save_fields(
-		$event,
-		array(
-			'start' => str_replace( ' ', 'T', $start ),
-			'end'   => str_replace( ' ', 'T', envelat_dossier_get( $id, 'end' ) ),
-		)
-	);
-	wp_set_object_terms( $event, envelat_dossier_get( $id, 'spaces' ), 'envelat_space' );
-	update_post_meta( $id, 'envelat_d_event', $event );
-	return $event;
 }
 
 /** La sala només queda assignada quan l'acte està acceptat; abans és demanada. */

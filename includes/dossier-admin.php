@@ -48,11 +48,6 @@ function envelat_dossier_box( WP_Post $post ): void {
 	envelat_dossier_select( 'envelat_d[phase]', envelat_phases(), envelat_dossier_get( $id, 'phase' ), __( 'Phase', 'envelat-gestio' ) );
 	envelat_dossier_select( 'envelat_d[responsible]', $users, envelat_dossier_get( $id, 'responsible' ), __( 'Responsible', 'envelat-gestio' ) );
 	echo '</p>';
-	$event = envelat_dossier_event( $id );
-	if ( $event ) {
-		echo '<p><a href="' . esc_url( (string) get_edit_post_link( $event ) ) . '">' . esc_html__( 'Open the event in the agenda', 'envelat-gestio' ) . '</a></p>';
-	}
-
 	echo '<h3>' . esc_html__( 'Proposal', 'envelat-gestio' ) . '</h3><p>';
 	envelat_dossier_field( $id, 'proposer', __( 'Who proposes it', 'envelat-gestio' ) );
 	envelat_dossier_field( $id, 'expected', __( 'Expected attendees', 'envelat-gestio' ), 'number' );
@@ -97,7 +92,7 @@ function envelat_dossier_box( WP_Post $post ): void {
 }
 
 function envelat_dossier_boxes(): void {
-	add_meta_box( 'envelat-dossier', __( 'Event file', 'envelat-gestio' ), 'envelat_dossier_box', 'envelat_dossier', 'normal', 'high' );
+	add_meta_box( 'envelat-dossier', __( 'Proposal', 'envelat-gestio' ), 'envelat_dossier_box', 'envelat_dossier', 'normal', 'high' );
 }
 add_action( 'add_meta_boxes', 'envelat_dossier_boxes' );
 
@@ -146,7 +141,7 @@ function envelat_occupancy_page(): void {
 	$first = new DateTimeImmutable( "$month-01", new DateTimeZone( 'UTC' ) );
 	$uses  = envelat_occupancy( $first->format( 'Y-m-d' ), $first->format( 'Y-m-t' ) );
 	usort( $uses, static fn( $a, $b ) => strcmp( $a['from'], $b['from'] ) );
-	$url = static fn( string $m ) => admin_url( 'edit.php?post_type=envelat_event&page=envelat-occupancy&month=' . $m );
+	$url = static fn( string $m ) => admin_url( 'admin.php?page=envelat-occupancy&month=' . $m );
 	echo '<div class="wrap"><h1>' . esc_html__( 'Room occupancy', 'envelat-gestio' ) . '</h1>';
 	echo '<p><a class="button" href="' . esc_url( $url( $first->modify( '-1 month' )->format( 'Y-m' ) ) ) . '">&lsaquo; ' . esc_html__( 'Previous month', 'envelat-gestio' ) . '</a> <strong style="margin:0 1em">' . esc_html( wp_date( 'F Y', $first->getTimestamp() + 43200 ) ) . '</strong> <a class="button" href="' . esc_url( $url( $first->modify( '+1 month' )->format( 'Y-m' ) ) ) . '">' . esc_html__( 'Next month', 'envelat-gestio' ) . ' &rsaquo;</a></p>';
 	foreach ( get_terms( array( 'taxonomy' => 'envelat_space', 'hide_empty' => false ) ) as $space ) {
@@ -170,6 +165,6 @@ function envelat_occupancy_page(): void {
 }
 
 function envelat_occupancy_menu(): void {
-	add_submenu_page( 'edit.php?post_type=envelat_event', __( 'Room occupancy', 'envelat-gestio' ), __( 'Room occupancy', 'envelat-gestio' ), ENVELAT_DOSSIER_CAP, 'envelat-occupancy', 'envelat_occupancy_page' );
+	add_submenu_page( ENVELAT_MENU, __( 'Room occupancy', 'envelat-gestio' ), __( 'Room occupancy', 'envelat-gestio' ), ENVELAT_DOSSIER_CAP, 'envelat-occupancy', 'envelat_occupancy_page' );
 }
 add_action( 'admin_menu', 'envelat_occupancy_menu' );

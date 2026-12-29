@@ -38,7 +38,7 @@ function envelat_register_people(): void {
 			'show_in_rest'        => false,
 			'can_export'          => false,
 			'show_ui'             => true,
-			'show_in_menu'        => 'edit.php?post_type=envelat_event',
+			'show_in_menu'        => 'envelat-programme',
 			'supports'            => array( 'title' ),
 			'capabilities'        => $caps,
 			'map_meta_cap'        => false,

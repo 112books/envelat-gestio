@@ -148,7 +148,7 @@ function envelat_invite_add( string $name, string $email, string $phone ) {
 }
 
 function envelat_invite_menu(): void {
-	add_submenu_page( 'edit.php?post_type=envelat_event', __( 'Team access', 'envelat-gestio' ), __( 'Team access', 'envelat-gestio' ), ENVELAT_DOSSIER_CAP, 'envelat-team', 'envelat_invite_page' );
+	add_submenu_page( ENVELAT_MENU, __( 'Team access', 'envelat-gestio' ), __( 'Team access', 'envelat-gestio' ), ENVELAT_DOSSIER_CAP, 'envelat-team', 'envelat_invite_page' );
 }
 add_action( 'admin_menu', 'envelat_invite_menu' );
 
@@ -208,7 +208,7 @@ function envelat_invite_handle(): void {
 	} else {
 		$result = envelat_invite_send( absint( $_POST['user'] ?? 0 ) ) ? 'sent' : 'failed';
 	}
-	wp_safe_redirect( admin_url( 'edit.php?post_type=envelat_event&page=envelat-team&result=' . $result ) );
+	wp_safe_redirect( admin_url( 'admin.php?page=envelat-team&result=' . $result ) );
 	exit;
 }
 add_action( 'admin_post_envelat_invite', 'envelat_invite_handle' );

@@ -59,19 +59,15 @@ class DossierTest extends Envelat_TestCase {
 		$this->assertSame( array(), envelat_dossier_missing( $id ) );
 	}
 
-	public function test_accepting_creates_the_event_once_as_a_draft(): void {
+	public function test_a_published_proposal_does_not_clash_with_its_own_event(): void {
 		$room = $this->room( 'Sala' );
 		$id   = $this->dossier( array( 'start' => '2030-05-04T18:00', 'end' => '2030-05-04T20:00', 'spaces' => array( $room ), 'description' => 'Una fira.' ), 'Fira de maig' );
-		$this->assertSame( 0, envelat_dossier_event( $id ) );
 		envelat_dossier_save( $id, array( 'phase' => 'acceptat' ) );
-		$event = envelat_dossier_event( $id );
-		$this->assertSame( 'draft', get_post_status( $event ) );
+		$this->assertSame( 0, envelat_dossier_event( $id ) );
+		$event = envelat_publish( $id );
 		$this->assertSame( 'Fira de maig', get_post_field( 'post_title', $event ) );
-		$this->assertSame( '2030-05-04 18:00', get_post_meta( $event, 'envelat_start', true ) );
 		$this->assertTrue( has_term( $room, 'envelat_space', $event ) );
-		envelat_dossier_save( $id, array( 'phase' => 'produccio' ) );
-		$this->assertSame( $event, envelat_dossier_event( $id ) );
-		$this->assertSame( array(), envelat_dossier_clashes( $id ), 'el seu propi esdeveniment no hi coincideix' );
+		$this->assertSame( array(), envelat_dossier_clashes( $id ) );
 	}
 
 	public function test_only_editors_can_save_and_input_is_cleaned(): void {
@@ -116,7 +112,7 @@ class DossierTest extends Envelat_TestCase {
 		ob_start();
 		envelat_dossier_box( get_post( $id ) );
 		$box = ob_get_clean();
-		foreach ( array( 'envelat_d[phase]', 'envelat_d[start]', 'value="Cadires"', 'Sala gran', 'Open the event in the agenda' ) as $piece ) {
+		foreach ( array( 'envelat_d[phase]', 'envelat_d[start]', 'value="Cadires"', 'Sala gran' ) as $piece ) {
 			$this->assertStringContainsString( $piece, $box, $piece );
 		}
 		ob_start();
