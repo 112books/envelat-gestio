@@ -138,12 +138,16 @@ function envelat_dossier_save( int $id, array $input ): void {
 		foreach ( (array) $input['tasks'] as $task ) {
 			$text = sanitize_text_field( $task['text'] ?? '' );
 			if ( '' !== $text ) {
+				$dept    = (string) ( $task['dept'] ?? '' );
+				$time    = envelat_clean_hour( $task['time'] ?? '' );
 				$tasks[] = array(
 					'text' => $text,
 					'user' => absint( $task['user'] ?? 0 ),
 					'due'  => envelat_clean_date( $task['due'] ?? '' ),
 					'done' => ! empty( $task['done'] ),
-				) + ( 'chairs' === ( $task['auto'] ?? '' ) ? array( 'auto' => 'chairs' ) : array() );
+				) + ( isset( envelat_departments()[ $dept ] ) ? array( 'dept' => $dept ) : array() )
+					+ ( $time ? array( 'time' => $time ) : array() )
+					+ ( 'chairs' === ( $task['auto'] ?? '' ) ? array( 'auto' => 'chairs' ) : array() );
 			}
 		}
 		$set( 'tasks', $tasks );
@@ -311,6 +315,16 @@ function envelat_dossier_missing( int $id ): array {
 			/* translators: 1: previstos, 2: aforament. */
 			$out[] = sprintf( __( '%1$d expected for a capacity of %2$d', 'envelat-gestio' ), $expected, (int) $match[0] );
 			break;
+		}
+	}
+	if ( $approved ) {
+		$signoff = envelat_day_state( $id )['signoff'];
+		$range   = envelat_dossier_range( $id );
+		if ( $signoff && ! $signoff['ok'] ) {
+			/* translators: %s: què falta. */
+			$out[] = sprintf( __( 'Closing, something missing: %s', 'envelat-gestio' ), $signoff['text'] );
+		} elseif ( ! $signoff && 'tancat' !== envelat_dossier_get( $id, 'phase' ) && $range && $range[1] < current_datetime()->format( 'Y-m-d H:i' ) ) {
+			$out[] = __( 'Closing not confirmed', 'envelat-gestio' );
 		}
 	}
 	if ( $approved && ! envelat_dossier_get( $id, 'responsible' ) ) {

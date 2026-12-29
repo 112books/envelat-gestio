@@ -177,6 +177,15 @@ function envelat_step_roles(): array {
 	);
 }
 
+/** El «tot correcte» el dona qui tanca; si no hi ha ningú posat, qui respon de l'acte. */
+function envelat_day_can_signoff( int $id, int $user ): bool {
+	if ( envelat_day_is_boss( $user ) ) {
+		return true;
+	}
+	$closing = array_filter( envelat_team( $id ), static fn( $m ) => 'closing' === $m['role'] );
+	return $closing ? in_array( $user, array_column( $closing, 'user' ), true ) : envelat_day_is_chief( $id, $user );
+}
+
 function envelat_day_can_step( int $id, int $user, string $kind ): bool {
 	if ( envelat_day_is_chief( $id, $user ) ) {
 		return true;

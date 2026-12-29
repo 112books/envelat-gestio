@@ -54,10 +54,13 @@ function envelat_gestio_apply_settings( array $settings, array $input ): array {
 	if ( isset( $input['brand_logo'] ) ) {
 		$settings['brand_logo'] = absint( $input['brand_logo'] );
 	}
-	foreach ( array( 'day_phones', 'day_checklist', 'day_incident_kinds', 'day_roles', 'promo_material', 'promo_channels', 'payment_info', 'contact_max_end', 'contact_min_days', 'contact_no_party', 'contact_politics' ) as $key ) {
+	foreach ( array( 'day_phones', 'day_checklist', 'day_incident_kinds', 'day_roles', 'promo_material', 'promo_channels', 'payment_info', 'contact_max_end', 'contact_min_days', 'contact_no_party', 'contact_politics', 'departments' ) as $key ) {
 		if ( isset( $input[ $key ] ) ) {
 			$settings[ $key ] = sanitize_textarea_field( $input[ $key ] );
 		}
+	}
+	if ( isset( $input['dept_heads'] ) ) {
+		$settings['dept_heads'] = array_filter( array_map( 'absint', (array) $input['dept_heads'] ) );
 	}
 	$settings['day_no_whatsapp'] = ! empty( $input['day_no_whatsapp'] );
 	$settings['day_no_telegram'] = ! empty( $input['day_no_telegram'] );

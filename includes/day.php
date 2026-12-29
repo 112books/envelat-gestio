@@ -49,7 +49,8 @@ function envelat_day_can( int $id, int $user ): bool {
 	}
 	return (int) envelat_dossier_get( $id, 'responsible' ) === $user
 		|| in_array( $user, array_map( 'intval', array_column( envelat_dossier_get( $id, 'tasks' ), 'user' ) ), true )
-		|| in_array( $user, array_column( envelat_team( $id ), 'user' ), true );
+		|| in_array( $user, array_column( envelat_team( $id ), 'user' ), true )
+		|| array_filter( envelat_dossier_get( $id, 'tasks' ), static fn( $task ) => envelat_is_task_head( $task, $user ) );
 }
 
 /** @return int[] els actes d'ahir fins d'aquí a un mes, per data. */
@@ -116,7 +117,7 @@ function envelat_day_apply( int $id, array $ops ): array {
 				$tasks = envelat_dossier_get( $id, 'tasks' );
 				$i     = (int) ( $op['index'] ?? -1 );
 				// Si mentrestant s'han reordenat les tasques, no en marquem una altra.
-				if ( isset( $tasks[ $i ] ) && ( (int) ( $tasks[ $i ]['user'] ?? 0 ) === $user || envelat_day_is_chief( $id, $user ) ) && ( ! isset( $op['text'] ) || sanitize_text_field( (string) $op['text'] ) === $tasks[ $i ]['text'] ) && ! metadata_exists( 'post', $id, "envelat_d_op_$key" ) ) {
+				if ( isset( $tasks[ $i ] ) && ( (int) ( $tasks[ $i ]['user'] ?? 0 ) === $user || envelat_day_is_chief( $id, $user ) || envelat_is_task_head( $tasks[ $i ], $user ) ) && ( ! isset( $op['text'] ) || sanitize_text_field( (string) $op['text'] ) === $tasks[ $i ]['text'] ) && ! metadata_exists( 'post', $id, "envelat_d_op_$key" ) ) {
 					$tasks[ $i ]['done'] = ! empty( $op['on'] );
 					update_post_meta( $id, 'envelat_d_tasks', wp_slash( $tasks ) );
 					$clean = array( 'index' => $i, 'on' => ! empty( $op['on'] ) );
@@ -126,6 +127,13 @@ function envelat_day_apply( int $id, array $ops ): array {
 				$step = (string) ( $op['step'] ?? '' );
 				if ( preg_match( '/^\d{4}-\d{2}-\d{2}-(setup|doors|start|end)$/', $step, $m ) && envelat_day_can_step( $id, $user, $m[1] ) ) {
 					$clean = array( 'step' => $step, 'on' => ! empty( $op['on'] ), 'time' => current_datetime()->format( 'H:i' ) );
+				}
+				break;
+			case 'signoff':
+				$ok   = ! empty( $op['ok'] );
+				$text = mb_substr( sanitize_textarea_field( (string) ( $op['text'] ?? '' ) ), 0, 2000 );
+				if ( envelat_day_can_signoff( $id, $user ) && ( $ok || '' !== $text ) ) {
+					$clean = array( 'ok' => $ok, 'text' => $ok ? '' : $text, 'time' => current_datetime()->format( 'd/m H:i' ) );
 				}
 				break;
 			case 'public':
@@ -154,6 +162,7 @@ function envelat_day_state( int $id ): array {
 	$steps     = array();
 	$public    = '';
 	$note      = '';
+	$signoff   = null;
 	foreach ( get_post_meta( $id ) as $key => $values ) {
 		if ( ! str_starts_with( (string) $key, 'envelat_d_op_' ) ) {
 			continue;
@@ -169,6 +178,8 @@ function envelat_day_state( int $id ): array {
 			$steps[ $op['step'] ] = $op['on'] ? $op['time'] : '';
 		} elseif ( 'public' === $op['type'] ) {
 			$public = $op['value'];
+		} elseif ( 'signoff' === $op['type'] ) {
+			$signoff = $op;
 		} elseif ( 'note' === $op['type'] ) {
 			$note = $op['text'];
 		}
@@ -180,6 +191,7 @@ function envelat_day_state( int $id ): array {
 		'done'      => array_filter( $steps ),
 		'public'    => $public,
 		'note'      => $note,
+		'signoff'   => $signoff,
 	);
 }
 
@@ -344,8 +356,10 @@ function envelat_day_event( int $id ): string {
 		$out .= '<h2>' . esc_html__( 'Tasks', 'envelat-gestio' ) . '</h2>';
 		foreach ( $tasks as $i => $task ) {
 			$who  = $task['user'] ? get_userdata( $task['user'] ) : null;
-			$mine = $chief || (int) $task['user'] === $user;
-			$out .= '<label class="ck' . ( $mine ? '' : ' other' ) . '"><input type="checkbox" data-task="' . (int) $i . '" data-text="' . esc_attr( $task['text'] ) . '"' . checked( $task['done'], true, false ) . ( $mine ? '' : ' disabled' ) . '><span>' . esc_html( $task['text'] ) . ( $who ? ' <small>' . esc_html( $who->display_name ) . '</small>' : '' ) . '</span></label>';
+			$mine = $chief || (int) $task['user'] === $user || envelat_is_task_head( $task, $user );
+			$when = trim( ( $task['due'] ? envelat_date( 'j/n', "{$task['due']} 12:00" ) : '' ) . ' ' . ( $task['time'] ?? '' ) );
+			$info = implode( ' · ', array_filter( array( $when, envelat_departments()[ $task['dept'] ?? '' ] ?? '', $who ? $who->display_name : '' ) ) );
+			$out .= '<label class="ck' . ( $mine ? '' : ' other' ) . '"><input type="checkbox" data-task="' . (int) $i . '" data-text="' . esc_attr( $task['text'] ) . '"' . checked( $task['done'], true, false ) . ( $mine ? '' : ' disabled' ) . '><span>' . esc_html( $task['text'] ) . ( $info ? ' <small>' . esc_html( $info ) . '</small>' : '' ) . '</span></label>';
 		}
 	}
 	$out .= '<h2 id="closing">' . esc_html__( 'Opening and closing', 'envelat-gestio' ) . '</h2>';
@@ -353,6 +367,7 @@ function envelat_day_event( int $id ): string {
 		$out .= '<label class="ck"><input type="checkbox" data-check="' . esc_attr( $item ) . '"' . checked( in_array( $item, $state['checked'], true ), true, false ) . '><span>' . esc_html( $item ) . '</span></label>';
 	}
 	$out .= '<label>' . esc_html__( 'State of the room, lost property, material not collected', 'envelat-gestio' ) . '<textarea data-note rows="3">' . esc_textarea( $state['note'] ) . '</textarea></label>';
+	$out .= envelat_signoff_block( $id, $state['signoff'], $user );
 
 	$out .= '</div><div><h2>' . esc_html__( 'Counters', 'envelat-gestio' ) . '</h2>';
 	foreach ( envelat_day_counters() as $key => $label ) {
@@ -375,6 +390,28 @@ function envelat_day_event( int $id ): string {
 	$out .= '</ul></div></div><h2>' . esc_html__( 'Emergencies and essential phones', 'envelat-gestio' ) . '</h2>' . envelat_day_phones() . '</div>';
 
 	return $out . '<div class="panel" data-panel="contacts"><h2>' . esc_html__( 'Contacts', 'envelat-gestio' ) . '</h2>' . envelat_day_contacts( $id ) . '</div>';
+}
+
+function envelat_signoff_text( ?array $signoff ): string {
+	if ( ! $signoff ) {
+		return __( 'Closing not confirmed', 'envelat-gestio' );
+	}
+	$who  = get_userdata( (int) $signoff['user'] );
+	$what = $signoff['ok'] ? __( 'All correct', 'envelat-gestio' )
+		/* translators: %s: què falta. */
+		: sprintf( __( 'Closing, something missing: %s', 'envelat-gestio' ), $signoff['text'] );
+	return $what . ' · ' . $signoff['time'] . ( $who ? ' · ' . $who->display_name : '' );
+}
+
+/** El final de l'acte: tot correcte, o què falta. Només qui li toca veu els botons. */
+function envelat_signoff_block( int $id, ?array $signoff, int $user ): string {
+	$out = '<h3>' . esc_html__( 'End of the event', 'envelat-gestio' ) . '</h3><p role="status" data-signoff-status>' . esc_html( envelat_signoff_text( $signoff ) ) . '</p>';
+	if ( ! envelat_day_can_signoff( $id, $user ) ) {
+		return $out;
+	}
+	return $out . '<div class="envelat-signoff"><button type="button" class="btn" data-signoff="1">' . esc_html__( 'All correct', 'envelat-gestio' ) . '</button>'
+		. '<label>' . esc_html__( 'If something is missing, write what', 'envelat-gestio' ) . '<textarea data-missing rows="2"></textarea></label>'
+		. '<button type="button" class="btn" data-signoff="0">' . esc_html__( 'Something is missing', 'envelat-gestio' ) . '</button></div>';
 }
 
 /** Primer els telèfons: emergències i després els de l'entitat, per ordre de confiança. */
@@ -442,6 +479,9 @@ function envelat_day_render( int $id ): string {
 		'nonce'   => admin_url( 'admin-ajax.php?action=rest-nonce' ),
 		'worker'  => add_query_arg( 'envelat_day_sw', 1, home_url( '/' ) ),
 		'sent'    => __( 'Everything is saved.', 'envelat-gestio' ),
+		'signoffOk'      => __( 'All correct', 'envelat-gestio' ),
+		/* translators: %s: què falta. */
+		'signoffMissing' => __( 'Closing, something missing: %s', 'envelat-gestio' ),
 		'unsent'  => __( 'There are notes not sent yet. They stay on this phone until you log in again. Log out anyway?', 'envelat-gestio' ),
 		'waiting' => __( 'Saved on the phone. It will be sent when there is coverage.', 'envelat-gestio' ),
 		'login'   => __( 'Your session has ended. Log in again to send what is waiting.', 'envelat-gestio' ),
@@ -533,5 +573,5 @@ function envelat_day_summary( int $id ): void {
 	foreach ( $state['incidents'] as $item ) {
 		echo '<li>' . esc_html( $item['day'] . ' ' . $item['time'] . ' · ' . $item['kind'] . ': ' . $item['text'] . ( $item['fix'] ? ' → ' . $item['fix'] : '' ) ) . '</li>';
 	}
-	echo '</ul>';
+	echo '</ul><p><strong>' . esc_html( envelat_signoff_text( $state['signoff'] ) ) . '</strong></p>';
 }

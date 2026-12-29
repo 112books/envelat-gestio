@@ -63,7 +63,8 @@ class ContactTest extends Envelat_TestCase {
 
 	public function test_other_messages_are_only_emailed(): void {
 		foreach ( array( 'info', 'incident' ) as $kind ) {
-			$this->assertTrue( envelat_contact_handle( $this->input( array( 'kind' => $kind ) ) )['ok'] );
+			$result = envelat_contact_handle( $this->input( array( 'kind' => $kind ) ) );
+			$this->assertTrue( $result['ok'], "$kind: " . implode( ' ', $result['errors'] ) );
 		}
 		$this->assertTrue( envelat_contact_handle( $this->input( array( 'kind' => 'join', 'join' => 'volunteer' ) ) )['ok'] );
 		$this->assertSame( array(), $this->dossiers() );
@@ -76,7 +77,8 @@ class ContactTest extends Envelat_TestCase {
 		$this->assertFalse( envelat_contact_handle( $this->input( array( 'stamp' => envelat_contact_stamp( time() ) ) ) )['ok'], 'massa de pressa' );
 		$this->assertFalse( envelat_contact_handle( $this->input( array( 'stamp' => '1.fals' ) ) )['ok'] );
 		for ( $i = 0; $i < 5; $i++ ) {
-			$this->assertTrue( envelat_contact_handle( $this->input( array( 'kind' => 'info' ) ) )['ok'], "enviament $i" );
+			$result = envelat_contact_handle( $this->input( array( 'kind' => 'info' ) ) );
+			$this->assertTrue( $result['ok'], "enviament $i: " . implode( ' ', $result['errors'] ) );
 		}
 		$this->assertFalse( envelat_contact_handle( $this->input( array( 'kind' => 'info' ) ) )['ok'] );
 	}

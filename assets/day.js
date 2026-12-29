@@ -39,6 +39,9 @@
     } else if (op.type === 'task') {
       var box = document.querySelector('[data-task="' + op.index + '"]');
       if (box) box.checked = op.on;
+    } else if (op.type === 'signoff') {
+      var status = document.querySelector('[data-signoff-status]');
+      if (status) status.textContent = op.ok ? C.signoffOk : C.signoffMissing.replace('%s', op.text);
     } else addIncident(op);
   }
   /* Una pestanya cada vegada; sense JavaScript es veuen totes. */
@@ -98,6 +101,13 @@
     if (step && !step.disabled) push({ type: 'step', step: step.dataset.step, on: step.getAttribute('aria-pressed') !== 'true' });
     var pub = e.target.closest('[data-public]');
     if (pub) push({ type: 'public', value: pub.dataset.public });
+    var sign = e.target.closest('[data-signoff]');
+    if (sign) {
+      var missing = document.querySelector('[data-missing]');
+      var ok = sign.dataset.signoff === '1';
+      if (ok || missing.value.trim()) push({ type: 'signoff', ok: ok, text: ok ? '' : missing.value.trim() });
+      else missing.focus();
+    }
     var tab = e.target.closest('[data-tab]');
     if (tab) show_tab(tab.dataset.tab);
     var go = e.target.closest('[data-go]');

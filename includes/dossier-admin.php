@@ -81,8 +81,10 @@ function envelat_dossier_box( WP_Post $post ): void {
 		echo '<fieldset style="margin-bottom:.4em"><legend class="screen-reader-text">' . esc_html( sprintf( /* translators: %d: número de tasca. */ __( 'Task %d', 'envelat-gestio' ), $n ) ) . '</legend>';
 		printf( '<label style="margin-right:1em"><input type="checkbox" name="envelat_d[tasks][%d][done]" value="1"%s> %s</label>', (int) $n, checked( $task['done'], true, false ), esc_html__( 'Done', 'envelat-gestio' ) );
 		printf( '<label style="margin-right:1em">%s <input type="text" name="envelat_d[tasks][%d][text]" value="%s" class="regular-text"></label>', esc_html__( 'Task', 'envelat-gestio' ), (int) $n, esc_attr( $task['text'] ) );
+		envelat_dossier_select( "envelat_d[tasks][$n][dept]", array( '' => '' ) + envelat_departments(), $task['dept'] ?? '', __( 'Department', 'envelat-gestio' ) );
 		envelat_dossier_select( "envelat_d[tasks][$n][user]", $users, $task['user'], __( 'Who', 'envelat-gestio' ) );
-		printf( '<label>%s<br><input type="date" name="envelat_d[tasks][%d][due]" value="%s"></label></fieldset>', esc_html__( 'By', 'envelat-gestio' ), (int) $n, esc_attr( $task['due'] ) );
+		printf( '<label style="margin-right:1em">%s<br><input type="date" name="envelat_d[tasks][%d][due]" value="%s"></label>', esc_html__( 'By', 'envelat-gestio' ), (int) $n, esc_attr( $task['due'] ) );
+		printf( '<label>%s<br><input type="time" name="envelat_d[tasks][%d][time]" value="%s"></label></fieldset>', esc_html__( 'Time', 'envelat-gestio' ), (int) $n, esc_attr( $task['time'] ?? '' ) );
 		if ( 'chairs' === ( $task['auto'] ?? '' ) ) {
 			printf( '<input type="hidden" name="envelat_d[tasks][%d][auto]" value="chairs">', (int) $n );
 		}
