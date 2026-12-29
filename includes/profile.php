@@ -20,7 +20,7 @@ function envelat_avatar( string $photo, string $name ): string {
 	if ( $photo ) {
 		return '<img class="avatar" src="' . esc_attr( $photo ) . '" alt="" width="56" height="56">';
 	}
-	$initials = implode( '', array_map( static fn( $w ) => mb_substr( $w, 0, 1 ), array_slice( preg_split( '/\s+/', trim( $name ) ), 0, 2 ) ) );
+	$initials = implode( '', array_map( static fn( $w ) => mb_substr( $w, 0, 1 ), array_slice( preg_grep( '/^\p{L}/u', preg_split( '/\s+/', trim( $name ) ) ), 0, 2 ) ) );
 	return '<span class="avatar" aria-hidden="true">' . esc_html( mb_strtoupper( $initials ) ) . '</span>';
 }
 

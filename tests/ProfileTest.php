@@ -75,4 +75,8 @@ class ProfileTest extends Envelat_TestCase {
 		$this->assertStringContainsString( '<time>21:00</time>', $page );
 		$this->assertStringContainsString( 'profile=1', $page );
 	}
+
+	public function test_initials_skip_what_is_not_a_letter(): void {
+		$this->assertStringContainsString( '>SP<', envelat_avatar( '', 'Sònia (so) Puig' ) );
+	}
 }
