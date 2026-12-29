@@ -148,6 +148,12 @@ function envelat_dossier_save( int $id, array $input ): void {
 		}
 		$set( 'tasks', $tasks );
 	}
+	if ( isset( $input['org_email'] ) ) {
+		$set( 'org_email', sanitize_email( (string) $input['org_email'] ) );
+	}
+	if ( isset( $input['org_docs'] ) ) {
+		$set( 'org_docs', array_values( array_filter( array_map( 'absint', (array) $input['org_docs'] ) ) ) );
+	}
 	if ( isset( $input['load'] ) ) {
 		envelat_chairs_task( $id );
 	}

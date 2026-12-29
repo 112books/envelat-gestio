@@ -54,7 +54,7 @@ function envelat_gestio_apply_settings( array $settings, array $input ): array {
 	if ( isset( $input['brand_logo'] ) ) {
 		$settings['brand_logo'] = absint( $input['brand_logo'] );
 	}
-	foreach ( array( 'day_phones', 'day_checklist', 'day_incident_kinds', 'day_roles', 'promo_material', 'promo_channels' ) as $key ) {
+	foreach ( array( 'day_phones', 'day_checklist', 'day_incident_kinds', 'day_roles', 'promo_material', 'promo_channels', 'payment_info' ) as $key ) {
 		if ( isset( $input[ $key ] ) ) {
 			$settings[ $key ] = sanitize_textarea_field( $input[ $key ] );
 		}
@@ -96,6 +96,9 @@ function envelat_gestio_settings_sections(): void {
 
 	envelat_check( 'day_no_whatsapp', __( 'Do not offer WhatsApp on the event day screen.', 'envelat-gestio' ) );
 	envelat_check( 'day_no_telegram', __( 'Do not offer Telegram on the event day screen.', 'envelat-gestio' ) );
+
+	echo '<h2>' . esc_html__( 'File for the organiser', 'envelat-gestio' ) . '</h2>';
+	printf( '<p><label for="envelat-payment_info">%s</label><br><textarea id="envelat-payment_info" name="envelat[payment_info]" rows="4" class="large-text">%s</textarea></p>', esc_html__( 'How to pay: bank account, concept, deadlines', 'envelat-gestio' ), esc_textarea( (string) envelat_setting( 'payment_info' ) ) );
 
 	echo '<h2>' . esc_html__( 'Promotion', 'envelat-gestio' ) . '</h2>';
 	foreach ( array(

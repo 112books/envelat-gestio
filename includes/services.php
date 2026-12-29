@@ -199,14 +199,10 @@ function envelat_material_clashes( int $dossier ): array {
 	return $out;
 }
 
-/** El pressupost per enviar, per imprimir o desar en PDF des del navegador. */
-function envelat_budget_print_html( int $dossier ): string {
+/** La taula de línies i imports d'un pressupost. */
+function envelat_budget_table( int $dossier ): string {
 	$budget = envelat_budget( $dossier );
-	$brand  = envelat_brand();
-	$start  = envelat_dossier_get( $dossier, 'start' );
-	$out    = '<!doctype html><html ' . get_language_attributes() . '><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>' . esc_html__( 'Budget', 'envelat-gestio' ) . '</title><style>body{font:14px/1.5 system-ui,sans-serif;max-width:46em;margin:2em auto;padding:0 1em;color:#14120f}table{width:100%;border-collapse:collapse;margin:1em 0}th,td{border-bottom:1px solid #ccc;padding:6px;text-align:right}th:first-child,td:first-child{text-align:left}@media print{button{display:none}}</style></head><body>';
-	$out   .= '<p><strong>' . esc_html( $brand['name'] ) . '</strong><br>' . esc_html( implode( ' · ', array_filter( array( $brand['address'], $brand['email'], $brand['phone'] ) ) ) ) . '</p>';
-	$out   .= '<h1>' . esc_html__( 'Budget', 'envelat-gestio' ) . '</h1><p>' . esc_html( html_entity_decode( get_the_title( $dossier ), ENT_QUOTES, 'UTF-8' ) . ( $start ? ' · ' . envelat_date( get_option( 'date_format' ), $start ) : '' ) ) . '<br>' . esc_html( envelat_dossier_get( $dossier, 'proposer' ) ) . '</p>';
+	$out    = '';
 	$out   .= '<table><thead><tr><th>' . esc_html__( 'Concept', 'envelat-gestio' ) . '</th><th>' . esc_html__( 'Quantity', 'envelat-gestio' ) . '</th><th>' . esc_html__( 'Price', 'envelat-gestio' ) . '</th><th>' . esc_html__( 'Amount', 'envelat-gestio' ) . '</th></tr></thead><tbody>';
 	foreach ( $budget['lines'] as $line ) {
 		$out .= '<tr><td>' . esc_html( $line['text'] ) . '</td><td>' . esc_html( number_format_i18n( $line['qty'], floor( $line['qty'] ) === (float) $line['qty'] ? 0 : 2 ) ) . '</td>' . ( $line['included'] ? '<td></td><td>' . esc_html__( 'Included', 'envelat-gestio' ) . '</td></tr>' : '<td>' . esc_html( envelat_money( $line['price'] ) ) . '</td><td>' . esc_html( envelat_money( (int) round( $line['qty'] * $line['price'] ) ) ) . '</td></tr>' );
@@ -220,6 +216,18 @@ function envelat_budget_print_html( int $dossier ): string {
 	if ( $budget['deposit'] ) {
 		$out .= '<p style="text-align:right">' . esc_html__( 'Deposit', 'envelat-gestio' ) . ' ' . esc_html( envelat_money( $budget['deposit'] ) ) . ' €</p>';
 	}
+	return $out;
+}
+
+/** El pressupost per enviar, per imprimir o desar en PDF des del navegador. */
+function envelat_budget_print_html( int $dossier ): string {
+	$budget = envelat_budget( $dossier );
+	$brand  = envelat_brand();
+	$start  = envelat_dossier_get( $dossier, 'start' );
+	$out    = '<!doctype html><html ' . get_language_attributes() . '><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>' . esc_html__( 'Budget', 'envelat-gestio' ) . '</title><style>body{font:14px/1.5 system-ui,sans-serif;max-width:46em;margin:2em auto;padding:0 1em;color:#14120f}table{width:100%;border-collapse:collapse;margin:1em 0}th,td{border-bottom:1px solid #ccc;padding:6px;text-align:right}th:first-child,td:first-child{text-align:left}@media print{button{display:none}}</style></head><body>';
+	$out   .= '<p><strong>' . esc_html( $brand['name'] ) . '</strong><br>' . esc_html( implode( ' · ', array_filter( array( $brand['address'], $brand['email'], $brand['phone'] ) ) ) ) . '</p>';
+	$out   .= '<h1>' . esc_html__( 'Budget', 'envelat-gestio' ) . '</h1><p>' . esc_html( html_entity_decode( get_the_title( $dossier ), ENT_QUOTES, 'UTF-8' ) . ( $start ? ' · ' . envelat_date( get_option( 'date_format' ), $start ) : '' ) ) . '<br>' . esc_html( envelat_dossier_get( $dossier, 'proposer' ) ) . '</p>';
+	$out .= envelat_budget_table( $dossier );
 	$conditions = array();
 	foreach ( $budget['lines'] as $line ) {
 		$text = $line['service'] ? envelat_service( $line['service'] )['conditions'] : '';

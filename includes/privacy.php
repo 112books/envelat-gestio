@@ -72,9 +72,12 @@ function envelat_purge_dossiers( DateTimeImmutable $now ): int {
 		// Sense data, només caduca si s'ha descartat.
 		$dead = in_array( envelat_dossier_get( $id, 'phase' ), array( 'rebutjat', 'cancellat', 'tancat' ), true );
 		$end  = $range ? $range[1] : ( $dead ? (string) get_post_field( 'post_date', $id ) : '' );
-		if ( $end && $end < $limit && ( envelat_dossier_get( $id, 'contact' ) || envelat_dossier_get( $id, 'proposer' ) ) ) {
+		if ( $end && $end < $limit && ( envelat_dossier_get( $id, 'contact' ) || envelat_dossier_get( $id, 'proposer' ) || get_post_meta( $id, 'envelat_d_org_email', true ) || envelat_files( $id ) ) ) {
 			envelat_forget_organiser( $id );
 			++$done;
+		}
+		if ( $end && $end < $now->modify( '-3 years' )->format( 'Y-m-d' ) ) {
+			delete_post_meta( $id, 'envelat_d_org_accept' );
 		}
 	}
 	return $done;
@@ -83,6 +86,10 @@ function envelat_purge_dossiers( DateTimeImmutable $now ): int {
 function envelat_forget_organiser( int $dossier ): void {
 	delete_post_meta( $dossier, 'envelat_d_contact' );
 	delete_post_meta( $dossier, 'envelat_d_proposer' );
+	// L'enllaç, el correu i els fitxers se'n van; la constància del que es va acceptar es guarda 3 anys.
+	delete_post_meta( $dossier, 'envelat_d_org_email' );
+	envelat_organiser_link_cancel( $dossier );
+	envelat_files_delete( $dossier, array_column( envelat_files( $dossier ), 'name' ) );
 }
 
 /** @return int[] expedients on surt exactament aquesta adreça. */
