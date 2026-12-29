@@ -97,7 +97,21 @@ function envelat_telegram_settings(): void {
 	$has = (bool) envelat_setting( 'telegram_token' ) || defined( 'ENVELAT_TELEGRAM_TOKEN' );
 	echo '<h2>' . esc_html__( 'Telegram follow-up', 'envelat-gestio' ) . '</h2>';
 	echo '<p>' . esc_html__( 'Optional. The team follows big events in Telegram: who has arrived, steps done, incidents and the closing. Automatic follow-up only works with Telegram, not with WhatsApp.', 'envelat-gestio' ) . '</p>';
-	echo '<ol><li>' . esc_html__( 'Create a bot with @BotFather and copy its token.', 'envelat-gestio' ) . '</li><li>' . esc_html__( 'Create a group for the team and switch on Topics.', 'envelat-gestio' ) . '</li><li>' . esc_html__( 'Add the bot as administrator, with permission to manage topics.', 'envelat-gestio' ) . '</li><li>' . esc_html__( 'Paste the token here and save: the group is found by itself.', 'envelat-gestio' ) . '</li></ol>';
+	$steps = array(
+		__( 'In Telegram, search for @BotFather (the official account, with the blue tick), press Start and write /newbot.', 'envelat-gestio' ),
+		__( 'Give it a name, for example «Events of our venue», and a user name ending in «bot».', 'envelat-gestio' ),
+		__( 'BotFather answers with the token, something like 123456789:AAH… Copy it whole. It is a password: do not send it to anyone.', 'envelat-gestio' ),
+		__( 'Create a Telegram group with your team. In the group info, choose Edit and switch on «Topics».', 'envelat-gestio' ),
+		__( 'Add your bot to the group and make it administrator, with the permission «Manage Topics».', 'envelat-gestio' ),
+		__( 'Paste the token below and save: the group is found by itself.', 'envelat-gestio' ),
+		__( 'If it says the group is not found yet, write any message in the group and save again.', 'envelat-gestio' ),
+	);
+	echo '<ol>';
+	foreach ( $steps as $step ) {
+		echo '<li>' . esc_html( $step ) . '</li>';
+	}
+	$manual = str_starts_with( get_user_locale(), 'ca' ) ? 'https://envelat.linuxbcn.com/documentacio/#telegram' : 'https://envelat.linuxbcn.com/en/documentation/#telegram';
+	echo '</ol><p><a href="' . esc_url( $manual ) . '" target="_blank" rel="noopener">' . esc_html__( 'Open these instructions in the manual', 'envelat-gestio' ) . '</a></p>';
 	printf( '<p><label>%s<br><input type="password" name="envelat[telegram_token]" value="" class="regular-text" autocomplete="off"></label> %s</p>', esc_html__( 'Bot token', 'envelat-gestio' ), $has ? esc_html__( 'Saved. Leave empty to keep it.', 'envelat-gestio' ) : '' );
 	if ( $has ) {
 		envelat_check( 'telegram_forget', __( 'Forget the bot and the group.', 'envelat-gestio' ) );

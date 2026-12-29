@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 22:42+0100\n"
+"POT-Creation-Date: 2026-12-29 22:53+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -3128,52 +3128,80 @@ msgstr ""
 "passos fets, les incidències i el tancament. El seguiment automàtic només "
 "funciona amb Telegram, no amb WhatsApp."
 
-#: includes/telegram.php:100
-msgid "Create a bot with @BotFather and copy its token."
-msgstr "Creeu un bot amb @BotFather i copieu-ne el testimoni."
-
-#: includes/telegram.php:100
-msgid "Create a group for the team and switch on Topics."
-msgstr "Creeu un grup per a l’equip i activeu-hi els Temes."
-
-#: includes/telegram.php:100
-msgid "Add the bot as administrator, with permission to manage topics."
-msgstr "Afegiu-hi el bot com a administrador, amb permís per gestionar temes."
-
-#: includes/telegram.php:100
-msgid "Paste the token here and save: the group is found by itself."
-msgstr "Enganxeu aquí el testimoni i deseu: el grup es troba sol."
-
 #: includes/telegram.php:101
+msgid ""
+"In Telegram, search for @BotFather (the official account, with the blue "
+"tick), press Start and write /newbot."
+msgstr "A Telegram, cerqueu @BotFather (el compte oficial, amb el segell blau), premeu «Start» i escriviu /newbot."
+
+#: includes/telegram.php:102
+msgid ""
+"Give it a name, for example «Events of our venue», and a user name ending in "
+"«bot»."
+msgstr "Poseu-li un nom, per exemple «Avisos del nostre espai», i un nom d’usuari acabat en «bot»."
+
+#: includes/telegram.php:103
+msgid ""
+"BotFather answers with the token, something like 123456789:AAH… Copy it "
+"whole. It is a password: do not send it to anyone."
+msgstr "BotFather respon amb el testimoni, una cosa com 123456789:AAH… Copieu-lo sencer. És una contrasenya: no l’envieu a ningú."
+
+#: includes/telegram.php:104
+msgid ""
+"Create a Telegram group with your team. In the group info, choose Edit and "
+"switch on «Topics»."
+msgstr "Creeu un grup de Telegram amb l’equip. A la informació del grup, trieu «Edita» i activeu els «Temes» (Topics)."
+
+#: includes/telegram.php:105
+msgid ""
+"Add your bot to the group and make it administrator, with the permission "
+"«Manage Topics»."
+msgstr "Afegiu el vostre bot al grup i feu-lo administrador, amb el permís de gestionar temes (Manage Topics)."
+
+#: includes/telegram.php:106
+msgid "Paste the token below and save: the group is found by itself."
+msgstr "Enganxeu el testimoni aquí sota i deseu: el grup es troba sol."
+
+#: includes/telegram.php:107
+msgid ""
+"If it says the group is not found yet, write any message in the group and "
+"save again."
+msgstr "Si diu que encara no ha trobat el grup, escriviu-hi un missatge qualsevol i torneu a desar."
+
+#: includes/telegram.php:114
+msgid "Open these instructions in the manual"
+msgstr "Obre aquestes instruccions al manual"
+
+#: includes/telegram.php:115
 msgid "Bot token"
 msgstr "Testimoni del bot"
 
-#: includes/telegram.php:101
+#: includes/telegram.php:115
 msgid "Saved. Leave empty to keep it."
 msgstr "Desat. Deixeu-ho buit per conservar-lo."
 
-#: includes/telegram.php:103
+#: includes/telegram.php:117
 msgid "Forget the bot and the group."
 msgstr "Oblida el bot i el grup."
 
-#: includes/telegram.php:106
+#: includes/telegram.php:120
 msgid "Group identifier"
 msgstr "Identificador del grup"
 
-#: includes/telegram.php:106
+#: includes/telegram.php:120
 msgid "Group not found yet: write any message in it and save again."
 msgstr ""
 "Encara no s’ha trobat el grup: escriviu-hi un missatge qualsevol i torneu a "
 "desar."
 
-#: includes/telegram.php:107
+#: includes/telegram.php:121
 msgid ""
 "Report events expecting at least this many people (0: only the ones ticked)"
 msgstr ""
 "Informa dels actes on s’esperen com a mínim aquestes persones (0: només els "
 "marcats)"
 
-#: includes/telegram.php:108
+#: includes/telegram.php:122
 msgid ""
 "Team names are sent to Telegram: tell the team in your data protection text. "
 "Joining the group is voluntary."
@@ -3185,7 +3213,9 @@ msgstr ""
 msgid ""
 "Website: the event page is not among the 100 most visited of the last 90 "
 "days."
-msgstr "Web: la pàgina de l’esdeveniment no és entre les 100 més visitades dels últims 90 dies."
+msgstr ""
+"Web: la pàgina de l’esdeveniment no és entre les 100 més visitades dels "
+"últims 90 dies."
 
 #: includes/visits.php:46
 #, php-format

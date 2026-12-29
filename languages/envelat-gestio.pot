@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat-gestio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 22:42+0100\n"
+"POT-Creation-Date: 2026-12-29 22:53+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2904,48 +2904,76 @@ msgid ""
 "Telegram, not with WhatsApp."
 msgstr ""
 
-#: includes/telegram.php:100
-msgid "Create a bot with @BotFather and copy its token."
-msgstr ""
-
-#: includes/telegram.php:100
-msgid "Create a group for the team and switch on Topics."
-msgstr ""
-
-#: includes/telegram.php:100
-msgid "Add the bot as administrator, with permission to manage topics."
-msgstr ""
-
-#: includes/telegram.php:100
-msgid "Paste the token here and save: the group is found by itself."
-msgstr ""
-
 #: includes/telegram.php:101
-msgid "Bot token"
+msgid ""
+"In Telegram, search for @BotFather (the official account, with the blue "
+"tick), press Start and write /newbot."
 msgstr ""
 
-#: includes/telegram.php:101
-msgid "Saved. Leave empty to keep it."
+#: includes/telegram.php:102
+msgid ""
+"Give it a name, for example «Events of our venue», and a user name ending in "
+"«bot»."
 msgstr ""
 
 #: includes/telegram.php:103
-msgid "Forget the bot and the group."
+msgid ""
+"BotFather answers with the token, something like 123456789:AAH… Copy it "
+"whole. It is a password: do not send it to anyone."
+msgstr ""
+
+#: includes/telegram.php:104
+msgid ""
+"Create a Telegram group with your team. In the group info, choose Edit and "
+"switch on «Topics»."
+msgstr ""
+
+#: includes/telegram.php:105
+msgid ""
+"Add your bot to the group and make it administrator, with the permission "
+"«Manage Topics»."
 msgstr ""
 
 #: includes/telegram.php:106
-msgid "Group identifier"
-msgstr ""
-
-#: includes/telegram.php:106
-msgid "Group not found yet: write any message in it and save again."
+msgid "Paste the token below and save: the group is found by itself."
 msgstr ""
 
 #: includes/telegram.php:107
 msgid ""
+"If it says the group is not found yet, write any message in the group and "
+"save again."
+msgstr ""
+
+#: includes/telegram.php:114
+msgid "Open these instructions in the manual"
+msgstr ""
+
+#: includes/telegram.php:115
+msgid "Bot token"
+msgstr ""
+
+#: includes/telegram.php:115
+msgid "Saved. Leave empty to keep it."
+msgstr ""
+
+#: includes/telegram.php:117
+msgid "Forget the bot and the group."
+msgstr ""
+
+#: includes/telegram.php:120
+msgid "Group identifier"
+msgstr ""
+
+#: includes/telegram.php:120
+msgid "Group not found yet: write any message in it and save again."
+msgstr ""
+
+#: includes/telegram.php:121
+msgid ""
 "Report events expecting at least this many people (0: only the ones ticked)"
 msgstr ""
 
-#: includes/telegram.php:108
+#: includes/telegram.php:122
 msgid ""
 "Team names are sent to Telegram: tell the team in your data protection text. "
 "Joining the group is voluntary."
