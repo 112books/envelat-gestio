@@ -204,3 +204,53 @@ function envelat_programme_query( WP_Query $query ): void {
 	$query->set( 'meta_query', array( $filter ) );
 }
 add_action( 'pre_get_posts', 'envelat_programme_query' );
+
+/* El llistat es llegeix d'un cop d'ull: aprovades, pendents i descartades. La fase també hi és escrita. */
+function envelat_programme_row_state( int $id ): string {
+	$phase = envelat_dossier_get( $id, 'phase' );
+	if ( in_array( $phase, envelat_approved_phases(), true ) ) {
+		return 'approved';
+	}
+	return in_array( $phase, array( 'rebutjat', 'cancellat' ), true ) ? 'discarded' : 'pending';
+}
+
+function envelat_programme_row_class( array $classes, $css, $id ): array {
+	if ( is_admin() && 'envelat_dossier' === get_post_type( $id ) ) {
+		$classes[] = 'envelat-' . envelat_programme_row_state( (int) $id );
+	}
+	return $classes;
+}
+add_filter( 'post_class', 'envelat_programme_row_class', 10, 3 );
+
+function envelat_programme_colours(): array {
+	return array(
+		'approved'  => array( __( 'Approved', 'envelat-gestio' ), '#dff2df' ),
+		'pending'   => array( __( 'Pending', 'envelat-gestio' ), '#fff1c2' ),
+		'discarded' => array( __( 'Discarded', 'envelat-gestio' ), '#fbdcdc' ),
+	);
+}
+
+function envelat_programme_list_style(): void {
+	$screen = get_current_screen();
+	if ( ! $screen || 'edit-envelat_dossier' !== $screen->id ) {
+		return;
+	}
+	echo '<style>';
+	foreach ( envelat_programme_colours() as $state => list( , $colour ) ) {
+		echo '#the-list tr.envelat-' . esc_attr( $state ) . '>*{background:' . esc_attr( $colour ) . '}';
+	}
+	echo '.envelat-legend i{display:inline-block;width:1em;height:1em;margin:0 .4em 0 1.2em;vertical-align:-2px;border:1px solid #8c8f94}</style>';
+}
+add_action( 'admin_head', 'envelat_programme_list_style' );
+
+function envelat_programme_legend( string $type ): void {
+	if ( 'envelat_dossier' !== $type ) {
+		return;
+	}
+	echo '<span class="envelat-legend">';
+	foreach ( envelat_programme_colours() as list( $label, $colour ) ) {
+		echo '<i style="background:' . esc_attr( $colour ) . '"></i>' . esc_html( $label );
+	}
+	echo '</span>';
+}
+add_action( 'restrict_manage_posts', 'envelat_programme_legend', 20 );

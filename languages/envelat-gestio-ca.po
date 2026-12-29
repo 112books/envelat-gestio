@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 16:03+0100\n"
+"POT-Creation-Date: 2026-12-29 16:16+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -830,7 +830,9 @@ msgstr "Mes a mes"
 msgid ""
 "Solid: booked. Striped: asked for, not accepted yet. Blue: organisations, "
 "groups and residents. Each bar opens its file."
-msgstr "Ple: reservada. Ratllat: demanada, encara no acceptada. Blau: entitats, col·lectius i residents. Cada barra obre la seva fitxa."
+msgstr ""
+"Ple: reservada. Ratllat: demanada, encara no acceptada. Blau: entitats, "
+"col·lectius i residents. Cada barra obre la seva fitxa."
 
 #: includes/dossier.php:15
 msgid "Under discussion"
@@ -1362,7 +1364,7 @@ msgstr "A qui trucar en cas d’urgència"
 msgid "Phase:"
 msgstr "Fase:"
 
-#: includes/organiser.php:187
+#: includes/organiser.php:187 includes/programme.php:228
 msgid "Pending"
 msgstr "Pendent"
 
@@ -2121,6 +2123,14 @@ msgstr "Programada"
 #: includes/programme.php:185
 msgid "All phases"
 msgstr "Totes les fases"
+
+#: includes/programme.php:227
+msgid "Approved"
+msgstr "Aprovades"
+
+#: includes/programme.php:229
+msgid "Discarded"
+msgstr "Descartades"
 
 #: includes/promotion.php:11
 msgid "To ask for"

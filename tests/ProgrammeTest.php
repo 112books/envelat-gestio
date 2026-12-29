@@ -52,4 +52,12 @@ class ProgrammeTest extends Envelat_TestCase {
 		$this->assertSame( 'envelat-programme', get_post_type_object( 'envelat_person' )->show_in_menu );
 		$this->assertSame( 'envelat-programme', get_post_type_object( 'envelat_service' )->show_in_menu );
 	}
+
+	public function test_the_list_paints_each_row_by_its_outcome(): void {
+		$classes = array();
+		foreach ( array( 'acceptat', 'proposta', 'ajornat', 'rebutjat', 'cancellat' ) as $phase ) {
+			$classes[ $phase ] = envelat_programme_row_state( $this->proposal( $phase ) );
+		}
+		$this->assertSame( array( 'acceptat' => 'approved', 'proposta' => 'pending', 'ajornat' => 'pending', 'rebutjat' => 'discarded', 'cancellat' => 'discarded' ), $classes );
+	}
 }
