@@ -218,6 +218,11 @@ function envelat_occupancy( string $from, string $to ): array {
 	return (array) apply_filters( 'envelat_occupancy', $out, $from, $to );
 }
 
+/** Les «sales» que són tota la instal·lació: ocupar-ne una les ocupa totes. */
+function envelat_whole_rooms(): array {
+	return array_map( 'intval', (array) get_terms( array( 'taxonomy' => 'envelat_space', 'hide_empty' => false, 'fields' => 'ids', 'meta_key' => 'envelat_whole', 'meta_value' => '1' ) ) );
+}
+
 /** El que es trepitja amb aquest expedient, tant si la sala la té demanada com assignada. */
 function envelat_dossier_clashes( int $id ): array {
 	$range  = envelat_dossier_range( $id );
@@ -225,12 +230,14 @@ function envelat_dossier_clashes( int $id ): array {
 	if ( ! $range || ! $spaces || in_array( envelat_dossier_get( $id, 'phase' ), envelat_dead_phases(), true ) ) {
 		return array();
 	}
-	$own = envelat_dossier_event( $id );
+	$own   = envelat_dossier_event( $id );
+	$whole = envelat_whole_rooms();
+	$all   = (bool) array_intersect( $spaces, $whole );
 	return array_values(
 		array_filter(
 			envelat_occupancy( substr( $range[0], 0, 10 ), substr( $range[1], 0, 10 ) ),
 			// Acabar a l'hora que l'altre comença no és trepitjar-se.
-			static fn( $use ) => $use['dossier'] !== $id && ( ! $own || $use['event'] !== $own ) && in_array( $use['space'], $spaces, true ) && $use['from'] < $range[1] && $use['to'] > $range[0]
+			static fn( $use ) => $use['dossier'] !== $id && ( ! $own || $use['event'] !== $own ) && ( $all || in_array( $use['space'], $whole, true ) || in_array( $use['space'], $spaces, true ) ) && $use['from'] < $range[1] && $use['to'] > $range[0]
 		)
 	);
 }

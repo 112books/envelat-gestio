@@ -148,9 +148,11 @@ function envelat_occupancy_page(): void {
 	if ( in_array( 0, array_column( $uses, 'space' ), true ) ) {
 		$rooms = array( 0 => __( 'No room set', 'envelat-gestio' ) ) + $rooms;
 	}
+	$whole = envelat_whole_rooms();
 	foreach ( $rooms as $room => $name ) {
 		echo '<h2>' . esc_html( $name ) . '</h2>';
-		$mine = array_filter( $uses, static fn( $use ) => $use['space'] === (int) $room );
+		// A cada sala hi surt també el que ocupa tota la instal·lació.
+		$mine = array_filter( $uses, static fn( $use ) => $use['space'] === (int) $room || ( $room && in_array( $use['space'], $whole, true ) ) );
 		if ( ! $mine ) {
 			echo '<p>' . esc_html__( 'Free all month.', 'envelat-gestio' ) . '</p>';
 			continue;
@@ -172,3 +174,24 @@ function envelat_occupancy_menu(): void {
 	add_submenu_page( ENVELAT_MENU, __( 'Room occupancy', 'envelat-gestio' ), __( 'Room occupancy', 'envelat-gestio' ), ENVELAT_DOSSIER_CAP, 'envelat-occupancy', 'envelat_occupancy_page' );
 }
 add_action( 'admin_menu', 'envelat_occupancy_menu' );
+
+/* Marcar una sala com a «tota la instal·lació». */
+function envelat_whole_field_add(): void {
+	echo '<div class="form-field"><label><input type="checkbox" name="envelat_whole" value="1"> ' . esc_html__( 'This is the whole venue: booking it books every room', 'envelat-gestio' ) . '</label></div>';
+}
+add_action( 'envelat_space_add_form_fields', 'envelat_whole_field_add' );
+
+function envelat_whole_field_edit( WP_Term $term ): void {
+	echo '<tr class="form-field"><th scope="row">' . esc_html__( 'Whole venue', 'envelat-gestio' ) . '</th><td><input type="hidden" name="envelat_whole" value=""><label><input type="checkbox" name="envelat_whole" value="1"' . checked( '1', get_term_meta( $term->term_id, 'envelat_whole', true ), false ) . '> ' . esc_html__( 'This is the whole venue: booking it books every room', 'envelat-gestio' ) . '</label></td></tr>';
+}
+add_action( 'envelat_space_edit_form_fields', 'envelat_whole_field_edit' );
+
+function envelat_whole_save( int $term ): void {
+	// phpcs:ignore WordPress.Security.NonceVerification -- el WordPress ja ha comprovat el formulari del terme.
+	if ( isset( $_POST['envelat_whole'] ) && current_user_can( 'manage_categories' ) ) {
+		// phpcs:ignore WordPress.Security.NonceVerification
+		update_term_meta( $term, 'envelat_whole', '1' === $_POST['envelat_whole'] ? '1' : '' );
+	}
+}
+add_action( 'created_envelat_space', 'envelat_whole_save' );
+add_action( 'edited_envelat_space', 'envelat_whole_save' );

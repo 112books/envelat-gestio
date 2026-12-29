@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 13:37+0100\n"
+"POT-Creation-Date: 2026-12-29 13:41+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -97,7 +97,7 @@ msgid "Proposals"
 msgstr "Propostes"
 
 #: includes/dashboard.php:14 includes/dossier-admin.php:145
-#: includes/dossier-admin.php:172
+#: includes/dossier-admin.php:174
 msgid "Room occupancy"
 msgstr "Ocupació d’espais"
 
@@ -491,25 +491,33 @@ msgstr "Mes següent"
 msgid "No room set"
 msgstr "Sense sala"
 
-#: includes/dossier-admin.php:155
+#: includes/dossier-admin.php:157
 msgid "Free all month."
 msgstr "Lliure tot el mes."
 
-#: includes/dossier-admin.php:158
+#: includes/dossier-admin.php:160
 msgid "From"
 msgstr "Des de"
 
-#: includes/dossier-admin.php:158
+#: includes/dossier-admin.php:160
 msgid "To"
 msgstr "Fins a"
 
-#: includes/dossier-admin.php:158
+#: includes/dossier-admin.php:160
 msgid "What"
 msgstr "Què"
 
-#: includes/dossier-admin.php:164
+#: includes/dossier-admin.php:166
 msgid "Overlaps"
 msgstr "Coincideix"
+
+#: includes/dossier-admin.php:180 includes/dossier-admin.php:185
+msgid "This is the whole venue: booking it books every room"
+msgstr "És tota la instal·lació: reservar-la reserva totes les sales"
+
+#: includes/dossier-admin.php:185
+msgid "Whole venue"
+msgstr "Tota la instal·lació"
 
 #: includes/dossier.php:15
 msgid "Under discussion"
@@ -551,54 +559,54 @@ msgstr "Cancel·lat"
 msgid "No proposals yet."
 msgstr "Encara no hi ha cap proposta."
 
-#: includes/dossier.php:242
+#: includes/dossier.php:249
 msgid "Postponed: it needs a new date"
 msgstr "Ajornat: cal una data nova"
 
-#: includes/dossier.php:256
+#: includes/dossier.php:263
 #, php-format
 msgid "%1$s is also taken by \"%2$s\""
 msgstr "%1$s també la té «%2$s»"
 
-#: includes/dossier.php:261
+#: includes/dossier.php:268
 #, php-format
 msgid "The provisional booking expired on %s"
 msgstr "La reserva provisional va caducar el %s"
 
-#: includes/dossier.php:261
+#: includes/dossier.php:268
 #, php-format
 msgid "The provisional booking expires on %s"
 msgstr "La reserva provisional caduca el %s"
 
-#: includes/dossier.php:264
+#: includes/dossier.php:271
 msgid "No date"
 msgstr "Sense data"
 
-#: includes/dossier.php:266
+#: includes/dossier.php:273
 msgid "The date has passed without a decision"
 msgstr "La data ha passat sense cap decisió"
 
-#: includes/dossier.php:266
+#: includes/dossier.php:273
 msgid "Waiting for a decision"
 msgstr "Pendent de decisió"
 
-#: includes/dossier.php:272
+#: includes/dossier.php:279
 #, php-format
 msgid "%d task overdue"
 msgid_plural "%d tasks overdue"
 msgstr[0] "%d tasca endarrerida"
 msgstr[1] "%d tasques endarrerides"
 
-#: includes/dossier.php:275
+#: includes/dossier.php:282
 msgid "No room assigned"
 msgstr "Sense sala assignada"
 
-#: includes/dossier.php:282
+#: includes/dossier.php:289
 #, php-format
 msgid "%1$d expected for a capacity of %2$d"
 msgstr "%1$d persones previstes per a un aforament de %2$d"
 
-#: includes/dossier.php:287
+#: includes/dossier.php:294
 msgid "Nobody responsible"
 msgstr "Sense responsable"
 
