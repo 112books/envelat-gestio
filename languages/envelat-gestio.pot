@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat-gestio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 10:44+0100\n"
+"POT-Creation-Date: 2026-12-29 11:15+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -95,7 +95,7 @@ msgstr ""
 msgid "Room occupancy"
 msgstr ""
 
-#: includes/dashboard.php:15 includes/invite.php:146 includes/invite.php:158
+#: includes/dashboard.php:15 includes/invite.php:151 includes/invite.php:163
 msgid "Team access"
 msgstr ""
 
@@ -214,7 +214,7 @@ msgstr ""
 msgid "Organiser"
 msgstr ""
 
-#: includes/day.php:239 includes/invite.php:173 includes/invite.php:184
+#: includes/day.php:239 includes/invite.php:178 includes/invite.php:189
 #: includes/people.php:123 includes/portal.php:214
 msgid "Email"
 msgstr ""
@@ -302,7 +302,7 @@ msgid "Your session has ended. Log in again to send what is waiting."
 msgstr ""
 
 #: includes/day.php:329 includes/day.php:408 includes/dossier.php:18
-#: includes/invite.php:97 includes/settings.php:82
+#: includes/invite.php:102 includes/settings.php:82
 msgid "Event day"
 msgstr ""
 
@@ -644,12 +644,12 @@ msgstr ""
 msgid "Import (up to 100 at a time)"
 msgstr ""
 
-#: includes/import-nau.php:102 includes/invite.php:108 includes/invite.php:197
+#: includes/import-nau.php:102 includes/invite.php:113 includes/invite.php:202
 #: includes/people-admin.php:174 includes/services.php:270
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: includes/invite.php:53 includes/invite.php:76
+#: includes/invite.php:53 includes/invite.php:72
 msgid "QR code of the event day screen"
 msgstr ""
 
@@ -664,102 +664,115 @@ msgid ""
 "public and note incidents."
 msgstr ""
 
-#: includes/invite.php:70
-msgid "Scan this code with your phone camera, or tap the button."
+#: includes/invite.php:82
+msgid "1. First, choose your password"
 msgstr ""
 
-#: includes/invite.php:72
-#, php-format
-msgid "Log in with your user name: %s"
-msgstr ""
-
-#: includes/invite.php:73
-msgid "Open it once with coverage: afterwards it also works without."
-msgstr ""
-
-#: includes/invite.php:77
-msgid "Open the event day screen"
-msgstr ""
-
-#: includes/invite.php:87
+#: includes/invite.php:83
 msgid ""
-"First time, or forgotten password? Choose your own here. The link works for "
+"You do not have a password yet. This button lets you choose it. It works for "
 "24 hours; after that use \"Lost your password?\" on the login page. Do not "
 "forward this email."
 msgstr ""
 
-#: includes/invite.php:88
+#: includes/invite.php:84
 msgid "Choose my password"
 msgstr ""
 
-#: includes/invite.php:113 includes/invite.php:165
+#: includes/invite.php:87
+msgid "2. Then, open the event day screen"
+msgstr ""
+
+#: includes/invite.php:87 includes/invite.php:94
+msgid "Open the event day screen"
+msgstr ""
+
+#: includes/invite.php:89
+msgid "Scan this code with your phone camera, or tap the button."
+msgstr ""
+
+#: includes/invite.php:91
+#, php-format
+msgid "Log in with your user name, %s, and the password you have just chosen."
+msgstr ""
+
+#: includes/invite.php:91
+#, php-format
+msgid "Log in with your user name: %s"
+msgstr ""
+
+#: includes/invite.php:92
+msgid "Open it once with coverage: afterwards it also works without."
+msgstr ""
+
+#: includes/invite.php:118 includes/invite.php:170
 msgid "A name and a valid email address are needed."
 msgstr ""
 
-#: includes/invite.php:116 includes/invite.php:166
+#: includes/invite.php:121 includes/invite.php:171
 msgid ""
 "There is already a user with this address. Send them the access from the "
 "list."
 msgstr ""
 
-#: includes/invite.php:163
+#: includes/invite.php:168
 msgid "Access sent."
 msgstr ""
 
-#: includes/invite.php:164
+#: includes/invite.php:169
 msgid ""
 "It could not be sent. Check the email address and that the site can send "
 "mail."
 msgstr ""
 
-#: includes/invite.php:172
+#: includes/invite.php:177
 msgid ""
 "Each person receives an email with the QR code of the event day screen. "
 "Passwords are never sent: room managers get a link to choose their own."
 msgstr ""
 
-#: includes/invite.php:173 includes/invite.php:184
+#: includes/invite.php:178 includes/invite.php:189
 #: includes/people-admin.php:109 includes/portal.php:213
 msgid "Name"
 msgstr ""
 
-#: includes/invite.php:173 includes/invite.php:184 includes/people.php:124
+#: includes/invite.php:178 includes/invite.php:189 includes/people.php:124
 #: includes/portal.php:215
 msgid "Phone"
 msgstr ""
 
-#: includes/invite.php:173
+#: includes/invite.php:178
 msgid "Last sent"
 msgstr ""
 
-#: includes/invite.php:178
+#: includes/invite.php:183
 #, php-format
 msgid "Send access to %s"
 msgstr ""
 
-#: includes/invite.php:178
+#: includes/invite.php:183
 msgid "Send access"
 msgstr ""
 
-#: includes/invite.php:182
+#: includes/invite.php:187
 msgid "Add a room manager"
 msgstr ""
 
-#: includes/invite.php:187
+#: includes/invite.php:192
 msgid "Add and send access"
 msgstr ""
 
-#: includes/invite.php:189
+#: includes/invite.php:194
 msgid "Code to print"
 msgstr ""
 
-#: includes/invite.php:189
+#: includes/invite.php:194
 msgid ""
 "For the venue office. It only opens the login: without an account nothing "
 "can be seen."
 msgstr ""
 
-#: includes/invite.php:191
+#: includes/invite.php:196
 msgid "Print"
 msgstr ""
 

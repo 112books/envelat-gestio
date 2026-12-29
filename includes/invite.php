@@ -67,27 +67,32 @@ function envelat_invite_send( int $user_id ): bool {
 	/* translators: %s: entitat. */
 	$title = sprintf( __( 'Your access for event days at %s', 'envelat-gestio' ), $org );
 	$intro = __( 'On event days, use your phone to see the timetable, call the team, count the public and note incidents.', 'envelat-gestio' );
-	$steps = array( __( 'Scan this code with your phone camera, or tap the button.', 'envelat-gestio' ) );
-	/* translators: %s: nom d'usuari. */
-	$steps[] = sprintf( __( 'Log in with your user name: %s', 'envelat-gestio' ), $user->user_login );
-	$steps[] = __( 'Open it once with coverage: afterwards it also works without.', 'envelat-gestio' );
-
-	$body  = '<p>' . esc_html( $intro ) . '</p>' . envelat_steps( $steps );
-	$body .= '<p style="text-align:center"><img src="cid:envelat-qr" alt="' . esc_attr__( 'QR code of the event day screen', 'envelat-gestio' ) . '" width="200" height="200"></p>';
-	$body .= envelat_email_button( $url, __( 'Open the event day screen', 'envelat-gestio' ) );
-	$plain = "$title\n\n$intro\n\n" . implode( "\n", $steps ) . "\n\n$url\n";
-
-	// Només l'encarregat de sala rep l'enllaç de contrasenya: la resta ja té el seu compte.
-	if ( array( 'envelat_room' ) === array_values( $user->roles ) ) {
+	// Només l'encarregat de sala ha de triar contrasenya: la resta ja té el seu compte.
+	$new   = array( 'envelat_room' ) === array_values( $user->roles );
+	$qr    = '<p style="text-align:center"><img src="cid:envelat-qr" alt="' . esc_attr__( 'QR code of the event day screen', 'envelat-gestio' ) . '" width="200" height="200"></p>';
+	$head  = static fn( string $text ) => '<h2 style="margin:22px 0 6px;font-size:19px">' . esc_html( $text ) . '</h2>';
+	$body  = '<p>' . esc_html( $intro ) . '</p>';
+	$plain = "$title\n\n$intro\n";
+	if ( $new ) {
 		$key = get_password_reset_key( $user );
 		if ( is_wp_error( $key ) ) {
 			return false;
 		}
 		$reset = network_site_url( "wp-login.php?action=rp&key=$key&login=" . rawurlencode( $user->user_login ), 'login' );
-		$note  = __( 'First time, or forgotten password? Choose your own here. The link works for 24 hours; after that use "Lost your password?" on the login page. Do not forward this email.', 'envelat-gestio' );
-		$body .= '<p>' . esc_html( $note ) . '<br><a href="' . esc_url( $reset ) . '">' . esc_html__( 'Choose my password', 'envelat-gestio' ) . '</a></p>';
-		$plain .= "\n$note\n$reset\n";
+		$first = __( '1. First, choose your password', 'envelat-gestio' );
+		$note  = __( 'You do not have a password yet. This button lets you choose it. It works for 24 hours; after that use "Lost your password?" on the login page. Do not forward this email.', 'envelat-gestio' );
+		$body .= $head( $first ) . '<p>' . esc_html( $note ) . '</p>' . envelat_email_button( $reset, __( 'Choose my password', 'envelat-gestio' ) );
+		$plain .= "\n$first\n$note\n$reset\n";
 	}
+	$second = $new ? __( '2. Then, open the event day screen', 'envelat-gestio' ) : __( 'Open the event day screen', 'envelat-gestio' );
+	$steps  = array(
+		__( 'Scan this code with your phone camera, or tap the button.', 'envelat-gestio' ),
+		/* translators: %s: nom d'usuari. */
+		sprintf( $new ? __( 'Log in with your user name, %s, and the password you have just chosen.', 'envelat-gestio' ) : __( 'Log in with your user name: %s', 'envelat-gestio' ), $user->user_login ),
+		__( 'Open it once with coverage: afterwards it also works without.', 'envelat-gestio' ),
+	);
+	$body  .= $head( $second ) . envelat_steps( $steps ) . $qr . envelat_email_button( $url, __( 'Open the event day screen', 'envelat-gestio' ) );
+	$plain .= "\n$second\n" . implode( "\n", $steps ) . "\n$url\n";
 
 	$png   = envelat_qr_png( $url );
 	$embed = static function ( $mailer ) use ( $png ) {

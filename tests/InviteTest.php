@@ -45,6 +45,8 @@ class InviteTest extends Envelat_TestCase {
 			$this->assertStringContainsString( $piece, $mail['message'], $piece );
 		}
 		$this->assertNotSame( '', get_user_meta( $manager, 'envelat_invited', true ) );
+		$this->assertLessThan( strpos( $mail['message'], 'cid:envelat-qr' ), strpos( $mail['message'], 'action=rp' ), 'primer la contrasenya, després el QR' );
+		$this->assertStringContainsString( 'you have just chosen', $mail['message'] );
 	}
 
 	public function test_who_can_be_invited_and_by_whom(): void {
