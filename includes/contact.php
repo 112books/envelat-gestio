@@ -52,7 +52,8 @@ function envelat_contact_stamp( int $time ): string {
 }
 
 function envelat_contact_stamp_ok( string $stamp ): bool {
-	$time = (int) $stamp;
+	// Només la part d’abans del punt: la signatura pot semblar un exponent.
+	$time = (int) explode( '.', $stamp, 2 )[0];
 	$age  = time() - $time;
 	// Una pàgina pot venir de la memòria cau: val uns quants dies.
 	return hash_equals( envelat_contact_stamp( $time ), $stamp ) && $age >= 3 && $age < 8 * DAY_IN_SECONDS;
@@ -214,6 +215,8 @@ add_action( 'template_redirect', 'envelat_contact_route' );
 
 /* [envelat_contact] */
 function envelat_contact_form(): string {
+	// El segell antirobots caduca: una còpia vella de la memòria cau deixaria el formulari sense funcionar.
+	defined( 'DONOTCACHEPAGE' ) || define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions -- nom que entenen les extensions de memòria cau.
 	$result = envelat_contact_result();
 	$rules  = envelat_contact_rules();
 	// phpcs:ignore WordPress.Security -- només per tornar a mostrar el que s'havia escrit.

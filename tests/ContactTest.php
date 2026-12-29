@@ -72,6 +72,15 @@ class ContactTest extends Envelat_TestCase {
 		$this->assertCount( 1, $this->dossiers() );
 	}
 
+	public function test_a_signature_that_reads_like_a_number_is_still_valid(): void {
+		// «hora.12e4…» com a enter es llegia en notació científica.
+		$time = time() - 20;
+		while ( ! preg_match( '/^\d+\.\d+e\d/', envelat_contact_stamp( $time ) ) ) {
+			--$time;
+		}
+		$this->assertTrue( envelat_contact_stamp_ok( envelat_contact_stamp( $time ) ) );
+	}
+
 	public function test_robots_and_floods_are_stopped(): void {
 		$this->assertFalse( envelat_contact_handle( $this->input( array( 'website' => 'http://spam' ) ) )['ok'] );
 		$this->assertFalse( envelat_contact_handle( $this->input( array( 'stamp' => envelat_contact_stamp( time() ) ) ) )['ok'], 'massa de pressa' );
