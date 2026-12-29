@@ -18,3 +18,12 @@ button{background:var(--brand);color:var(--on-brand);border:0;padding:12px 22px;
 .sign{display:none}
 @media (max-width:520px){header,.page{padding-left:16px;padding-right:16px}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}}
 @media print{body{background:#fff;padding:0}.accept,.no-print{display:none}.sign{display:block;margin-top:60px;border-top:1px solid #000;width:18em;padding-top:4px}section{break-inside:avoid-page}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+a{color:inherit;text-decoration:underline}
+ul.team,ul.steps{list-style:none;padding:0}ul.team li{border-bottom:1px solid #ddd;padding:10px 0}
+ul.team .role{display:block;font-size:12px;text-transform:uppercase}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.call{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--brand);color:var(--on-brand);font-weight:700;font-size:19px;text-decoration:none}
+.call.alt{background:#fff;color:#14120f;border:2px solid #14120f}
+ul.steps li{display:flex;justify-content:space-between;gap:10px;border-left:5px solid #bbb;padding:6px 10px;margin-bottom:4px;background:#f4f4f5}
+ul.steps li.done{border-left-color:#1b5e20}ul.steps li.done strong{color:#1b5e20}
+@media print{ul.team .buttons{display:none}}

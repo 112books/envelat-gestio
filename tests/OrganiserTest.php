@@ -106,4 +106,17 @@ class OrganiserTest extends Envelat_TestCase {
 		$drafts = get_posts( array( 'post_type' => 'envelat_document', 'post_status' => 'draft', 'numberposts' => -1 ) );
 		$this->assertCount( $made, $drafts );
 	}
+
+	public function test_the_organiser_sees_taking_down_each_area_to_call_and_each_step(): void {
+		$id = $this->proposal();
+		envelat_dossier_save( $id, array(
+			'teardown_end' => '2031-02-02T12:00',
+			'days'         => array( array( 'date' => '2031-02-01', 'setup_from' => '10:00', 'doors' => '17:30', 'start' => '18:00', 'end' => '22:00' ) ),
+			'team'         => array( array( 'role' => 'sound', 'who' => '', 'name' => 'Sònia So', 'phone' => '+34 600 111 222' ) ),
+		) );
+		$page = envelat_organiser_render( $id, envelat_organiser_link_create( $id ) );
+		foreach ( array( 'Taking down', '12:00', 'Sònia So', 'tel:+34600111222', 'wa.me/34600111222', 't.me/+34600111222', 'How your event is going', 'Doors open', 'Pending' ) as $piece ) {
+			$this->assertStringContainsString( $piece, $page, $piece );
+		}
+	}
 }

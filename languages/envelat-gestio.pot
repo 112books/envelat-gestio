@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat-gestio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 15:37+0100\n"
+"POT-Creation-Date: 2026-12-29 15:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -247,7 +247,8 @@ msgid "%1$d of %2$d steps done"
 msgstr ""
 
 #: includes/day.php:315 includes/dossier-admin.php:81
-#: includes/promotion.php:207 includes/promotion.php:213
+#: includes/organiser.php:187 includes/promotion.php:207
+#: includes/promotion.php:213
 msgid "Done"
 msgstr ""
 
@@ -435,33 +436,33 @@ msgstr ""
 msgid "Name of the event"
 msgstr ""
 
-#: includes/documents.php:47 includes/organiser.php:170
+#: includes/documents.php:47 includes/organiser.php:203
 msgid "Date and times"
 msgstr ""
 
-#: includes/documents.php:48 includes/organiser.php:170
+#: includes/documents.php:48 includes/organiser.php:203
 msgid "Setting up and taking down"
 msgstr ""
 
-#: includes/documents.php:49 includes/organiser.php:170
+#: includes/documents.php:49 includes/organiser.php:203
 #: includes/programme.php:36
 msgid "Rooms"
 msgstr ""
 
 #: includes/documents.php:50 includes/notices.php:119 includes/notices.php:202
-#: includes/organiser.php:170
+#: includes/organiser.php:203
 msgid "Chairs"
 msgstr ""
 
-#: includes/documents.php:51 includes/organiser.php:170 includes/team.php:13
+#: includes/documents.php:51 includes/organiser.php:203 includes/team.php:13
 msgid "Organiser"
 msgstr ""
 
-#: includes/documents.php:52 includes/organiser.php:170
+#: includes/documents.php:52 includes/organiser.php:203
 msgid "Person responsible"
 msgstr ""
 
-#: includes/documents.php:53 includes/organiser.php:170
+#: includes/documents.php:53 includes/organiser.php:203
 msgid "Contacts of the organisation"
 msgstr ""
 
@@ -478,7 +479,7 @@ msgstr ""
 msgid "Deposit"
 msgstr ""
 
-#: includes/documents.php:57 includes/organiser.php:178
+#: includes/documents.php:57 includes/organiser.php:213
 msgid "Payment details"
 msgstr ""
 
@@ -947,7 +948,7 @@ msgid "Import (up to 100 at a time)"
 msgstr ""
 
 #: includes/import-nau.php:102 includes/invite.php:113 includes/invite.php:202
-#: includes/organiser.php:320 includes/organiser.php:347
+#: includes/organiser.php:355 includes/organiser.php:382
 #: includes/people-admin.php:174 includes/profile.php:31
 #: includes/services.php:278
 msgid "You are not allowed to do this."
@@ -1204,7 +1205,7 @@ msgstr ""
 msgid "Loading and room setup"
 msgstr ""
 
-#: includes/organiser.php:112 includes/organiser.php:228
+#: includes/organiser.php:112 includes/organiser.php:263
 msgid "The file does not exist."
 msgstr ""
 
@@ -1220,171 +1221,191 @@ msgstr ""
 msgid "Write your name and tick both boxes."
 msgstr ""
 
-#: includes/organiser.php:174
-msgid "Information for the organiser"
-msgstr ""
-
-#: includes/organiser.php:176
-msgid "Your event"
+#: includes/organiser.php:177
+msgid "Who to call in an emergency"
 msgstr ""
 
 #: includes/organiser.php:182
+msgid "Phase:"
+msgstr ""
+
+#: includes/organiser.php:187
+msgid "Pending"
+msgstr ""
+
+#: includes/organiser.php:191
+msgid "How your event is going"
+msgstr ""
+
+#: includes/organiser.php:207
+msgid "Information for the organiser"
+msgstr ""
+
+#: includes/organiser.php:210
+msgid "Taking down"
+msgstr ""
+
+#: includes/organiser.php:211
+msgid "Your event"
+msgstr ""
+
+#: includes/organiser.php:217
 msgid "Attached files"
 msgstr ""
 
-#: includes/organiser.php:189
+#: includes/organiser.php:224
 msgid "Acceptance"
 msgstr ""
 
-#: includes/organiser.php:192 includes/organiser.php:282
+#: includes/organiser.php:227 includes/organiser.php:317
 #, php-format
 msgid "Accepted by %1$s on %2$s."
 msgstr ""
 
-#: includes/organiser.php:192
+#: includes/organiser.php:227
 msgid "The texts have changed since then: please accept them again."
 msgstr ""
 
-#: includes/organiser.php:195
+#: includes/organiser.php:230
 msgid "Your name and surname"
 msgstr ""
 
-#: includes/organiser.php:195
+#: includes/organiser.php:230
 msgid "I have read and accept the rules and the contract."
 msgstr ""
 
-#: includes/organiser.php:195
+#: includes/organiser.php:230
 msgid "I have read the data protection information."
 msgstr ""
 
-#: includes/organiser.php:195
+#: includes/organiser.php:230
 msgid "Accept"
 msgstr ""
 
-#: includes/organiser.php:197
+#: includes/organiser.php:232
 msgid "Or send it signed"
 msgstr ""
 
-#: includes/organiser.php:197
+#: includes/organiser.php:232
 msgid ""
 "Print this page, sign it and upload the scan or a photo (PDF or picture, up "
 "to 10 MB)."
 msgstr ""
 
-#: includes/organiser.php:199
+#: includes/organiser.php:234
 msgid "Received:"
 msgstr ""
 
-#: includes/organiser.php:201
+#: includes/organiser.php:236
 msgid "Signed document"
 msgstr ""
 
-#: includes/organiser.php:201
+#: includes/organiser.php:236
 msgid "Upload"
 msgstr ""
 
-#: includes/organiser.php:202
+#: includes/organiser.php:237
 msgid "Signature"
 msgstr ""
 
-#: includes/organiser.php:202 includes/services.php:239
+#: includes/organiser.php:237 includes/services.php:239
 msgid "Print or save as PDF"
 msgstr ""
 
-#: includes/organiser.php:218 includes/portal.php:186
+#: includes/organiser.php:253 includes/portal.php:186
 msgid ""
 "This link is not valid or has expired. Ask the organisation for a new one."
 msgstr ""
 
-#: includes/organiser.php:236
+#: includes/organiser.php:271
 msgid "Thank you. Your acceptance has been recorded."
 msgstr ""
 
-#: includes/organiser.php:240
+#: includes/organiser.php:275
 msgid "Thank you. The signed document has arrived."
 msgstr ""
 
-#: includes/organiser.php:240
+#: includes/organiser.php:275
 msgid ""
 "It could not be uploaded. It must be a PDF or a picture of at most 10 MB."
 msgstr ""
 
-#: includes/organiser.php:255
+#: includes/organiser.php:290
 msgid "Email of the organiser"
 msgstr ""
 
-#: includes/organiser.php:256
+#: includes/organiser.php:291
 msgid "Documents (with none ticked, the ones that go to everyone)"
 msgstr ""
 
-#: includes/organiser.php:260
+#: includes/organiser.php:295
 msgid "There are no published documents yet."
 msgstr ""
 
-#: includes/organiser.php:261
+#: includes/organiser.php:296
 msgid "Attach files (invoice, technical sheets): PDF or pictures"
 msgstr ""
 
-#: includes/organiser.php:264
+#: includes/organiser.php:299
 msgid "signed by the organiser"
 msgstr ""
 
-#: includes/organiser.php:264
+#: includes/organiser.php:299
 msgid "attached"
 msgstr ""
 
-#: includes/organiser.php:264
+#: includes/organiser.php:299
 msgid "Delete"
 msgstr ""
 
-#: includes/organiser.php:267
+#: includes/organiser.php:302
 msgid "Save the proposal to create the link."
 msgstr ""
 
-#: includes/organiser.php:273
+#: includes/organiser.php:308
 msgid "Private link of the organiser (copy it)"
 msgstr ""
 
-#: includes/organiser.php:273
+#: includes/organiser.php:308
 msgid "See it"
 msgstr ""
 
-#: includes/organiser.php:274
+#: includes/organiser.php:309
 msgid "Send it by email"
 msgstr ""
 
-#: includes/organiser.php:275
+#: includes/organiser.php:310
 msgid "Cancel the link"
 msgstr ""
 
-#: includes/organiser.php:277
+#: includes/organiser.php:312
 msgid "Create the private link"
 msgstr ""
 
-#: includes/organiser.php:282
+#: includes/organiser.php:317
 msgid "The texts have changed since then."
 msgstr ""
 
-#: includes/organiser.php:284
+#: includes/organiser.php:319
 msgid "Not accepted yet."
 msgstr ""
 
-#: includes/organiser.php:289 includes/settings.php:100
+#: includes/organiser.php:324 includes/settings.php:100
 msgid "File for the organiser"
 msgstr ""
 
-#: includes/organiser.php:334
+#: includes/organiser.php:369
 #, php-format
 msgid ""
 "Here you have the information about \"%s\": rules, services, amounts and how "
 "to pay, and where to accept them."
 msgstr ""
 
-#: includes/organiser.php:335
+#: includes/organiser.php:370
 msgid "Open your file"
 msgstr ""
 
-#: includes/organiser.php:335
+#: includes/organiser.php:370
 msgid "The link is only yours. Do not forward it."
 msgstr ""
 

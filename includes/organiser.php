@@ -158,6 +158,39 @@ function envelat_organiser_accept( int $id, array $input ): string {
 	return '';
 }
 
+/** El desmuntatge: el final escrit a la proposta o les hores de descàrrega. */
+function envelat_organiser_teardown( int $id ): string {
+	$load = envelat_dossier_get( $id, 'load' );
+	$when = array_filter( array( $load['out_from'] ?? '', envelat_dossier_get( $id, 'teardown_end' ) ?: ( $load['out_to'] ?? '' ) ) );
+	return implode( ' – ', array_map( static fn( $value ) => envelat_date( get_option( 'date_format' ) . ', H:i', $value ), $when ) );
+}
+
+/** Cada responsable d'àrea, amb els botons per trobar-lo si hi ha una urgència. */
+function envelat_organiser_contacts( int $id ): string {
+	$out = '';
+	foreach ( envelat_team( $id ) as $member ) {
+		$buttons = 'organiser' === $member['role'] ? '' : envelat_call_buttons( $member['phone'], $member['name'], $member['whatsapp'] ?? '', $member['telegram'] ?? '' );
+		if ( $buttons ) {
+			$out .= '<li><span class="role">' . esc_html( $member['label'] ) . '</span> <strong>' . esc_html( $member['name'] ) . '</strong><span class="buttons">' . $buttons . '</span></li>';
+		}
+	}
+	return $out ? '<section><h2>' . esc_html__( 'Who to call in an emergency', 'envelat-gestio' ) . '</h2><ul class="team">' . $out . '</ul></section>' : '';
+}
+
+/** En quin punt és: la fase i, per a cada dia, els passos fets i pendents. Sense incidències ni tasques internes. */
+function envelat_organiser_progress( int $id ): string {
+	$out = '<p>' . esc_html__( 'Phase:', 'envelat-gestio' ) . ' <strong>' . esc_html( envelat_phases()[ envelat_dossier_get( $id, 'phase' ) ] ) . '</strong></p>';
+	foreach ( envelat_days( $id ) as $day ) {
+		$items = '';
+		foreach ( envelat_day_steps( $id, $day ) as $step ) {
+			$done   = 'done' === $step['status'];
+			$items .= '<li class="' . ( $done ? 'done' : 'todo' ) . '"><span>' . esc_html( $step['label'] . ' ' . $step['time'] ) . '</span> <strong>' . esc_html( $done ? __( 'Done', 'envelat-gestio' ) : __( 'Pending', 'envelat-gestio' ) ) . '</strong></li>';
+		}
+		$out .= $items ? '<h3>' . esc_html( envelat_date( 'l j F', "{$day['date']} 12:00" ) ) . '</h3><ul class="steps">' . $items . '</ul>' : '';
+	}
+	return '<section class="no-print"><h2>' . esc_html__( 'How your event is going', 'envelat-gestio' ) . '</h2>' . $out . '</section>';
+}
+
 /* ---------- La pàgina ---------- */
 
 function envelat_organiser_render( int $id, string $token, string $message = '', bool $ok = false ): string {
@@ -173,7 +206,9 @@ function envelat_organiser_render( int $id, string $token, string $message = '',
 	$out  = '<!doctype html><html ' . get_language_attributes() . '><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>' . esc_html( "$title · {$brand['name']}" ) . '</title><link rel="stylesheet" href="' . esc_url( $css ) . '"></head><body style="--brand:' . esc_attr( $brand['color'] ) . ';--on-brand:' . esc_attr( $brand['on_color'] ) . '"><main>';
 	$out .= '<header>' . ( $brand['logo'] ? '<img src="' . esc_url( $brand['logo'] ) . '" alt="' . esc_attr( $brand['name'] ) . '">' : '<strong>' . esc_html( $brand['name'] ) . '</strong>' ) . '<p>' . esc_html__( 'Information for the organiser', 'envelat-gestio' ) . '</p></header><div class="page"><h1>' . esc_html( $title ) . '</h1>';
 	$out .= $message ? '<p class="notice ' . ( $ok ? 'ok' : 'error' ) . '" role="' . ( $ok ? 'status' : 'alert' ) . '">' . esc_html( $message ) . '</p>' : '';
-	$out .= '<section><h2>' . esc_html__( 'Your event', 'envelat-gestio' ) . '</h2><dl>' . $rows . '</dl></section>' . envelat_organiser_text( $id );
+	$down  = envelat_organiser_teardown( $id );
+	$rows .= $down ? '<dt>' . esc_html__( 'Taking down', 'envelat-gestio' ) . '</dt><dd>' . esc_html( $down ) . '</dd>' : '';
+	$out  .= '<section><h2>' . esc_html__( 'Your event', 'envelat-gestio' ) . '</h2><dl>' . $rows . '</dl></section>' . envelat_organiser_progress( $id ) . envelat_organiser_contacts( $id ) . envelat_organiser_text( $id );
 	if ( (string) envelat_setting( 'payment_info' ) ) {
 		$out .= '<section><h2>' . esc_html__( 'Payment details', 'envelat-gestio' ) . '</h2><p>' . $values['payment'] . '</p></section>';
 	}
