@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 22:53+0100\n"
+"POT-Creation-Date: 2026-12-29 23:07+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -382,11 +382,11 @@ msgstr "Envia"
 msgid "(switch on JavaScript to see it)"
 msgstr "(activeu el JavaScript per veure-ho)"
 
-#: includes/dashboard.php:12 includes/dossier.php:46 includes/programme.php:32
+#: includes/dashboard.php:12 includes/dossier.php:47 includes/programme.php:32
 msgid "New proposal"
 msgstr "Nova proposta"
 
-#: includes/dashboard.php:13 includes/dossier.php:44 includes/dossier.php:48
+#: includes/dashboard.php:13 includes/dossier.php:45 includes/dossier.php:49
 msgid "Proposals"
 msgstr "Propostes"
 
@@ -625,7 +625,7 @@ msgstr "Apunta la incidència"
 msgid "Emergencies and essential phones"
 msgstr "Emergències i telèfons imprescindibles"
 
-#: includes/day.php:419 includes/dossier.php:334
+#: includes/day.php:419 includes/dossier.php:339
 msgid "Closing not confirmed"
 msgstr "Tancament sense confirmar"
 
@@ -633,7 +633,7 @@ msgstr "Tancament sense confirmar"
 msgid "All correct"
 msgstr "Tot correcte"
 
-#: includes/day.php:424 includes/day.php:507 includes/dossier.php:332
+#: includes/day.php:424 includes/day.php:507 includes/dossier.php:337
 #, php-format
 msgid "Closing, something missing: %s"
 msgstr "Tancament, falta alguna cosa: %s"
@@ -690,7 +690,7 @@ msgstr "Desat al telèfon. S’enviarà quan hi hagi cobertura."
 msgid "Your session has ended. Log in again to send what is waiting."
 msgstr "La sessió s’ha acabat. Torneu a entrar per enviar el que queda."
 
-#: includes/day.php:513 includes/day.php:592 includes/dossier.php:19
+#: includes/day.php:513 includes/day.php:592 includes/dossier.php:20
 #: includes/invite.php:102 includes/settings.php:91
 msgid "Event day"
 msgstr "Dia de l’esdeveniment"
@@ -1089,7 +1089,7 @@ msgstr "Responsable"
 
 #: includes/dossier-admin.php:52 includes/dossier-admin.php:113
 #: includes/dossier-admin.php:129 includes/dossier.php:14
-#: includes/dossier.php:45 includes/dossier.php:47 includes/promotion.php:257
+#: includes/dossier.php:46 includes/dossier.php:48 includes/promotion.php:257
 msgid "Proposal"
 msgstr "Proposta"
 
@@ -1180,7 +1180,7 @@ msgstr "Pressupost"
 msgid "Days and team"
 msgstr "Dies i equip"
 
-#: includes/dossier-admin.php:133 includes/dossier.php:18
+#: includes/dossier-admin.php:133 includes/dossier.php:19
 #: includes/promotion.php:223 includes/promotion.php:265
 #: includes/settings.php:115 includes/team.php:21
 msgid "Promotion"
@@ -1235,94 +1235,102 @@ msgstr ""
 msgid "Under discussion"
 msgstr "En valoració"
 
-#: includes/dossier.php:16 includes/help.php:52
+#: includes/dossier.php:16
+msgid "For the general assembly"
+msgstr "A l’assemblea"
+
+#: includes/dossier.php:17 includes/help.php:52
 msgid "Accepted"
 msgstr "Acceptat"
 
-#: includes/dossier.php:17
+#: includes/dossier.php:18
 msgid "Production"
 msgstr "Producció"
 
-#: includes/dossier.php:20
+#: includes/dossier.php:21
 msgid "Evaluation"
 msgstr "Balanç"
 
-#: includes/dossier.php:21
+#: includes/dossier.php:22
 msgid "Closed"
 msgstr "Tancat"
 
-#: includes/dossier.php:22
+#: includes/dossier.php:23
 msgid "Postponed or rescheduled"
 msgstr "Ajornada o reprogramada"
 
-#: includes/dossier.php:23
+#: includes/dossier.php:24
 msgid "Rejected"
 msgstr "Rebutjat"
 
-#: includes/dossier.php:24
+#: includes/dossier.php:25
 msgid "Cancelled"
 msgstr "Cancel·lat"
 
-#: includes/dossier.php:49
+#: includes/dossier.php:50
 msgid "No proposals yet."
 msgstr "Encara no hi ha cap proposta."
 
-#: includes/dossier.php:185
+#: includes/dossier.php:186
 msgid "Own programme"
 msgstr "Programació pròpia"
 
-#: includes/dossier.php:186
+#: includes/dossier.php:187
 msgid "Organisations, groups and residents"
 msgstr "Entitats, col·lectius i residents"
 
-#: includes/dossier.php:282
+#: includes/dossier.php:283
 msgid "Postponed: it needs a new date"
 msgstr "Ajornat: cal una data nova"
 
-#: includes/dossier.php:297
+#: includes/dossier.php:287
+msgid "Rejected without a written reason"
+msgstr "Rebutjada sense el motiu escrit"
+
+#: includes/dossier.php:302
 #, php-format
 msgid "%1$s is also taken by \"%2$s\""
 msgstr "%1$s també la té «%2$s»"
 
-#: includes/dossier.php:302
+#: includes/dossier.php:307
 #, php-format
 msgid "The provisional booking expired on %s"
 msgstr "La reserva provisional va caducar el %s"
 
-#: includes/dossier.php:302
+#: includes/dossier.php:307
 #, php-format
 msgid "The provisional booking expires on %s"
 msgstr "La reserva provisional caduca el %s"
 
-#: includes/dossier.php:305
+#: includes/dossier.php:310
 msgid "No date"
 msgstr "Sense data"
 
-#: includes/dossier.php:307
+#: includes/dossier.php:312
 msgid "The date has passed without a decision"
 msgstr "La data ha passat sense cap decisió"
 
-#: includes/dossier.php:307
+#: includes/dossier.php:312
 msgid "Waiting for a decision"
 msgstr "Pendent de decisió"
 
-#: includes/dossier.php:313
+#: includes/dossier.php:318
 #, php-format
 msgid "%d task overdue"
 msgid_plural "%d tasks overdue"
 msgstr[0] "%d tasca endarrerida"
 msgstr[1] "%d tasques endarrerides"
 
-#: includes/dossier.php:316
+#: includes/dossier.php:321
 msgid "No room assigned"
 msgstr "Sense sala assignada"
 
-#: includes/dossier.php:323
+#: includes/dossier.php:328
 #, php-format
 msgid "%1$d expected for a capacity of %2$d"
 msgstr "%1$d persones previstes per a un aforament de %2$d"
 
-#: includes/dossier.php:338
+#: includes/dossier.php:343
 msgid "Nobody responsible"
 msgstr "Sense responsable"
 
@@ -3132,31 +3140,41 @@ msgstr ""
 msgid ""
 "In Telegram, search for @BotFather (the official account, with the blue "
 "tick), press Start and write /newbot."
-msgstr "A Telegram, cerqueu @BotFather (el compte oficial, amb el segell blau), premeu «Start» i escriviu /newbot."
+msgstr ""
+"A Telegram, cerqueu @BotFather (el compte oficial, amb el segell blau), "
+"premeu «Start» i escriviu /newbot."
 
 #: includes/telegram.php:102
 msgid ""
 "Give it a name, for example «Events of our venue», and a user name ending in "
 "«bot»."
-msgstr "Poseu-li un nom, per exemple «Avisos del nostre espai», i un nom d’usuari acabat en «bot»."
+msgstr ""
+"Poseu-li un nom, per exemple «Avisos del nostre espai», i un nom d’usuari "
+"acabat en «bot»."
 
 #: includes/telegram.php:103
 msgid ""
 "BotFather answers with the token, something like 123456789:AAH… Copy it "
 "whole. It is a password: do not send it to anyone."
-msgstr "BotFather respon amb el testimoni, una cosa com 123456789:AAH… Copieu-lo sencer. És una contrasenya: no l’envieu a ningú."
+msgstr ""
+"BotFather respon amb el testimoni, una cosa com 123456789:AAH… Copieu-lo "
+"sencer. És una contrasenya: no l’envieu a ningú."
 
 #: includes/telegram.php:104
 msgid ""
 "Create a Telegram group with your team. In the group info, choose Edit and "
 "switch on «Topics»."
-msgstr "Creeu un grup de Telegram amb l’equip. A la informació del grup, trieu «Edita» i activeu els «Temes» (Topics)."
+msgstr ""
+"Creeu un grup de Telegram amb l’equip. A la informació del grup, trieu "
+"«Edita» i activeu els «Temes» (Topics)."
 
 #: includes/telegram.php:105
 msgid ""
 "Add your bot to the group and make it administrator, with the permission "
 "«Manage Topics»."
-msgstr "Afegiu el vostre bot al grup i feu-lo administrador, amb el permís de gestionar temes (Manage Topics)."
+msgstr ""
+"Afegiu el vostre bot al grup i feu-lo administrador, amb el permís de "
+"gestionar temes (Manage Topics)."
 
 #: includes/telegram.php:106
 msgid "Paste the token below and save: the group is found by itself."
@@ -3166,7 +3184,9 @@ msgstr "Enganxeu el testimoni aquí sota i deseu: el grup es troba sol."
 msgid ""
 "If it says the group is not found yet, write any message in the group and "
 "save again."
-msgstr "Si diu que encara no ha trobat el grup, escriviu-hi un missatge qualsevol i torneu a desar."
+msgstr ""
+"Si diu que encara no ha trobat el grup, escriviu-hi un missatge qualsevol i "
+"torneu a desar."
 
 #: includes/telegram.php:114
 msgid "Open these instructions in the manual"

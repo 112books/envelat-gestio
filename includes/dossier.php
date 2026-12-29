@@ -13,6 +13,7 @@ function envelat_phases(): array {
 	return array(
 		'proposta'  => __( 'Proposal', 'envelat-gestio' ),
 		'valoracio' => __( 'Under discussion', 'envelat-gestio' ),
+		'assemblea' => __( 'For the general assembly', 'envelat-gestio' ),
 		'acceptat'  => __( 'Accepted', 'envelat-gestio' ),
 		'produccio' => __( 'Production', 'envelat-gestio' ),
 		'difusio'   => __( 'Promotion', 'envelat-gestio' ),
@@ -280,6 +281,10 @@ function envelat_dossier_missing( int $id ): array {
 	$phase = envelat_dossier_get( $id, 'phase' );
 	if ( 'ajornat' === $phase ) {
 		return array( __( 'Postponed: it needs a new date', 'envelat-gestio' ) );
+	}
+	// Si es diu que no, ha de quedar escrit per què.
+	if ( 'rebutjat' === $phase && ! envelat_dossier_get( $id, 'reason' ) ) {
+		return array( __( 'Rejected without a written reason', 'envelat-gestio' ) );
 	}
 	if ( in_array( $phase, array( 'tancat', 'rebutjat', 'cancellat' ), true ) ) {
 		return array();

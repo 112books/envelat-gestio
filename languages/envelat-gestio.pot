@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat-gestio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 22:53+0100\n"
+"POT-Creation-Date: 2026-12-29 23:07+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -364,11 +364,11 @@ msgstr ""
 msgid "(switch on JavaScript to see it)"
 msgstr ""
 
-#: includes/dashboard.php:12 includes/dossier.php:46 includes/programme.php:32
+#: includes/dashboard.php:12 includes/dossier.php:47 includes/programme.php:32
 msgid "New proposal"
 msgstr ""
 
-#: includes/dashboard.php:13 includes/dossier.php:44 includes/dossier.php:48
+#: includes/dashboard.php:13 includes/dossier.php:45 includes/dossier.php:49
 msgid "Proposals"
 msgstr ""
 
@@ -590,7 +590,7 @@ msgstr ""
 msgid "Emergencies and essential phones"
 msgstr ""
 
-#: includes/day.php:419 includes/dossier.php:334
+#: includes/day.php:419 includes/dossier.php:339
 msgid "Closing not confirmed"
 msgstr ""
 
@@ -598,7 +598,7 @@ msgstr ""
 msgid "All correct"
 msgstr ""
 
-#: includes/day.php:424 includes/day.php:507 includes/dossier.php:332
+#: includes/day.php:424 includes/day.php:507 includes/dossier.php:337
 #, php-format
 msgid "Closing, something missing: %s"
 msgstr ""
@@ -653,7 +653,7 @@ msgstr ""
 msgid "Your session has ended. Log in again to send what is waiting."
 msgstr ""
 
-#: includes/day.php:513 includes/day.php:592 includes/dossier.php:19
+#: includes/day.php:513 includes/day.php:592 includes/dossier.php:20
 #: includes/invite.php:102 includes/settings.php:91
 msgid "Event day"
 msgstr ""
@@ -991,7 +991,7 @@ msgstr ""
 
 #: includes/dossier-admin.php:52 includes/dossier-admin.php:113
 #: includes/dossier-admin.php:129 includes/dossier.php:14
-#: includes/dossier.php:45 includes/dossier.php:47 includes/promotion.php:257
+#: includes/dossier.php:46 includes/dossier.php:48 includes/promotion.php:257
 msgid "Proposal"
 msgstr ""
 
@@ -1082,7 +1082,7 @@ msgstr ""
 msgid "Days and team"
 msgstr ""
 
-#: includes/dossier-admin.php:133 includes/dossier.php:18
+#: includes/dossier-admin.php:133 includes/dossier.php:19
 #: includes/promotion.php:223 includes/promotion.php:265
 #: includes/settings.php:115 includes/team.php:21
 msgid "Promotion"
@@ -1135,94 +1135,102 @@ msgstr ""
 msgid "Under discussion"
 msgstr ""
 
-#: includes/dossier.php:16 includes/help.php:52
+#: includes/dossier.php:16
+msgid "For the general assembly"
+msgstr ""
+
+#: includes/dossier.php:17 includes/help.php:52
 msgid "Accepted"
 msgstr ""
 
-#: includes/dossier.php:17
+#: includes/dossier.php:18
 msgid "Production"
 msgstr ""
 
-#: includes/dossier.php:20
+#: includes/dossier.php:21
 msgid "Evaluation"
 msgstr ""
 
-#: includes/dossier.php:21
+#: includes/dossier.php:22
 msgid "Closed"
 msgstr ""
 
-#: includes/dossier.php:22
+#: includes/dossier.php:23
 msgid "Postponed or rescheduled"
 msgstr ""
 
-#: includes/dossier.php:23
+#: includes/dossier.php:24
 msgid "Rejected"
 msgstr ""
 
-#: includes/dossier.php:24
+#: includes/dossier.php:25
 msgid "Cancelled"
 msgstr ""
 
-#: includes/dossier.php:49
+#: includes/dossier.php:50
 msgid "No proposals yet."
 msgstr ""
 
-#: includes/dossier.php:185
+#: includes/dossier.php:186
 msgid "Own programme"
 msgstr ""
 
-#: includes/dossier.php:186
+#: includes/dossier.php:187
 msgid "Organisations, groups and residents"
 msgstr ""
 
-#: includes/dossier.php:282
+#: includes/dossier.php:283
 msgid "Postponed: it needs a new date"
 msgstr ""
 
-#: includes/dossier.php:297
+#: includes/dossier.php:287
+msgid "Rejected without a written reason"
+msgstr ""
+
+#: includes/dossier.php:302
 #, php-format
 msgid "%1$s is also taken by \"%2$s\""
 msgstr ""
 
-#: includes/dossier.php:302
+#: includes/dossier.php:307
 #, php-format
 msgid "The provisional booking expired on %s"
 msgstr ""
 
-#: includes/dossier.php:302
+#: includes/dossier.php:307
 #, php-format
 msgid "The provisional booking expires on %s"
 msgstr ""
 
-#: includes/dossier.php:305
+#: includes/dossier.php:310
 msgid "No date"
 msgstr ""
 
-#: includes/dossier.php:307
+#: includes/dossier.php:312
 msgid "The date has passed without a decision"
 msgstr ""
 
-#: includes/dossier.php:307
+#: includes/dossier.php:312
 msgid "Waiting for a decision"
 msgstr ""
 
-#: includes/dossier.php:313
+#: includes/dossier.php:318
 #, php-format
 msgid "%d task overdue"
 msgid_plural "%d tasks overdue"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/dossier.php:316
+#: includes/dossier.php:321
 msgid "No room assigned"
 msgstr ""
 
-#: includes/dossier.php:323
+#: includes/dossier.php:328
 #, php-format
 msgid "%1$d expected for a capacity of %2$d"
 msgstr ""
 
-#: includes/dossier.php:338
+#: includes/dossier.php:343
 msgid "Nobody responsible"
 msgstr ""
 
