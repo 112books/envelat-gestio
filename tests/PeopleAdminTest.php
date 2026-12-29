@@ -71,7 +71,7 @@ class PeopleAdminTest extends Envelat_TestCase {
 		$p = $this->person();
 		ob_start();
 		envelat_person_column( 'envelat_status', $p );
-		$this->assertStringContainsString( 'Pending', ob_get_clean() );
+		$this->assertStringContainsString( 'Not accepted yet', ob_get_clean() );
 		update_post_meta( $p, 'envelat_erase_requested', time() );
 		ob_start();
 		envelat_person_column( 'envelat_status', $p );

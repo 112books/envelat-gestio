@@ -1,0 +1,61 @@
+<?php
+/**
+ * Explicació de cada pantalla de la gestió i l'estat del RGPD de cada persona.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+function envelat_gestio_screen_texts( array $texts ): array {
+	$person = __( 'People are the contacts you need to make each event happen: suppliers, clients, collaborators and team. Here you keep how to reach them and whether they have accepted how their data is handled (GDPR).', 'envelat-gestio' );
+	$file   = __( 'An event file follows each event from the proposal to the closing: who proposes it, dates, rooms, decision and tasks. It is internal; the public never sees it.', 'envelat-gestio' );
+	return $texts + array(
+		'edit-envelat_person'  => $person,
+		'envelat_person'       => $person,
+		'edit-envelat_dossier' => $file,
+		'envelat_dossier'      => $file,
+		'envelat-occupancy'    => __( 'Which room is taken and when, month by month, counting setting up and taking down. Check it before saying yes to a proposal.', 'envelat-gestio' ),
+		'envelat-team'         => __( 'The people who look after the event day. Each gets access to the phone screen with the timetable, contacts, counters and incidents.', 'envelat-gestio' ),
+		'envelat-import-nau'   => __( 'Copies the files of the previous management tool into event files. The originals are not changed.', 'envelat-gestio' ),
+	);
+}
+add_filter( 'envelat_screen_help', 'envelat_gestio_screen_texts' );
+
+/** L'estat del RGPD amb la data de l'últim que s'ha acceptat o retirat. */
+function envelat_gdpr_summary( int $person ): string {
+	$records = envelat_records( $person );
+	$last    = $records ? end( $records ) : null;
+	$date    = $last ? wp_date( get_option( 'date_format' ), strtotime( (string) $last['utc'] ) ) : '';
+	$status  = envelat_status( $person );
+	if ( 'validated' === $status ) {
+		/* translators: %s: data. */
+		return sprintf( __( 'Accepted on %s', 'envelat-gestio' ), $date );
+	}
+	if ( 'withdrawn' === $status ) {
+		/* translators: %s: data. */
+		return sprintf( __( 'Consent withdrawn on %s', 'envelat-gestio' ), $date );
+	}
+	/* translators: %s: data de l'última acceptació. */
+	return $last ? sprintf( __( 'Must accept again (texts or conditions have changed since %s)', 'envelat-gestio' ), $date ) : __( 'Not accepted yet', 'envelat-gestio' );
+}
+
+function envelat_gdpr_box( WP_Post $post ): void {
+	echo '<p><strong>' . esc_html( envelat_gdpr_summary( $post->ID ) ) . '</strong></p>';
+	$records = envelat_records( $post->ID );
+	if ( ! $records ) {
+		echo '<p>' . esc_html__( 'To ask for it, save the person with an email address and use "Email the link" in the list: they review their data and accept from their own phone or computer.', 'envelat-gestio' ) . '</p>';
+		return;
+	}
+	echo '<ul style="list-style:disc;margin-left:1.4em">';
+	foreach ( array_reverse( $records ) as $record ) {
+		$what = ! empty( $record['withdraw'] ) ? __( 'Consent withdrawn', 'envelat-gestio' ) : __( 'Accepted', 'envelat-gestio' );
+		$how  = ! empty( $record['verified'] ) ? __( 'confirmed with an email code', 'envelat-gestio' ) : __( 'without an email code', 'envelat-gestio' );
+		$more = empty( $record['withdraw'] ) ? ' · ' . ( ! empty( $record['contact'] ) ? __( 'contact about future projects: yes', 'envelat-gestio' ) : __( 'contact about future projects: no', 'envelat-gestio' ) ) : '';
+		echo '<li>' . esc_html( wp_date( get_option( 'date_format' ) . ' H:i', strtotime( (string) $record['utc'] ) ) . ' · ' . $what . ' · ' . $how . $more ) . '</li>';
+	}
+	echo '</ul>';
+}
+
+function envelat_gdpr_add_box(): void {
+	add_meta_box( 'envelat-gdpr', __( 'Data protection (GDPR)', 'envelat-gestio' ), 'envelat_gdpr_box', 'envelat_person', 'normal', 'default' );
+}
+add_action( 'add_meta_boxes', 'envelat_gdpr_add_box' );

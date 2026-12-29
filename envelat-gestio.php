@@ -33,7 +33,7 @@ function envelat_gestio_load(): void {
 		add_action( 'admin_notices', 'envelat_gestio_agenda_notice' );
 		return;
 	}
-	foreach ( array( 'people', 'access', 'consent', 'people-admin', 'privacy', 'portal', 'brand', 'settings', 'dossier', 'dossier-admin', 'import-nau', 'day', 'invite', 'dashboard' ) as $file ) {
+	foreach ( array( 'people', 'access', 'consent', 'people-admin', 'privacy', 'portal', 'brand', 'settings', 'dossier', 'dossier-admin', 'import-nau', 'day', 'invite', 'help', 'dashboard' ) as $file ) {
 		require_once ENVELAT_GESTIO_DIR . "includes/$file.php";
 	}
 	do_action( 'envelat_gestio_loaded' );

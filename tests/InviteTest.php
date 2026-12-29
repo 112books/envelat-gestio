@@ -62,7 +62,7 @@ class InviteTest extends Envelat_TestCase {
 		$id = envelat_invite_add( 'Bel Puig', 'bel@example.org', '600 111 222' );
 		$this->assertIsInt( $id );
 		$this->assertContains( 'envelat_room', get_userdata( $id )->roles );
-		$this->assertSame( '600 111 222', get_user_meta( $id, 'envelat_phone', true ) );
+		$this->assertSame( '+34 600 111 222', get_user_meta( $id, 'envelat_phone', true ) );
 		$this->assertCount( 1, $this->mails );
 		$this->assertInstanceOf( WP_Error::class, envelat_invite_add( 'Bel', 'bel@example.org', '' ), 'ja hi és' );
 		$this->assertInstanceOf( WP_Error::class, envelat_invite_add( 'X', 'no-es-un-correu', '' ) );

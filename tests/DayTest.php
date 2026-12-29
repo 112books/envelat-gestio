@@ -68,7 +68,7 @@ class DayTest extends Envelat_TestCase {
 	public function test_phones_and_the_screen(): void {
 		$this->assertSame( array( array( 'Manyà', '600 11 22 33' ), array( 'Taxi', '+34 933 000 000' ) ), envelat_phone_lines( "Manyà | 600 11 22 33\nsense número\n\nTaxi|+34 933 000 000" ) );
 		$links = envelat_contact_links( 'Ana 600 112 233, ana@example.org <script>' );
-		$this->assertStringContainsString( 'href="tel:600112233"', $links );
+		$this->assertStringContainsString( 'href="tel:+34600112233"', $links );
 		$this->assertStringContainsString( 'href="mailto:ana@example.org"', $links );
 		$this->assertStringNotContainsString( '<script', $links );
 		$manager = $this->user( 'envelat_room' );
@@ -76,7 +76,7 @@ class DayTest extends Envelat_TestCase {
 		$id = $this->dossier( array( 'responsible' => $manager, 'contact' => 'Ana 600112233', 'tasks' => array( array( 'text' => 'Obrir', 'user' => $manager ) ) ), 'Concert <i>' );
 		wp_set_current_user( $manager );
 		$page = envelat_day_render( $id );
-		foreach ( array( 'href="tel:112"', 'href="tel:611222333"', 'https://wa.me/34611222333', 'data-count="attendees"', 'data-check=', 'data-task="0"', 'envelat-incident' ) as $piece ) {
+		foreach ( array( 'href="tel:112"', 'href="tel:+34611222333"', 'https://wa.me/34611222333', 'data-count="attendees"', 'data-check=', 'data-task="0"', 'envelat-incident' ) as $piece ) {
 			$this->assertStringContainsString( $piece, $page, $piece );
 		}
 		$this->assertStringNotContainsString( 'Concert <i>', $page );

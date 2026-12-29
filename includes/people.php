@@ -71,7 +71,7 @@ function envelat_person_fields( int $id, array $input ): void {
 	$kind   = $input['kind'] ?? '';
 	$fields = array(
 		'email'    => sanitize_email( $input['email'] ?? '' ),
-		'phone'    => sanitize_text_field( $input['phone'] ?? '' ),
+		'phone'    => envelat_phone_format( sanitize_text_field( $input['phone'] ?? '' ) ),
 		'telegram' => sanitize_text_field( $input['telegram'] ?? '' ),
 		'kind'     => array_key_exists( $kind, envelat_person_kinds() ) ? $kind : 'partner',
 	);

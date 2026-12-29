@@ -108,7 +108,7 @@ function envelat_person_columns( array $columns ): array {
 		'cb'             => $columns['cb'] ?? '',
 		'title'          => __( 'Name', 'envelat-gestio' ),
 		'envelat_kind'   => __( 'Kind', 'envelat-gestio' ),
-		'envelat_status' => __( 'Status', 'envelat-gestio' ),
+		'envelat_status' => __( 'Data protection (GDPR)', 'envelat-gestio' ),
 	);
 }
 add_filter( 'manage_envelat_person_posts_columns', 'envelat_person_columns' );
@@ -120,12 +120,7 @@ function envelat_person_column( string $column, int $id ): void {
 	if ( 'envelat_status' !== $column ) {
 		return;
 	}
-	$labels = array(
-		'pending'   => __( 'Pending', 'envelat-gestio' ),
-		'validated' => __( 'Validated', 'envelat-gestio' ),
-		'withdrawn' => __( 'Consent withdrawn', 'envelat-gestio' ),
-	);
-	echo esc_html( $labels[ envelat_status( $id ) ] );
+	echo esc_html( envelat_gdpr_summary( $id ) );
 	$proposed = (string) get_post_meta( $id, 'envelat_email_proposed', true );
 	if ( $proposed && envelat_person( $id )['email'] !== $proposed ) {
 		/* translators: %s: adreça proposada. */
@@ -166,7 +161,7 @@ function envelat_show_link( int $person ): void {
 	$body = '<p>' . esc_html__( 'Personal link, valid for 30 days. The previous one no longer works.', 'envelat-gestio' ) . '</p><p><input type="text" readonly value="' . esc_attr( $url ) . '" style="width:100%" aria-label="' . esc_attr__( 'Personal link', 'envelat-gestio' ) . '"></p><p>';
 	$tel  = preg_replace( '/\D/', '', $data['phone'] );
 	if ( $tel ) {
-		$body .= '<a class="button" href="' . esc_url( 'https://wa.me/' . ( 9 === strlen( $tel ) ? "34$tel" : $tel ) . "?text=$text" ) . '" rel="noopener noreferrer" target="_blank">WhatsApp</a> ';
+		$body .= '<a class="button" href="' . esc_url( 'https://wa.me/' . preg_replace( '/\D/', '', envelat_phone_format( $data['phone'] ) ) . "?text=$text" ) . '" rel="noopener noreferrer" target="_blank">WhatsApp</a> ';
 	}
 	$body .= '<a class="button" href="' . esc_url( "https://t.me/share/url?url=$text" ) . '" rel="noopener noreferrer" target="_blank">Telegram</a></p>';
 	$body .= '<p><a href="' . esc_url( admin_url( 'edit.php?post_type=envelat_person' ) ) . '">' . esc_html__( 'Back to the list', 'envelat-gestio' ) . '</a></p>';

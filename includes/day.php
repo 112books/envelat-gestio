@@ -174,8 +174,9 @@ function envelat_day_default_kinds(): string {
 	return __( "Sound\nLights or power\nWater\nAccess and doors\nCleaning\nPublic\nSuppliers\nOther", 'envelat-gestio' );
 }
 
+/** Per als enllaços de trucar: amb prefix i sense espais. */
 function envelat_tel( string $number ): string {
-	return preg_replace( '/(?!^\+)\D/', '', trim( $number ) );
+	return preg_replace( '/(?!^\+)\D/', '', envelat_phone_format( $number ) );
 }
 
 /** Botons de trucar i, als mòbils, de WhatsApp. */
@@ -186,7 +187,8 @@ function envelat_call_buttons( string $number, string $name ): string {
 	}
 	/* translators: %s: persona. */
 	$out    = '<a class="call" href="tel:' . esc_attr( $tel ) . '" aria-label="' . esc_attr( sprintf( __( 'Call %s', 'envelat-gestio' ), $name ) ) . '">' . esc_html__( 'Call', 'envelat-gestio' ) . '</a>';
-	$mobile = str_starts_with( $tel, '+' ) ? substr( $tel, 1 ) : ( preg_match( '/^[67]\d{8}$/', $tel ) ? apply_filters( 'envelat_phone_country', '34' ) . $tel : '' );
+	// A l'estat espanyol se sap quins són fixos: no tenen WhatsApp.
+	$mobile = str_starts_with( $tel, '+' ) && ! preg_match( '/^\+34[89]/', $tel ) ? substr( $tel, 1 ) : '';
 	return $mobile ? $out . ' <a class="call alt" href="https://wa.me/' . esc_attr( $mobile ) . '" rel="noopener">WhatsApp</a>' : $out;
 }
 
@@ -385,7 +387,7 @@ add_action( 'edit_user_profile', 'envelat_day_profile' );
 function envelat_day_profile_save( int $user ): void {
 	// WordPress ja ha comprovat el nonce del perfil abans d'aquest ganxo.
 	if ( current_user_can( 'edit_user', $user ) && isset( $_POST['envelat_phone'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-		update_user_meta( $user, 'envelat_phone', sanitize_text_field( wp_unslash( $_POST['envelat_phone'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification
+		update_user_meta( $user, 'envelat_phone', envelat_phone_format( sanitize_text_field( wp_unslash( $_POST['envelat_phone'] ) ) ) ); // phpcs:ignore WordPress.Security.NonceVerification
 	}
 }
 add_action( 'personal_options_update', 'envelat_day_profile_save' );

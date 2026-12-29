@@ -136,7 +136,7 @@ function envelat_invite_add( string $name, string $email, string $phone ) {
 		return $id;
 	}
 	if ( '' !== trim( $phone ) ) {
-		update_user_meta( $id, 'envelat_phone', sanitize_text_field( $phone ) );
+		update_user_meta( $id, 'envelat_phone', envelat_phone_format( sanitize_text_field( $phone ) ) );
 	}
 	envelat_invite_send( $id );
 	return (int) $id;

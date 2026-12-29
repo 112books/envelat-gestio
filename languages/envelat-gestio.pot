@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat-gestio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 22:47+0100\n"
+"POT-Creation-Date: 2026-12-29 09:14+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -169,152 +169,152 @@ msgid ""
 "Other"
 msgstr ""
 
-#: includes/day.php:188
+#: includes/day.php:189
 #, php-format
 msgid "Call %s"
 msgstr ""
 
-#: includes/day.php:188 includes/day.php:278
+#: includes/day.php:189 includes/day.php:280
 msgid "Call"
 msgstr ""
 
-#: includes/day.php:211
+#: includes/day.php:213
 msgid "All my events"
 msgstr ""
 
-#: includes/day.php:213
+#: includes/day.php:215
 msgid "Timetable"
 msgstr ""
 
-#: includes/day.php:214 includes/dossier-admin.php:64
+#: includes/day.php:216 includes/dossier-admin.php:64
 msgid "Setting up from"
 msgstr ""
 
-#: includes/day.php:214 includes/dossier-admin.php:65
+#: includes/day.php:216 includes/dossier-admin.php:65
 msgid "Starts"
 msgstr ""
 
-#: includes/day.php:214 includes/dossier-admin.php:66
+#: includes/day.php:216 includes/dossier-admin.php:66
 msgid "Ends"
 msgstr ""
 
-#: includes/day.php:214 includes/dossier-admin.php:67
+#: includes/day.php:216 includes/dossier-admin.php:67
 msgid "Taken down by"
 msgstr ""
 
-#: includes/day.php:225
+#: includes/day.php:227
 msgid "Rooms"
 msgstr ""
 
-#: includes/day.php:232
+#: includes/day.php:234
 msgid "Contacts"
 msgstr ""
 
-#: includes/day.php:233
+#: includes/day.php:235
 msgid "Organiser"
 msgstr ""
 
-#: includes/day.php:237 includes/invite.php:173 includes/invite.php:184
+#: includes/day.php:239 includes/invite.php:173 includes/invite.php:184
 #: includes/people.php:123 includes/portal.php:214
 msgid "Email"
 msgstr ""
 
-#: includes/day.php:243 includes/dossier-admin.php:81
+#: includes/day.php:245 includes/dossier-admin.php:81
 msgid "Tasks"
 msgstr ""
 
-#: includes/day.php:250
+#: includes/day.php:252
 msgid "Opening and closing"
 msgstr ""
 
-#: includes/day.php:255
+#: includes/day.php:257
 msgid "Counters"
 msgstr ""
 
-#: includes/day.php:258
+#: includes/day.php:260
 msgid "Estimated age of the public"
 msgstr ""
 
-#: includes/day.php:261
+#: includes/day.php:263
 msgid "Subtract 1:"
 msgstr ""
 
-#: includes/day.php:261
+#: includes/day.php:263
 msgid "Add 1:"
 msgstr ""
 
-#: includes/day.php:261
+#: includes/day.php:263
 msgid "Add 5:"
 msgstr ""
 
-#: includes/day.php:264
+#: includes/day.php:266
 msgid "Incidents"
 msgstr ""
 
-#: includes/day.php:265 includes/people-admin.php:110 includes/people.php:131
+#: includes/day.php:267 includes/people-admin.php:110 includes/people.php:131
 msgid "Kind"
 msgstr ""
 
-#: includes/day.php:269
+#: includes/day.php:271
 msgid "What has happened (no names of the people affected)"
 msgstr ""
 
-#: includes/day.php:269
+#: includes/day.php:271
 msgid "How it was solved"
 msgstr ""
 
-#: includes/day.php:269
+#: includes/day.php:271
 msgid "Note the incident"
 msgstr ""
 
-#: includes/day.php:278
+#: includes/day.php:280
 msgid "Emergencies"
 msgstr ""
 
-#: includes/day.php:294
+#: includes/day.php:296
 msgid "My events"
 msgstr ""
 
-#: includes/day.php:297
+#: includes/day.php:299
 msgid "You have no events in the coming month."
 msgstr ""
 
-#: includes/day.php:312
+#: includes/day.php:314
 msgid "Everything is saved."
 msgstr ""
 
-#: includes/day.php:313
+#: includes/day.php:315
 msgid ""
 "There are notes not sent yet. They stay on this phone until you log in "
 "again. Log out anyway?"
 msgstr ""
 
-#: includes/day.php:314
+#: includes/day.php:316
 msgid "Saved on the phone. It will be sent when there is coverage."
 msgstr ""
 
-#: includes/day.php:315
+#: includes/day.php:317
 msgid "Your session has ended. Log in again to send what is waiting."
 msgstr ""
 
-#: includes/day.php:318 includes/day.php:397 includes/dossier.php:18
+#: includes/day.php:320 includes/day.php:399 includes/dossier.php:18
 #: includes/invite.php:97 includes/settings.php:82
 msgid "Event day"
 msgstr ""
 
-#: includes/day.php:319
+#: includes/day.php:321
 msgid "Log out"
 msgstr ""
 
-#: includes/day.php:380
+#: includes/day.php:382
 msgid "Phone for event days"
 msgstr ""
 
-#: includes/day.php:380
+#: includes/day.php:382
 msgid "Shown to the team on the event day screen."
 msgstr ""
 
-#: includes/day.php:397
+#: includes/day.php:399
 msgid "Open the phone screen"
 msgstr ""
 
@@ -444,7 +444,7 @@ msgstr ""
 msgid "Under discussion"
 msgstr ""
 
-#: includes/dossier.php:15
+#: includes/dossier.php:15 includes/help.php:50
 msgid "Accepted"
 msgstr ""
 
@@ -531,6 +531,88 @@ msgstr ""
 msgid "Nobody responsible"
 msgstr ""
 
+#: includes/help.php:9
+msgid ""
+"People are the contacts you need to make each event happen: suppliers, "
+"clients, collaborators and team. Here you keep how to reach them and whether "
+"they have accepted how their data is handled (GDPR)."
+msgstr ""
+
+#: includes/help.php:10
+msgid ""
+"An event file follows each event from the proposal to the closing: who "
+"proposes it, dates, rooms, decision and tasks. It is internal; the public "
+"never sees it."
+msgstr ""
+
+#: includes/help.php:16
+msgid ""
+"Which room is taken and when, month by month, counting setting up and taking "
+"down. Check it before saying yes to a proposal."
+msgstr ""
+
+#: includes/help.php:17
+msgid ""
+"The people who look after the event day. Each gets access to the phone "
+"screen with the timetable, contacts, counters and incidents."
+msgstr ""
+
+#: includes/help.php:18
+msgid ""
+"Copies the files of the previous management tool into event files. The "
+"originals are not changed."
+msgstr ""
+
+#: includes/help.php:31
+#, php-format
+msgid "Accepted on %s"
+msgstr ""
+
+#: includes/help.php:35
+#, php-format
+msgid "Consent withdrawn on %s"
+msgstr ""
+
+#: includes/help.php:38
+#, php-format
+msgid "Must accept again (texts or conditions have changed since %s)"
+msgstr ""
+
+#: includes/help.php:38
+msgid "Not accepted yet"
+msgstr ""
+
+#: includes/help.php:45
+msgid ""
+"To ask for it, save the person with an email address and use \"Email the "
+"link\" in the list: they review their data and accept from their own phone "
+"or computer."
+msgstr ""
+
+#: includes/help.php:50
+msgid "Consent withdrawn"
+msgstr ""
+
+#: includes/help.php:51
+msgid "confirmed with an email code"
+msgstr ""
+
+#: includes/help.php:51
+msgid "without an email code"
+msgstr ""
+
+#: includes/help.php:52
+msgid "contact about future projects: yes"
+msgstr ""
+
+#: includes/help.php:52
+msgid "contact about future projects: no"
+msgstr ""
+
+#: includes/help.php:59 includes/people-admin.php:111
+msgid "Data protection (GDPR)"
+msgstr ""
+
 #: includes/import-nau.php:82 includes/import-nau.php:91
 msgid "Import management files"
 msgstr ""
@@ -547,7 +629,7 @@ msgid "Import (up to 100 at a time)"
 msgstr ""
 
 #: includes/import-nau.php:102 includes/invite.php:108 includes/invite.php:197
-#: includes/people-admin.php:179
+#: includes/people-admin.php:174
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -730,88 +812,72 @@ msgstr ""
 msgid "%1$s (%2$s): check your details"
 msgstr ""
 
-#: includes/people-admin.php:111
-msgid "Status"
-msgstr ""
-
-#: includes/people-admin.php:124
-msgid "Pending"
-msgstr ""
-
-#: includes/people-admin.php:125
-msgid "Validated"
-msgstr ""
-
-#: includes/people-admin.php:126
-msgid "Consent withdrawn"
-msgstr ""
-
-#: includes/people-admin.php:132
+#: includes/people-admin.php:127
 #, php-format
 msgid "Proposes the email %s"
 msgstr ""
 
-#: includes/people-admin.php:135
+#: includes/people-admin.php:130
 msgid "Deletion requested"
 msgstr ""
 
-#: includes/people-admin.php:146
+#: includes/people-admin.php:141
 msgid "Email the link"
 msgstr ""
 
-#: includes/people-admin.php:147
+#: includes/people-admin.php:142
 msgid "Get the link"
 msgstr ""
 
-#: includes/people-admin.php:148
+#: includes/people-admin.php:143
 msgid "Revoke link"
 msgstr ""
 
-#: includes/people-admin.php:149
+#: includes/people-admin.php:144
 msgid "Export data"
 msgstr ""
 
-#: includes/people-admin.php:150
+#: includes/people-admin.php:145
 msgid "Erase"
 msgstr ""
 
-#: includes/people-admin.php:154
+#: includes/people-admin.php:149
 msgid "Erase this person for good?"
 msgstr ""
 
-#: includes/people-admin.php:166
+#: includes/people-admin.php:161
 msgid "Personal link, valid for 30 days. The previous one no longer works."
 msgstr ""
 
-#: includes/people-admin.php:166
+#: includes/people-admin.php:161
 msgid "Personal link"
 msgstr ""
 
-#: includes/people-admin.php:172
+#: includes/people-admin.php:167
 msgid "Back to the list"
 msgstr ""
 
-#: includes/people-admin.php:211
+#: includes/people-admin.php:206
 msgid "Link sent."
 msgstr ""
 
-#: includes/people-admin.php:212
+#: includes/people-admin.php:207
 msgid ""
 "The link could not be sent. Check the email address and that the site can "
 "send mail."
 msgstr ""
 
-#: includes/people-admin.php:213
+#: includes/people-admin.php:208
 msgid "Link revoked."
 msgstr ""
 
-#: includes/people-admin.php:214
+#: includes/people-admin.php:209
 msgid ""
 "Before sending links, fill in the organisation name, contact email and phone "
 "in Events, Settings."
 msgstr ""
 
-#: includes/people-admin.php:215
+#: includes/people-admin.php:210
 msgid "Person erased. Acceptance records are kept."
 msgstr ""
 
