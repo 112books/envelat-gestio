@@ -35,11 +35,11 @@ class DayTest extends Envelat_TestCase {
 	public function test_counts_add_up_and_a_resent_tap_counts_once(): void {
 		$id  = $this->dossier( array() );
 		$tap = $this->op( 'count', array( 'what' => 'attendees', 'delta' => 5 ) );
-		envelat_day_apply( $id, array( $tap, $tap, $this->op( 'count', array( 'what' => 'attendees', 'delta' => -1 ) ), $this->op( 'count', array( 'what' => 'age_65', 'delta' => 1 ) ) ) );
+		envelat_day_apply( $id, array( $tap, $tap, $this->op( 'count', array( 'what' => 'attendees', 'delta' => -1 ) ), $this->op( 'count', array( 'what' => 'tickets', 'delta' => 1 ) ) ) );
 		envelat_day_apply( $id, array( $tap, $this->op( 'count', array( 'what' => 'inventat', 'delta' => 3 ) ) ) );
 		$state = envelat_day_state( $id );
 		$this->assertSame( 4, $state['count']['attendees'] );
-		$this->assertSame( 1, $state['count']['age_65'] );
+		$this->assertSame( 1, $state['count']['tickets'] );
 		$this->assertArrayNotHasKey( 'inventat', $state['count'] );
 		envelat_day_apply( $id, array( $this->op( 'count', array( 'what' => 'guests', 'delta' => -3 ) ) ) );
 		$this->assertSame( 0, envelat_day_state( $id )['count']['guests'] );

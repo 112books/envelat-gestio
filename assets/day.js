@@ -23,11 +23,30 @@
       out.textContent = Math.max(0, parseInt(out.textContent, 10) + op.delta);
     } else if (op.type === 'check') {
       document.querySelectorAll('[data-check]').forEach(function (i) { if (i.dataset.check === op.item) i.checked = op.on; });
+    } else if (op.type === 'step') {
+      var btn = document.querySelector('[data-step="' + op.step + '"]');
+      if (!btn) return;
+      btn.setAttribute('aria-pressed', op.on ? 'true' : 'false');
+      var state = op.on ? 'done' : 'todo';
+      btn.closest('li').className = state;
+      var bar = document.querySelector('[data-bar="' + op.step + '"]');
+      if (bar) bar.className = state;
+    } else if (op.type === 'public') {
+      document.querySelectorAll('[data-public]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.public === op.value ? 'true' : 'false'); });
+    } else if (op.type === 'note') {
+      var note = document.querySelector('[data-note]');
+      if (note) note.value = op.text;
     } else if (op.type === 'task') {
       var box = document.querySelector('[data-task="' + op.index + '"]');
       if (box) box.checked = op.on;
     } else addIncident(op);
   }
+  /* Una pestanya cada vegada; sense JavaScript es veuen totes. */
+  function show_tab(name) {
+    document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== name; });
+    document.querySelectorAll('[data-tab]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tab === name ? 'true' : 'false'); });
+  }
+  if (document.querySelector('[data-panel]')) show_tab('day');
   function push(op) {
     op.id = uid();
     var q = queue(); q.push({ act: C.act, op: op }); store(q);
@@ -75,6 +94,16 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-delta]');
     if (b) push({ type: 'count', what: b.closest('[data-count]').dataset.count, delta: parseInt(b.dataset.delta, 10) });
+    var step = e.target.closest('[data-step]');
+    if (step && !step.disabled) push({ type: 'step', step: step.dataset.step, on: step.getAttribute('aria-pressed') !== 'true' });
+    var pub = e.target.closest('[data-public]');
+    if (pub) push({ type: 'public', value: pub.dataset.public });
+    var tab = e.target.closest('[data-tab]');
+    if (tab) show_tab(tab.dataset.tab);
+    var go = e.target.closest('[data-go]');
+    if (go) show_tab(go.dataset.go);
+    var protocol = e.target.closest('.protocol');
+    if (protocol) show_tab('day');
     if (e.target.closest('.logout')) {
       if (window.caches) caches.delete('envelat-day');
       if (queue().length && !window.confirm(C.unsent)) e.preventDefault();
@@ -82,6 +111,7 @@
   });
   document.addEventListener('change', function (e) {
     var d = e.target.dataset;
+    if (d.note !== undefined) push({ type: 'note', text: e.target.value });
     if (d.check !== undefined) push({ type: 'check', item: d.check, on: e.target.checked });
     if (d.task !== undefined) push({ type: 'task', index: parseInt(d.task, 10), text: d.text, on: e.target.checked });
   });
@@ -91,6 +121,29 @@
     var now = new Date();
     push({ type: 'incident', kind: form.kind.value, text: form.text.value, fix: form.fix.value, time: now.toTimeString().slice(0, 5) });
     form.reset();
+  });
+
+  /* La foto es retalla quadrada i es redueix al mòbil: així no puja sencera ni amb la ubicació. */
+  var photo = document.querySelector('[data-photo]');
+  if (photo) photo.addEventListener('change', function () {
+    var file = photo.files[0];
+    if (!file) return;
+    var img = new Image();
+    img.onload = function () {
+      var side = Math.min(img.width, img.height), canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 320;
+      canvas.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 320, 320);
+      var data = canvas.toDataURL('image/jpeg', 0.82);
+      document.querySelector('[name="photo"]').value = data;
+      var old = document.querySelector('.photo .avatar');
+      var preview = document.createElement('img');
+      preview.className = 'avatar';
+      preview.src = data;
+      preview.alt = '';
+      old.replaceWith(preview);
+      URL.revokeObjectURL(img.src);
+    };
+    img.src = URL.createObjectURL(file);
   });
 
   if (C.act) queue().forEach(function (i) { if (i.act === C.act) show(i.op); });

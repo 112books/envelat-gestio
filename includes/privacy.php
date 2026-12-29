@@ -182,6 +182,17 @@ function envelat_privacy_export( string $email ): array {
 		);
 	}
 	$user = get_user_by( 'email', $email );
+	foreach ( $user ? array( 'nickname', 'envelat_whatsapp', 'envelat_telegram', 'envelat_photo' ) : array() as $key ) {
+		$value = (string) get_user_meta( $user->ID, $key, true );
+		if ( $value ) {
+			$data[] = array(
+				'group_id'    => 'envelat-team',
+				'group_label' => 'Envelat',
+				'item_id'     => "envelat-team-{$user->ID}-$key",
+				'data'        => array( array( 'name' => $key, 'value' => $value ) ),
+			);
+		}
+	}
 	if ( $user && get_user_meta( $user->ID, 'envelat_phone', true ) ) {
 		$data[] = array(
 			'group_id'    => 'envelat-team',
@@ -209,8 +220,10 @@ function envelat_privacy_erase( string $email ): array {
 		++$removed;
 	}
 	$user = get_user_by( 'email', $email );
-	if ( $user && delete_user_meta( $user->ID, 'envelat_phone' ) ) {
-		++$removed;
+	foreach ( $user ? array( 'envelat_phone', 'envelat_whatsapp', 'envelat_telegram', 'envelat_photo' ) : array() as $key ) {
+		if ( delete_user_meta( $user->ID, $key ) ) {
+			++$removed;
+		}
 	}
 	return array(
 		'items_removed'  => $removed,
@@ -247,7 +260,7 @@ add_action(
 		if ( function_exists( 'wp_add_privacy_policy_content' ) ) {
 			wp_add_privacy_policy_content(
 				'Envelat',
-				'<p>' . esc_html__( 'Envelat stores the contact details of the people who work on your events, their acceptance records and, if you import from The Events Calendar, organiser names inside the event text. External videos load only when clicked. If the weather block is on, the venue coordinates are sent to Open-Meteo.', 'envelat-gestio' ) . '</p><p>' . esc_html__( 'Event files keep the name and contact of whoever proposes an event and are erased one year after it; the figures remain. The phone numbers of the team are shown to the other members on the event day screen. That screen keeps a copy on each team phone so it works without coverage; logging out removes it. Incident notes must not name the people affected.', 'envelat-gestio' ) . '</p>'
+				'<p>' . esc_html__( 'Envelat stores the contact details of the people who work on your events, their acceptance records and, if you import from The Events Calendar, organiser names inside the event text. External videos load only when clicked. If the weather block is on, the venue coordinates are sent to Open-Meteo.', 'envelat-gestio' ) . '</p><p>' . esc_html__( 'Event files keep the name and contact of whoever proposes an event and are erased one year after it; the figures remain. The phone numbers of the team are shown to the other members on the event day screen. That screen keeps a copy on each team phone so it works without coverage; logging out removes it. Incident notes must not name the people affected.', 'envelat-gestio' ) . '</p><p>' . esc_html__( 'Each team member may add a photo, nickname and messaging contacts to their own profile, seen only by people with access and removable at any time. The photo is stored with the account, not in the media library.', 'envelat-gestio' ) . '</p>'
 			);
 		}
 	}

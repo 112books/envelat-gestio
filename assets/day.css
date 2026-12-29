@@ -13,3 +13,58 @@ ul.plain li{margin:0 0 10px}
 .counter output{font:600 30px "Barlow Condensed","Arial Narrow",sans-serif;text-align:center}
 select,textarea{display:block;width:100%;font:inherit;padding:10px;border:1px solid #777;background:#fff}
 @media(max-width:380px){.counter{grid-template-columns:48px 1fr 64px 56px}.counter span{grid-column:1/-1}}
+/* Pantalla d'un esdeveniment: pestanyes, horari i contactes. */
+main.wide{max-width:1040px}
+.rooms{margin:-6px 0 12px;color:#555}
+.tabs{display:flex;gap:0;margin:0 0 6px;position:sticky;top:0;background:#fff;z-index:2;padding:6px 0}
+.tabs button,.publics button{flex:1;min-height:48px;border:2px solid #14120f;background:#fff;color:#14120f;font:700 16px "Open Sans",system-ui,sans-serif;cursor:pointer}
+.tabs button+button,.publics button+button{border-left:0}
+.tabs button[aria-pressed=true],.publics button[aria-pressed=true]{background:#14120f;color:#fff}
+.publics{display:flex;flex-wrap:wrap}
+.publics button{flex:1 0 50%}
+.progress{display:flex;gap:4px;margin:4px 0 12px}
+.progress i{flex:1;height:10px;background:#ddd}
+.progress i.done{background:#1b7f3a}.progress i.next{background:var(--brand)}.progress i.late{background:#b3261e}
+ol.envelat-timeline{list-style:none;padding:0;margin:0}
+.envelat-timeline li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0 10px 14px;border-left:6px solid #ddd;margin-bottom:8px;background:#f7f7f6}
+.envelat-timeline li.done{border-left-color:#1b7f3a}.envelat-timeline li.next{border-left-color:var(--brand);background:#fff6ec}.envelat-timeline li.late{border-left-color:#b3261e}
+.when{grid-column:1}.when time{font:600 22px "Barlow Condensed","Arial Narrow",sans-serif}
+.who-step{grid-column:1}
+.who-step a{display:block;min-height:32px;color:#14120f}
+.who-step a span{font-size:13px;color:#555;display:block}
+.done{grid-column:2;grid-row:1/span 2;align-self:center;min-width:72px;min-height:56px;margin-right:8px;border:2px solid #14120f;background:#fff;font:700 16px "Open Sans",system-ui,sans-serif;cursor:pointer}
+.done[aria-pressed=true]{background:#1b7f3a;border-color:#1b7f3a;color:#fff}
+.done:disabled{opacity:.4;cursor:default}
+.done small{display:block;font-weight:400}
+.protocol{grid-column:1;font-size:14px;color:#14120f}
+.ck.other{opacity:.65}
+ul.contacts li{display:grid;gap:2px;padding:12px 0;border-bottom:1px solid #ddd;margin:0}
+.contacts .role{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#555}
+.contacts strong{font-size:18px}
+.contacts .buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.contacts li:target{background:#fff6ec;outline:2px solid var(--brand)}
+[hidden]{display:none!important}
+@media(min-width:760px){
+.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;align-items:start}
+ul.contacts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 24px}
+}
+/* Llista en targetes. */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:20px}
+.card{display:flex;gap:14px;align-items:stretch;text-decoration:none;color:#14120f;border:2px solid #ddd;background:#fff}
+.card .date{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:76px;padding:8px;background:#14120f;color:#fff;line-height:1.15}
+.card .date strong{font:600 34px "Barlow Condensed","Arial Narrow",sans-serif}
+.card .date time{margin-top:4px;font-weight:700}
+.card .what{display:flex;flex-direction:column;justify-content:center;padding:10px 10px 10px 0;min-width:0}
+.card .what strong{font-size:18px;overflow-wrap:anywhere}
+.card.today{border-color:var(--brand)}.card.today .date{background:var(--brand);color:var(--on-brand)}
+.card.later{background:#f4f4f5;color:#555}.card.later .date{background:#6b6965}
+/* Fotos i perfil. */
+.avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;display:inline-flex;align-items:center;justify-content:center;background:#14120f;color:#fff;font-weight:700;flex:none}
+ul.contacts li{grid-template-columns:56px 1fr;column-gap:12px}
+ul.contacts .avatar{grid-row:1/span 2}
+ul.contacts .buttons{grid-column:1/-1}
+.photo{display:flex;align-items:center;gap:14px;margin:8px 0}
+.photo .avatar{width:96px;height:96px;font-size:28px}
+.pick input{display:block;margin-top:6px;max-width:100%}
+.profile{max-width:480px}
+@media (max-width:420px){.call{padding:0 11px}ul.contacts .buttons,.phones .buttons{gap:6px}}

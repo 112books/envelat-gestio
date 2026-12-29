@@ -54,11 +54,13 @@ function envelat_gestio_apply_settings( array $settings, array $input ): array {
 	if ( isset( $input['brand_logo'] ) ) {
 		$settings['brand_logo'] = absint( $input['brand_logo'] );
 	}
-	foreach ( array( 'day_phones', 'day_checklist', 'day_incident_kinds' ) as $key ) {
+	foreach ( array( 'day_phones', 'day_checklist', 'day_incident_kinds', 'day_roles' ) as $key ) {
 		if ( isset( $input[ $key ] ) ) {
 			$settings[ $key ] = sanitize_textarea_field( $input[ $key ] );
 		}
 	}
+	$settings['day_no_whatsapp'] = ! empty( $input['day_no_whatsapp'] );
+	$settings['day_no_telegram'] = ! empty( $input['day_no_telegram'] );
 	// Són caselles: si no arriben, és que estan desmarcades.
 	$settings['trust_words']        = ! empty( $input['trust_words'] );
 	$settings['delete_people_data'] = ! empty( $input['delete_people_data'] );
@@ -84,10 +86,14 @@ function envelat_gestio_settings_sections(): void {
 		'day_phones'         => array( __( 'Essential phones, one per line as "Name | number", the most trusted first. 112 is always there.', 'envelat-gestio' ), '' ),
 		'day_checklist'      => array( __( 'Opening and closing checklist, one item per line', 'envelat-gestio' ), envelat_day_default_checklist() ),
 		'day_incident_kinds' => array( __( 'Kinds of incident, one per line', 'envelat-gestio' ), envelat_day_default_kinds() ),
+		'day_roles'          => array( __( 'Other team roles of your organisation, one per line (cloakroom, box office...)', 'envelat-gestio' ), '' ),
 	);
 	foreach ( $day as $key => list( $label, $default ) ) {
 		printf( '<p><label for="envelat-%1$s">%2$s</label><br><textarea id="envelat-%1$s" name="envelat[%1$s]" rows="7" class="large-text">%3$s</textarea></p>', esc_attr( $key ), esc_html( $label ), esc_textarea( (string) envelat_setting( $key ) ?: $default ) );
 	}
+
+	envelat_check( 'day_no_whatsapp', __( 'Do not offer WhatsApp on the event day screen.', 'envelat-gestio' ) );
+	envelat_check( 'day_no_telegram', __( 'Do not offer Telegram on the event day screen.', 'envelat-gestio' ) );
 
 	$brand = envelat_brand();
 	echo '<h2>' . esc_html__( 'Look of emails and personal page', 'envelat-gestio' ) . '</h2>';

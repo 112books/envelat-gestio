@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat-gestio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 11:15+0100\n"
+"POT-Creation-Date: 2026-12-29 11:40+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -126,27 +126,27 @@ msgstr ""
 msgid "Guests"
 msgstr ""
 
-#: includes/day.php:14
-msgid "Up to 17"
-msgstr ""
-
-#: includes/day.php:15
-msgid "18 to 29"
-msgstr ""
-
-#: includes/day.php:16
-msgid "30 to 64"
-msgstr ""
-
-#: includes/day.php:17
-msgid "65 and over"
-msgstr ""
-
-#: includes/day.php:24
+#: includes/day.php:20 includes/team.php:17
 msgid "Room manager"
 msgstr ""
 
-#: includes/day.php:170
+#: includes/day.php:28
+msgid "Children"
+msgstr ""
+
+#: includes/day.php:29
+msgid "Young people"
+msgstr ""
+
+#: includes/day.php:30
+msgid "Mixed"
+msgstr ""
+
+#: includes/day.php:31
+msgid "Older people"
+msgstr ""
+
+#: includes/day.php:205
 msgid ""
 "Opening: doors and emergency exits clear\n"
 "Opening: lights and power\n"
@@ -154,10 +154,12 @@ msgid ""
 "Closing: room empty and tidy\n"
 "Closing: cleaning and waste\n"
 "Closing: lights off and windows closed\n"
-"Closing: doors, alarm and keys"
+"Closing: doors, alarm and keys\n"
+"Closing: sound and light material collected\n"
+"Closing: lost property noted"
 msgstr ""
 
-#: includes/day.php:174
+#: includes/day.php:209
 msgid ""
 "Sound\n"
 "Lights or power\n"
@@ -169,156 +171,187 @@ msgid ""
 "Other"
 msgstr ""
 
-#: includes/day.php:189
+#: includes/day.php:223
 #, php-format
 msgid "Call %s"
 msgstr ""
 
-#: includes/day.php:189 includes/day.php:289
+#: includes/day.php:223 includes/day.php:381
 msgid "Call"
 msgstr ""
 
-#: includes/day.php:213
+#: includes/day.php:232
+#, php-format
+msgid "WhatsApp to %s"
+msgstr ""
+
+#: includes/day.php:237
+#, php-format
+msgid "Telegram to %s"
+msgstr ""
+
+#: includes/day.php:267
+msgid "Has tasks"
+msgstr ""
+
+#: includes/day.php:272 includes/services.php:256
+msgid "Provider"
+msgstr ""
+
+#: includes/day.php:275 includes/day.php:314
+msgid "Nobody assigned yet."
+msgstr ""
+
+#: includes/day.php:280
+msgid "No phone"
+msgstr ""
+
+#: includes/day.php:299
+#, php-format
+msgid "Day %1$d · %2$s"
+msgstr ""
+
+#: includes/day.php:300
+#, php-format
+msgid "%1$d of %2$d steps done"
+msgstr ""
+
+#: includes/day.php:315 includes/dossier-admin.php:86
+msgid "Done"
+msgstr ""
+
+#: includes/day.php:316
+msgid "Closing protocol"
+msgstr ""
+
+#: includes/day.php:321
+msgid "No times written for this event yet."
+msgstr ""
+
+#: includes/day.php:336 includes/profile.php:84
 msgid "All my events"
 msgstr ""
 
-#: includes/day.php:215
-msgid "Timetable"
+#: includes/day.php:338
+msgid "The day"
 msgstr ""
 
-#: includes/day.php:216 includes/dossier-admin.php:64
-msgid "Setting up from"
-msgstr ""
-
-#: includes/day.php:216 includes/dossier-admin.php:65
-msgid "Starts"
-msgstr ""
-
-#: includes/day.php:216 includes/dossier-admin.php:66
-msgid "Ends"
-msgstr ""
-
-#: includes/day.php:216 includes/dossier-admin.php:67
-msgid "Taken down by"
-msgstr ""
-
-#: includes/day.php:227
-msgid "Rooms"
-msgstr ""
-
-#: includes/day.php:234
+#: includes/day.php:338 includes/day.php:376
 msgid "Contacts"
 msgstr ""
 
-#: includes/day.php:235
-msgid "Organiser"
-msgstr ""
-
-#: includes/day.php:239 includes/invite.php:178 includes/invite.php:189
-#: includes/people.php:123 includes/portal.php:214
-msgid "Email"
-msgstr ""
-
-#: includes/day.php:246
-msgid "Providers"
-msgstr ""
-
-#: includes/day.php:254 includes/dossier-admin.php:81
+#: includes/day.php:343 includes/dossier-admin.php:81
 msgid "Tasks"
 msgstr ""
 
-#: includes/day.php:261
+#: includes/day.php:350
 msgid "Opening and closing"
 msgstr ""
 
-#: includes/day.php:266
+#: includes/day.php:354
+msgid "State of the room, lost property, material not collected"
+msgstr ""
+
+#: includes/day.php:356
 msgid "Counters"
 msgstr ""
 
-#: includes/day.php:269
-msgid "Estimated age of the public"
-msgstr ""
-
-#: includes/day.php:272
+#: includes/day.php:359
 msgid "Subtract 1:"
 msgstr ""
 
-#: includes/day.php:272
+#: includes/day.php:359
 msgid "Add 1:"
 msgstr ""
 
-#: includes/day.php:272
+#: includes/day.php:359
 msgid "Add 5:"
 msgstr ""
 
-#: includes/day.php:275
+#: includes/day.php:361
+msgid "Main audience"
+msgstr ""
+
+#: includes/day.php:365
 msgid "Incidents"
 msgstr ""
 
-#: includes/day.php:276 includes/people-admin.php:110 includes/people.php:131
+#: includes/day.php:366 includes/people-admin.php:110 includes/people.php:131
 msgid "Kind"
 msgstr ""
 
-#: includes/day.php:280
+#: includes/day.php:370
 msgid "What has happened (no names of the people affected)"
 msgstr ""
 
-#: includes/day.php:280
+#: includes/day.php:370
 msgid "How it was solved"
 msgstr ""
 
-#: includes/day.php:280
+#: includes/day.php:370
 msgid "Note the incident"
 msgstr ""
 
-#: includes/day.php:289
+#: includes/day.php:374
+msgid "Emergencies and essential phones"
+msgstr ""
+
+#: includes/day.php:381
 msgid "Emergencies"
 msgstr ""
 
-#: includes/day.php:305
+#: includes/day.php:423
+msgid "Saved."
+msgstr ""
+
+#: includes/day.php:428
 msgid "My events"
 msgstr ""
 
-#: includes/day.php:308
+#: includes/day.php:431
 msgid "You have no events in the coming month."
 msgstr ""
 
-#: includes/day.php:323
+#: includes/day.php:443
 msgid "Everything is saved."
 msgstr ""
 
-#: includes/day.php:324
+#: includes/day.php:444
 msgid ""
 "There are notes not sent yet. They stay on this phone until you log in "
 "again. Log out anyway?"
 msgstr ""
 
-#: includes/day.php:325
+#: includes/day.php:445
 msgid "Saved on the phone. It will be sent when there is coverage."
 msgstr ""
 
-#: includes/day.php:326
+#: includes/day.php:446
 msgid "Your session has ended. Log in again to send what is waiting."
 msgstr ""
 
-#: includes/day.php:329 includes/day.php:408 includes/dossier.php:18
-#: includes/invite.php:102 includes/settings.php:82
+#: includes/day.php:449 includes/day.php:528 includes/dossier.php:18
+#: includes/invite.php:102 includes/settings.php:84
 msgid "Event day"
 msgstr ""
 
-#: includes/day.php:330
+#: includes/day.php:450 includes/profile.php:84
+msgid "My profile"
+msgstr ""
+
+#: includes/day.php:450
 msgid "Log out"
 msgstr ""
 
-#: includes/day.php:391
+#: includes/day.php:511
 msgid "Phone for event days"
 msgstr ""
 
-#: includes/day.php:391
+#: includes/day.php:511
 msgid "Shown to the team on the event day screen."
 msgstr ""
 
-#: includes/day.php:408
+#: includes/day.php:528
 msgid "Open the phone screen"
 msgstr ""
 
@@ -362,6 +395,22 @@ msgstr ""
 msgid "Dates and rooms"
 msgstr ""
 
+#: includes/dossier-admin.php:64 includes/team.php:234
+msgid "Setting up from"
+msgstr ""
+
+#: includes/dossier-admin.php:65
+msgid "Starts"
+msgstr ""
+
+#: includes/dossier-admin.php:66
+msgid "Ends"
+msgstr ""
+
+#: includes/dossier-admin.php:67
+msgid "Taken down by"
+msgstr ""
+
 #: includes/dossier-admin.php:68
 msgid "Provisional booking until"
 msgstr ""
@@ -389,10 +438,6 @@ msgstr ""
 #: includes/dossier-admin.php:85
 #, php-format
 msgid "Task %d"
-msgstr ""
-
-#: includes/dossier-admin.php:86
-msgid "Done"
 msgstr ""
 
 #: includes/dossier-admin.php:87
@@ -456,7 +501,7 @@ msgstr ""
 msgid "Production"
 msgstr ""
 
-#: includes/dossier.php:17
+#: includes/dossier.php:17 includes/team.php:21
 msgid "Promotion"
 msgstr ""
 
@@ -484,54 +529,54 @@ msgstr ""
 msgid "No event files yet."
 msgstr ""
 
-#: includes/dossier.php:250
+#: includes/dossier.php:256
 msgid "Postponed: it needs a new date"
 msgstr ""
 
-#: includes/dossier.php:264
+#: includes/dossier.php:270
 #, php-format
 msgid "%1$s is also taken by \"%2$s\""
 msgstr ""
 
-#: includes/dossier.php:269
+#: includes/dossier.php:275
 #, php-format
 msgid "The provisional booking expired on %s"
 msgstr ""
 
-#: includes/dossier.php:269
+#: includes/dossier.php:275
 #, php-format
 msgid "The provisional booking expires on %s"
 msgstr ""
 
-#: includes/dossier.php:272
+#: includes/dossier.php:278
 msgid "No date"
 msgstr ""
 
-#: includes/dossier.php:274
+#: includes/dossier.php:280
 msgid "The date has passed without a decision"
 msgstr ""
 
-#: includes/dossier.php:274
+#: includes/dossier.php:280
 msgid "Waiting for a decision"
 msgstr ""
 
-#: includes/dossier.php:280
+#: includes/dossier.php:286
 #, php-format
 msgid "%d task overdue"
 msgid_plural "%d tasks overdue"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/dossier.php:283
+#: includes/dossier.php:289
 msgid "No room assigned"
 msgstr ""
 
-#: includes/dossier.php:290
+#: includes/dossier.php:296
 #, php-format
 msgid "%1$d expected for a capacity of %2$d"
 msgstr ""
 
-#: includes/dossier.php:295
+#: includes/dossier.php:301
 msgid "Nobody responsible"
 msgstr ""
 
@@ -645,7 +690,8 @@ msgid "Import (up to 100 at a time)"
 msgstr ""
 
 #: includes/import-nau.php:102 includes/invite.php:113 includes/invite.php:202
-#: includes/people-admin.php:174 includes/services.php:270
+#: includes/people-admin.php:174 includes/profile.php:31
+#: includes/services.php:270
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -733,11 +779,17 @@ msgstr ""
 
 #: includes/invite.php:178 includes/invite.php:189
 #: includes/people-admin.php:109 includes/portal.php:213
+#: includes/profile.php:90 includes/team.php:255
 msgid "Name"
 msgstr ""
 
+#: includes/invite.php:178 includes/invite.php:189 includes/people.php:123
+#: includes/portal.php:214 includes/profile.php:95
+msgid "Email"
+msgstr ""
+
 #: includes/invite.php:178 includes/invite.php:189 includes/people.php:124
-#: includes/portal.php:215
+#: includes/portal.php:215 includes/profile.php:92 includes/team.php:256
 msgid "Phone"
 msgstr ""
 
@@ -930,7 +982,7 @@ msgstr ""
 msgid "People"
 msgstr ""
 
-#: includes/people.php:30
+#: includes/people.php:30 includes/team.php:254
 msgid "Person"
 msgstr ""
 
@@ -1114,7 +1166,7 @@ msgstr ""
 msgid "3. What we do with your data"
 msgstr ""
 
-#: includes/portal.php:229 includes/settings.php:74
+#: includes/portal.php:229 includes/settings.php:76
 msgid "Privacy information"
 msgstr ""
 
@@ -1151,11 +1203,11 @@ msgstr ""
 msgid "Ask for my data to be deleted"
 msgstr ""
 
-#: includes/privacy.php:218
+#: includes/privacy.php:231
 msgid "Acceptance records are kept for 3 years to defend legal claims."
 msgstr ""
 
-#: includes/privacy.php:250
+#: includes/privacy.php:263
 msgid ""
 "Envelat stores the contact details of the people who work on your events, "
 "their acceptance records and, if you import from The Events Calendar, "
@@ -1164,13 +1216,66 @@ msgid ""
 "Meteo."
 msgstr ""
 
-#: includes/privacy.php:250
+#: includes/privacy.php:263
 msgid ""
 "Event files keep the name and contact of whoever proposes an event and are "
 "erased one year after it; the figures remain. The phone numbers of the team "
 "are shown to the other members on the event day screen. That screen keeps a "
 "copy on each team phone so it works without coverage; logging out removes "
 "it. Incident notes must not name the people affected."
+msgstr ""
+
+#: includes/privacy.php:263
+msgid ""
+"Each team member may add a photo, nickname and messaging contacts to their "
+"own profile, seen only by people with access and removable at any time. The "
+"photo is stored with the account, not in the media library."
+msgstr ""
+
+#: includes/profile.php:35
+msgid "Your name is needed."
+msgstr ""
+
+#: includes/profile.php:42
+msgid "To change the email address, type your current password."
+msgstr ""
+
+#: includes/profile.php:45
+msgid "That email address belongs to another account."
+msgstr ""
+
+#: includes/profile.php:86
+msgid ""
+"What you write here is what the rest of the team sees on the event day, to "
+"recognise you and get in touch. Only people with access see it."
+msgstr ""
+
+#: includes/profile.php:88
+msgid "Take or choose a photo"
+msgstr ""
+
+#: includes/profile.php:89
+msgid "Remove the photo"
+msgstr ""
+
+#: includes/profile.php:91
+msgid "Nickname, if people know you by it"
+msgstr ""
+
+#: includes/profile.php:93
+msgid "WhatsApp, only if it is another number"
+msgstr ""
+
+#: includes/profile.php:94
+msgid "Telegram user name (without it, your phone is used)"
+msgstr ""
+
+#: includes/profile.php:96
+msgid "Current password, only to change the email"
+msgstr ""
+
+#: includes/profile.php:97
+msgid "Save my profile"
 msgstr ""
 
 #: includes/services.php:13 includes/services.php:17
@@ -1209,7 +1314,7 @@ msgstr ""
 msgid "Extra heating or cooling"
 msgstr ""
 
-#: includes/services.php:94
+#: includes/services.php:94 includes/team.php:22
 msgid "Cleaning"
 msgstr ""
 
@@ -1320,10 +1425,6 @@ msgstr ""
 msgid "Budget line %d"
 msgstr ""
 
-#: includes/services.php:256
-msgid "Provider"
-msgstr ""
-
 #: includes/services.php:259
 msgid "VAT % to add (0 if prices already include it)"
 msgstr ""
@@ -1369,71 +1470,182 @@ msgstr ""
 msgid "Add the usual services"
 msgstr ""
 
-#: includes/settings.php:72
+#: includes/settings.php:74
 msgid "Personal data texts"
 msgstr ""
 
-#: includes/settings.php:72
+#: includes/settings.php:74
 msgid ""
 "Shown to each person before they accept. Have them reviewed by your legal "
 "adviser. Empty uses the template."
 msgstr ""
 
-#: includes/settings.php:75
+#: includes/settings.php:77
 msgid "Conditions for projects (optional)"
 msgstr ""
 
-#: includes/settings.php:76
+#: includes/settings.php:78
 msgid "Sentence for the future contact checkbox"
 msgstr ""
 
-#: includes/settings.php:84
+#: includes/settings.php:86
 msgid ""
 "Essential phones, one per line as \"Name | number\", the most trusted first. "
 "112 is always there."
 msgstr ""
 
-#: includes/settings.php:85
+#: includes/settings.php:87
 msgid "Opening and closing checklist, one item per line"
 msgstr ""
 
-#: includes/settings.php:86
+#: includes/settings.php:88
 msgid "Kinds of incident, one per line"
 msgstr ""
 
-#: includes/settings.php:93
-msgid "Look of emails and personal page"
+#: includes/settings.php:89
+msgid ""
+"Other team roles of your organisation, one per line (cloakroom, box "
+"office...)"
 msgstr ""
 
-#: includes/settings.php:94
-msgid "Logo (PNG, JPG or WebP)"
+#: includes/settings.php:95
+msgid "Do not offer WhatsApp on the event day screen."
 msgstr ""
 
 #: includes/settings.php:96
+msgid "Do not offer Telegram on the event day screen."
+msgstr ""
+
+#: includes/settings.php:99
+msgid "Look of emails and personal page"
+msgstr ""
+
+#: includes/settings.php:100
+msgid "Logo (PNG, JPG or WebP)"
+msgstr ""
+
+#: includes/settings.php:102
 msgid "Remove the logo"
 msgstr ""
 
-#: includes/settings.php:98
+#: includes/settings.php:104
 msgid "Brand colour"
 msgstr ""
 
-#: includes/settings.php:101
+#: includes/settings.php:107
 msgid "Profile"
 msgstr ""
 
-#: includes/settings.php:104
+#: includes/settings.php:110
 msgid "Light header"
 msgstr ""
 
-#: includes/settings.php:105
+#: includes/settings.php:111
 msgid "Dark header"
 msgstr ""
 
-#: includes/settings.php:110
+#: includes/settings.php:116
 msgid ""
 "Use a trust word for each person. Tell it to them before sending the link."
 msgstr ""
 
-#: includes/settings.php:112
+#: includes/settings.php:118
 msgid "Delete people and acceptance records when Envelat Gestió is deleted."
+msgstr ""
+
+#: includes/team.php:11
+msgid "In charge of the venue"
+msgstr ""
+
+#: includes/team.php:12
+msgid "In charge of the event (organisation)"
+msgstr ""
+
+#: includes/team.php:13
+msgid "Organiser"
+msgstr ""
+
+#: includes/team.php:14 includes/team.php:197
+msgid "Setting up"
+msgstr ""
+
+#: includes/team.php:15
+msgid "Opening the doors"
+msgstr ""
+
+#: includes/team.php:16
+msgid "Closing"
+msgstr ""
+
+#: includes/team.php:18
+msgid "Access control"
+msgstr ""
+
+#: includes/team.php:19
+msgid "Sound"
+msgstr ""
+
+#: includes/team.php:20
+msgid "Lighting"
+msgstr ""
+
+#: includes/team.php:198 includes/team.php:234
+msgid "Doors open"
+msgstr ""
+
+#: includes/team.php:199 includes/team.php:234
+msgid "Start"
+msgstr ""
+
+#: includes/team.php:200
+msgid "End and closing"
+msgstr ""
+
+#: includes/team.php:227
+msgid "Days and times"
+msgstr ""
+
+#: includes/team.php:232
+#, php-format
+msgid "Day %d"
+msgstr ""
+
+#: includes/team.php:233
+msgid "Date"
+msgstr ""
+
+#: includes/team.php:234
+msgid "Setting up to"
+msgstr ""
+
+#: includes/team.php:234
+msgid "End"
+msgstr ""
+
+#: includes/team.php:239
+msgid "write it by hand"
+msgstr ""
+
+#: includes/team.php:247
+msgid "Team: who does what"
+msgstr ""
+
+#: includes/team.php:247
+msgid ""
+"Each one appears on the event day screen with buttons to call or write. "
+"Choose a person or write name and phone. More roles can be added in the "
+"settings."
+msgstr ""
+
+#: includes/team.php:252
+#, php-format
+msgid "Team member %d"
+msgstr ""
+
+#: includes/team.php:253
+msgid "Role"
+msgstr ""
+
+#: includes/team.php:262
+msgid "Days and team"
 msgstr ""

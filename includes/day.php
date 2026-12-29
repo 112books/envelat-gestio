@@ -5,16 +5,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/** Què es compta. Els trams d'edat són els mateixos de les memòries. */
+/** Què es compta. */
 function envelat_day_counters(): array {
 	return array(
 		'attendees' => __( 'Attendees', 'envelat-gestio' ),
 		'tickets'   => __( 'Tickets sold', 'envelat-gestio' ),
 		'guests'    => __( 'Guests', 'envelat-gestio' ),
-		'age_0_17'  => __( 'Up to 17', 'envelat-gestio' ),
-		'age_18_29' => __( '18 to 29', 'envelat-gestio' ),
-		'age_30_64' => __( '30 to 64', 'envelat-gestio' ),
-		'age_65'    => __( '65 and over', 'envelat-gestio' ),
 	);
 }
 
@@ -25,6 +21,16 @@ function envelat_day_role(): void {
 	}
 }
 add_action( 'init', 'envelat_day_role' );
+
+/** @return array<string,string> el públic que predomina. */
+function envelat_publics(): array {
+	return array(
+		'children' => __( 'Children', 'envelat-gestio' ),
+		'youth'    => __( 'Young people', 'envelat-gestio' ),
+		'mixed'    => __( 'Mixed', 'envelat-gestio' ),
+		'senior'   => __( 'Older people', 'envelat-gestio' ),
+	);
+}
 
 function envelat_day_is_boss( int $user ): bool {
 	return user_can( $user, ENVELAT_DOSSIER_CAP );
@@ -41,7 +47,9 @@ function envelat_day_can( int $id, int $user ): bool {
 	if ( ! user_can( $user, 'envelat_day' ) || ! in_array( envelat_dossier_get( $id, 'phase' ), array_diff( envelat_approved_phases(), array( 'tancat' ) ), true ) ) {
 		return false;
 	}
-	return (int) envelat_dossier_get( $id, 'responsible' ) === $user || in_array( $user, array_map( 'intval', array_column( envelat_dossier_get( $id, 'tasks' ), 'user' ) ), true );
+	return (int) envelat_dossier_get( $id, 'responsible' ) === $user
+		|| in_array( $user, array_map( 'intval', array_column( envelat_dossier_get( $id, 'tasks' ), 'user' ) ), true )
+		|| in_array( $user, array_column( envelat_team( $id ), 'user' ), true );
 }
 
 /** @return int[] els actes d'ahir fins d'aquí a un mes, per data. */
@@ -108,11 +116,26 @@ function envelat_day_apply( int $id, array $ops ): array {
 				$tasks = envelat_dossier_get( $id, 'tasks' );
 				$i     = (int) ( $op['index'] ?? -1 );
 				// Si mentrestant s'han reordenat les tasques, no en marquem una altra.
-				if ( isset( $tasks[ $i ] ) && ( ! isset( $op['text'] ) || sanitize_text_field( (string) $op['text'] ) === $tasks[ $i ]['text'] ) && ! metadata_exists( 'post', $id, "envelat_d_op_$key" ) ) {
+				if ( isset( $tasks[ $i ] ) && ( (int) ( $tasks[ $i ]['user'] ?? 0 ) === $user || envelat_day_is_chief( $id, $user ) ) && ( ! isset( $op['text'] ) || sanitize_text_field( (string) $op['text'] ) === $tasks[ $i ]['text'] ) && ! metadata_exists( 'post', $id, "envelat_d_op_$key" ) ) {
 					$tasks[ $i ]['done'] = ! empty( $op['on'] );
 					update_post_meta( $id, 'envelat_d_tasks', wp_slash( $tasks ) );
 					$clean = array( 'index' => $i, 'on' => ! empty( $op['on'] ) );
 				}
+				break;
+			case 'step':
+				$step = (string) ( $op['step'] ?? '' );
+				if ( preg_match( '/^\d{4}-\d{2}-\d{2}-(setup|doors|start|end)$/', $step, $m ) && envelat_day_can_step( $id, $user, $m[1] ) ) {
+					$clean = array( 'step' => $step, 'on' => ! empty( $op['on'] ), 'time' => current_datetime()->format( 'H:i' ) );
+				}
+				break;
+			case 'public':
+				if ( isset( envelat_publics()[ (string) ( $op['value'] ?? '' ) ] ) ) {
+					$clean = array( 'value' => $op['value'] );
+				}
+				break;
+			case 'note':
+				// Buida val: és com s'esborra.
+				$clean = array( 'text' => mb_substr( sanitize_textarea_field( (string) ( $op['text'] ?? '' ) ), 0, 2000 ) );
 				break;
 		}
 		if ( $clean ) {
@@ -128,6 +151,9 @@ function envelat_day_state( int $id ): array {
 	$count     = array_fill_keys( array_keys( envelat_day_counters() ), 0 );
 	$checks    = array();
 	$incidents = array();
+	$steps     = array();
+	$public    = '';
+	$note      = '';
 	foreach ( get_post_meta( $id ) as $key => $values ) {
 		if ( ! str_starts_with( (string) $key, 'envelat_d_op_' ) ) {
 			continue;
@@ -139,12 +165,21 @@ function envelat_day_state( int $id ): array {
 			$checks[ $op['item'] ] = $op['on'];
 		} elseif ( 'incident' === $op['type'] ) {
 			$incidents[] = $op;
+		} elseif ( 'step' === $op['type'] ) {
+			$steps[ $op['step'] ] = $op['on'] ? $op['time'] : '';
+		} elseif ( 'public' === $op['type'] ) {
+			$public = $op['value'];
+		} elseif ( 'note' === $op['type'] ) {
+			$note = $op['text'];
 		}
 	}
 	return array(
 		'count'     => array_map( static fn( $n ) => max( 0, $n ), $count ),
 		'checked'   => array_keys( array_filter( $checks ) ),
 		'incidents' => $incidents,
+		'done'      => array_filter( $steps ),
+		'public'    => $public,
+		'note'      => $note,
 	);
 }
 
@@ -167,7 +202,7 @@ function envelat_day_lines( string $setting, string $default ): array {
 }
 
 function envelat_day_default_checklist(): string {
-	return __( "Opening: doors and emergency exits clear\nOpening: lights and power\nOpening: first aid kit in place\nClosing: room empty and tidy\nClosing: cleaning and waste\nClosing: lights off and windows closed\nClosing: doors, alarm and keys", 'envelat-gestio' );
+	return __( "Opening: doors and emergency exits clear\nOpening: lights and power\nOpening: first aid kit in place\nClosing: room empty and tidy\nClosing: cleaning and waste\nClosing: lights off and windows closed\nClosing: doors, alarm and keys\nClosing: sound and light material collected\nClosing: lost property noted", 'envelat-gestio' );
 }
 
 function envelat_day_default_kinds(): string {
@@ -179,17 +214,29 @@ function envelat_tel( string $number ): string {
 	return preg_replace( '/(?!^\+)\D/', '', envelat_phone_format( $number ) );
 }
 
-/** Botons de trucar i, als mòbils, de WhatsApp. */
-function envelat_call_buttons( string $number, string $name ): string {
+/** Trucar i, als mòbils, WhatsApp i Telegram. L'entitat pot amagar el que no faci servir. */
+function envelat_call_buttons( string $number, string $name, string $whatsapp = '', string $telegram = '' ): string {
 	$tel = envelat_tel( $number );
-	if ( strlen( $tel ) < 3 ) {
-		return '';
+	$out = '';
+	if ( strlen( $tel ) >= 3 ) {
+		/* translators: %s: persona. */
+		$out = '<a class="call" href="tel:' . esc_attr( $tel ) . '" aria-label="' . esc_attr( sprintf( __( 'Call %s', 'envelat-gestio' ), $name ) ) . '">' . esc_html__( 'Call', 'envelat-gestio' ) . '</a>';
 	}
-	/* translators: %s: persona. */
-	$out    = '<a class="call" href="tel:' . esc_attr( $tel ) . '" aria-label="' . esc_attr( sprintf( __( 'Call %s', 'envelat-gestio' ), $name ) ) . '">' . esc_html__( 'Call', 'envelat-gestio' ) . '</a>';
-	// A l'estat espanyol se sap quins són fixos: no tenen WhatsApp.
-	$mobile = str_starts_with( $tel, '+' ) && ! preg_match( '/^\+34[89]/', $tel ) ? substr( $tel, 1 ) : '';
-	return $mobile ? $out . ' <a class="call alt" href="https://wa.me/' . esc_attr( $mobile ) . '" rel="noopener">WhatsApp</a>' : $out;
+	// A l'estat espanyol se sap quins són fixos: no tenen WhatsApp ni Telegram.
+	$mobile = static function ( string $n ): string {
+		return str_starts_with( $n, '+' ) && ! preg_match( '/^\+34[89]/', $n ) ? substr( $n, 1 ) : '';
+	};
+	$wa     = $mobile( envelat_tel( $whatsapp ?: $number ) );
+	if ( $wa && ! envelat_setting( 'day_no_whatsapp' ) ) {
+		/* translators: %s: persona. */
+		$out .= ' <a class="call alt" href="https://wa.me/' . esc_attr( $wa ) . '" rel="noopener" aria-label="' . esc_attr( sprintf( __( 'WhatsApp to %s', 'envelat-gestio' ), $name ) ) . '">WhatsApp</a>';
+	}
+	$tg = $telegram ?: ( $mobile( $tel ) ? '+' . $mobile( $tel ) : '' );
+	if ( $tg && ! envelat_setting( 'day_no_telegram' ) ) {
+		/* translators: %s: persona. */
+		$out .= ' <a class="call alt" href="https://t.me/' . esc_attr( $tg ) . '" rel="noopener" aria-label="' . esc_attr( sprintf( __( 'Telegram to %s', 'envelat-gestio' ), $name ) ) . '">Telegram</a>';
+	}
+	return trim( $out );
 }
 
 /** El text lliure del contacte, amb els telèfons i els correus clicables. */
@@ -205,18 +252,80 @@ function envelat_day_url( int $id = 0 ): string {
 	return add_query_arg( array( 'envelat_day' => 1 ) + ( $id ? array( 'act' => $id ) : array() ), home_url( '/' ) );
 }
 
-/** El bloc d'un acte. */
+/** La graella de persones amb els botons. */
+function envelat_day_contacts( int $id ): string {
+	$rows = array();
+	foreach ( envelat_team( $id ) as $member ) {
+		$rows[] = array( $member['label'], $member['name'], $member['phone'], $member );
+	}
+	$seen = array_column( envelat_team( $id ), 'user' );
+	foreach ( envelat_dossier_get( $id, 'tasks' ) as $task ) {
+		$user = $task['user'] && ! in_array( $task['user'], $seen, true ) ? get_userdata( $task['user'] ) : null;
+		if ( $user ) {
+			$seen[] = $task['user'];
+			$me     = envelat_who( "u:{$user->ID}" );
+			$rows[] = array( __( 'Has tasks', 'envelat-gestio' ), $me['name'], $me['phone'], $me );
+		}
+	}
+	foreach ( envelat_dossier_providers( $id ) as $provider ) {
+		$data   = envelat_person( $provider );
+		$rows[] = array( __( 'Provider', 'envelat-gestio' ), html_entity_decode( $data['name'], ENT_QUOTES, 'UTF-8' ), $data['phone'], array() );
+	}
+	if ( ! $rows ) {
+		return '<p>' . esc_html__( 'Nobody assigned yet.', 'envelat-gestio' ) . '</p>';
+	}
+	$out = '<ul class="plain contacts">';
+	foreach ( $rows as list( $role, $name, $phone, $who ) ) {
+		$buttons = envelat_call_buttons( $phone, $name, $who['whatsapp'] ?? '', $who['telegram'] ?? '' );
+		$out    .= '<li id="c-' . esc_attr( sanitize_title( "$role $name" ) ) . '">' . envelat_avatar( $who['photo'] ?? '', $name ) . '<span class="role">' . esc_html( $role ) . '</span><strong>' . esc_html( $name ) . '</strong><span class="buttons">' . ( $buttons ?: '<em>' . esc_html__( 'No phone', 'envelat-gestio' ) . '</em>' ) . '</span></li>';
+	}
+	return $out . '</ul>';
+}
+
+/** L'horari de cada dia, amb el que està fet i qui en respon. */
+function envelat_day_timeline( int $id ): string {
+	$days = envelat_days( $id );
+	$team = envelat_team( $id );
+	$user = get_current_user_id();
+	$done = envelat_day_state( $id )['done'];
+	$out  = '';
+	foreach ( $days as $i => $day ) {
+		$steps = envelat_day_steps( $id, $day );
+		if ( ! $steps ) {
+			continue;
+		}
+		$count = count( array_filter( $steps, static fn( $s ) => 'done' === $s['status'] ) );
+		/* translators: 1: número de dia, 2: data. */
+		$out .= '<section class="day"><h2>' . esc_html( sprintf( __( 'Day %1$d · %2$s', 'envelat-gestio' ), $i + 1, envelat_date( 'l j/n', "{$day['date']} 12:00" ) ) ) . '</h2>';
+		$out .= '<div class="progress" role="img" aria-label="' . esc_attr( sprintf( /* translators: 1: passos fets, 2: total. */ __( '%1$d of %2$d steps done', 'envelat-gestio' ), $count, count( $steps ) ) ) . '">';
+		foreach ( $steps as $step ) {
+			$out .= '<i class="' . esc_attr( $step['status'] ) . '" data-bar="' . esc_attr( $step['key'] ) . '"></i>';
+		}
+		$out .= '</div><ol class="envelat-timeline">';
+		foreach ( $steps as $step ) {
+			$who = '';
+			foreach ( $team as $member ) {
+				if ( in_array( $member['role'], envelat_step_roles()[ $step['kind'] ], true ) ) {
+					$who .= '<a href="#c-' . esc_attr( sanitize_title( "{$member['label']} {$member['name']}" ) ) . '" data-go="contacts"><span>' . esc_html( $member['label'] ) . '</span> ' . esc_html( $member['name'] ) . '</a>';
+				}
+			}
+			$can  = envelat_day_can_step( $id, $user, $step['kind'] );
+			$out .= '<li class="' . esc_attr( $step['status'] ) . '"><div class="when"><strong>' . esc_html( $step['label'] ) . '</strong> <time>' . esc_html( $step['time'] ) . '</time></div>';
+			$out .= '<div class="who-step">' . ( $who ?: '<em>' . esc_html__( 'Nobody assigned yet.', 'envelat-gestio' ) . '</em>' ) . '</div>';
+			$out .= '<button type="button" class="done" data-step="' . esc_attr( $step['key'] ) . '" aria-pressed="' . ( 'done' === $step['status'] ? 'true' : 'false' ) . '"' . ( $can ? '' : ' disabled' ) . '>' . esc_html__( 'Done', 'envelat-gestio' ) . ( isset( $done[ $step['key'] ] ) ? ' <small>' . esc_html( $done[ $step['key'] ] ) . '</small>' : '' ) . '</button>';
+			$out .= 'end' === $step['kind'] ? '<a class="protocol" href="#closing">' . esc_html__( 'Closing protocol', 'envelat-gestio' ) . '</a>' : '';
+			$out .= '</li>';
+		}
+		$out .= '</ol></section>';
+	}
+	return $out ?: '<p>' . esc_html__( 'No times written for this event yet.', 'envelat-gestio' ) . '</p>';
+}
+
+/** El bloc d'un acte: dues pestanyes. Sense JavaScript es veuen les dues. */
 function envelat_day_event( int $id ): string {
 	$state = envelat_day_state( $id );
-	$title = static fn( int $post ) => esc_html( html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ) );
-	$time  = static fn( string $value ) => esc_html( envelat_date( 'D j/n, H:i', $value ) );
-	$out   = '<p><a href="' . esc_url( envelat_day_url() ) . '">&lsaquo; ' . esc_html__( 'All my events', 'envelat-gestio' ) . '</a></p><h1>' . $title( $id ) . '</h1>';
-
-	$out  .= '<h2>' . esc_html__( 'Timetable', 'envelat-gestio' ) . '</h2><ul class="plain">';
-	foreach ( array( 'setup_start' => __( 'Setting up from', 'envelat-gestio' ), 'start' => __( 'Starts', 'envelat-gestio' ), 'end' => __( 'Ends', 'envelat-gestio' ), 'teardown_end' => __( 'Taken down by', 'envelat-gestio' ) ) as $key => $label ) {
-		$value = envelat_dossier_get( $id, $key );
-		$out  .= $value ? '<li><strong>' . esc_html( $label ) . '</strong> ' . $time( $value ) . '</li>' : '';
-	}
+	$user  = get_current_user_id();
+	$chief = envelat_day_is_chief( $id, $user );
 	$rooms = array();
 	foreach ( envelat_dossier_get( $id, 'spaces' ) as $space ) {
 		$term = get_term( $space, 'envelat_space' );
@@ -224,55 +333,36 @@ function envelat_day_event( int $id ): string {
 			$rooms[] = $term->name;
 		}
 	}
-	$out .= $rooms ? '<li><strong>' . esc_html__( 'Rooms', 'envelat-gestio' ) . '</strong> ' . esc_html( implode( ', ', $rooms ) ) . '</li>' : '';
-	$out .= '</ul>';
+	$out  = '<p><a href="' . esc_url( envelat_day_url() ) . '">&lsaquo; ' . esc_html__( 'All my events', 'envelat-gestio' ) . '</a></p><h1>' . esc_html( html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ) ) . '</h1>';
+	$out .= $rooms ? '<p class="rooms">' . esc_html( implode( ', ', $rooms ) ) . '</p>' : '';
+	$out .= '<div class="tabs"><button type="button" data-tab="day" aria-pressed="true">' . esc_html__( 'The day', 'envelat-gestio' ) . '</button><button type="button" data-tab="contacts" aria-pressed="false">' . esc_html__( 'Contacts', 'envelat-gestio' ) . '</button></div>';
 
-	$contact = envelat_dossier_get( $id, 'contact' );
-	$tasks   = envelat_dossier_get( $id, 'tasks' );
-	$people  = array_unique( array_filter( array_map( 'intval', array_merge( array( envelat_dossier_get( $id, 'responsible' ) ), array_column( $tasks, 'user' ) ) ) ) );
-	if ( $contact || $people ) {
-		$out .= '<h2>' . esc_html__( 'Contacts', 'envelat-gestio' ) . '</h2>';
-		$out .= $contact ? '<p><strong>' . esc_html__( 'Organiser', 'envelat-gestio' ) . '</strong><br>' . envelat_contact_links( $contact ) . '</p>' : '';
-		foreach ( $people as $person ) {
-			$user = get_userdata( $person );
-			if ( $user ) {
-				$out .= '<div class="who"><span>' . esc_html( $user->display_name ) . '</span><span>' . envelat_call_buttons( (string) get_user_meta( $person, 'envelat_phone', true ), $user->display_name ) . ' <a class="call alt" href="mailto:' . esc_attr( $user->user_email ) . '">' . esc_html__( 'Email', 'envelat-gestio' ) . '</a></span></div>';
-			}
-		}
-	}
-
-	$providers = envelat_dossier_providers( $id );
-	if ( $providers ) {
-		$out .= '<h3>' . esc_html__( 'Providers', 'envelat-gestio' ) . '</h3>';
-		foreach ( $providers as $provider ) {
-			$data = envelat_person( $provider );
-			$out .= '<div class="who"><span>' . esc_html( html_entity_decode( $data['name'], ENT_QUOTES, 'UTF-8' ) ) . '</span><span>' . envelat_call_buttons( $data['phone'], $data['name'] ) . '</span></div>';
-		}
-	}
-
+	$out .= '<div class="panel" data-panel="day"><div class="columns"><div>' . envelat_day_timeline( $id );
+	$tasks = envelat_dossier_get( $id, 'tasks' );
 	if ( $tasks ) {
 		$out .= '<h2>' . esc_html__( 'Tasks', 'envelat-gestio' ) . '</h2>';
 		foreach ( $tasks as $i => $task ) {
-			$user = $task['user'] ? get_userdata( $task['user'] ) : null;
-			$out .= '<label class="ck"><input type="checkbox" data-task="' . (int) $i . '" data-text="' . esc_attr( $task['text'] ) . '"' . checked( $task['done'], true, false ) . '><span>' . esc_html( $task['text'] ) . ( $user ? ' <small>' . esc_html( $user->display_name ) . '</small>' : '' ) . '</span></label>';
+			$who  = $task['user'] ? get_userdata( $task['user'] ) : null;
+			$mine = $chief || (int) $task['user'] === $user;
+			$out .= '<label class="ck' . ( $mine ? '' : ' other' ) . '"><input type="checkbox" data-task="' . (int) $i . '" data-text="' . esc_attr( $task['text'] ) . '"' . checked( $task['done'], true, false ) . ( $mine ? '' : ' disabled' ) . '><span>' . esc_html( $task['text'] ) . ( $who ? ' <small>' . esc_html( $who->display_name ) . '</small>' : '' ) . '</span></label>';
 		}
 	}
-
-	$out .= '<h2>' . esc_html__( 'Opening and closing', 'envelat-gestio' ) . '</h2>';
+	$out .= '<h2 id="closing">' . esc_html__( 'Opening and closing', 'envelat-gestio' ) . '</h2>';
 	foreach ( envelat_day_lines( 'day_checklist', envelat_day_default_checklist() ) as $item ) {
 		$out .= '<label class="ck"><input type="checkbox" data-check="' . esc_attr( $item ) . '"' . checked( in_array( $item, $state['checked'], true ), true, false ) . '><span>' . esc_html( $item ) . '</span></label>';
 	}
+	$out .= '<label>' . esc_html__( 'State of the room, lost property, material not collected', 'envelat-gestio' ) . '<textarea data-note rows="3">' . esc_textarea( $state['note'] ) . '</textarea></label>';
 
-	$out .= '<h2>' . esc_html__( 'Counters', 'envelat-gestio' ) . '</h2>';
+	$out .= '</div><div><h2>' . esc_html__( 'Counters', 'envelat-gestio' ) . '</h2>';
 	foreach ( envelat_day_counters() as $key => $label ) {
-		if ( 'age_0_17' === $key ) {
-			$out .= '<h3>' . esc_html__( 'Estimated age of the public', 'envelat-gestio' ) . '</h3>';
-		}
 		$button = static fn( int $delta, string $text, string $name ) => '<button type="button" data-delta="' . $delta . '" aria-label="' . esc_attr( "$name $label" ) . '">' . $text . '</button>';
 		$out   .= '<div class="counter" data-count="' . esc_attr( $key ) . '"><span>' . esc_html( $label ) . '</span>' . $button( -1, '−', __( 'Subtract 1:', 'envelat-gestio' ) ) . '<output>' . (int) $state['count'][ $key ] . '</output>' . $button( 1, '+1', __( 'Add 1:', 'envelat-gestio' ) ) . $button( 5, '+5', __( 'Add 5:', 'envelat-gestio' ) ) . '</div>';
 	}
-
-	$out .= '<h2 id="incidents">' . esc_html__( 'Incidents', 'envelat-gestio' ) . '</h2>' . envelat_day_phones();
+	$out .= '<h3>' . esc_html__( 'Main audience', 'envelat-gestio' ) . '</h3><div class="publics" role="group" aria-label="' . esc_attr__( 'Main audience', 'envelat-gestio' ) . '">';
+	foreach ( envelat_publics() as $key => $label ) {
+		$out .= '<button type="button" data-public="' . esc_attr( $key ) . '" aria-pressed="' . ( $state['public'] === $key ? 'true' : 'false' ) . '">' . esc_html( $label ) . '</button>';
+	}
+	$out .= '</div><h2 id="incidents">' . esc_html__( 'Incidents', 'envelat-gestio' ) . '</h2>';
 	$out .= '<form class="envelat-incident"><label>' . esc_html__( 'Kind', 'envelat-gestio' ) . '<select name="kind">';
 	foreach ( envelat_day_lines( 'day_incident_kinds', envelat_day_default_kinds() ) as $kind ) {
 		$out .= '<option>' . esc_html( $kind ) . '</option>';
@@ -281,7 +371,9 @@ function envelat_day_event( int $id ): string {
 	foreach ( $state['incidents'] as $item ) {
 		$out .= '<li><strong>' . esc_html( $item['time'] . ' · ' . $item['kind'] ) . '</strong><br>' . nl2br( esc_html( $item['text'] ) ) . ( $item['fix'] ? '<br><em>' . nl2br( esc_html( $item['fix'] ) ) . '</em>' : '' ) . '</li>';
 	}
-	return $out . '</ul>';
+	$out .= '</ul></div></div><h2>' . esc_html__( 'Emergencies and essential phones', 'envelat-gestio' ) . '</h2>' . envelat_day_phones() . '</div>';
+
+	return $out . '<div class="panel" data-panel="contacts"><h2>' . esc_html__( 'Contacts', 'envelat-gestio' ) . '</h2>' . envelat_day_contacts( $id ) . '</div>';
 }
 
 /** Primer els telèfons: emergències i després els de l'entitat, per ordre de confiança. */
@@ -293,27 +385,55 @@ function envelat_day_phones(): string {
 	return $out;
 }
 
+/** Una targeta per esdeveniment: dia i hora, i el nom. El d'avui destaca; els altres, en gris. */
+function envelat_day_card( int $id ): string {
+	$today = current_datetime()->format( 'Y-m-d' );
+	$days  = envelat_days( $id );
+	$show  = $days[0] ?? array( 'date' => substr( envelat_dossier_get( $id, 'start' ), 0, 10 ), 'start' => substr( envelat_dossier_get( $id, 'start' ), 11, 5 ) );
+	// Amb diversos dies, el que toca: avui o el primer que ha de venir.
+	foreach ( $days as $day ) {
+		if ( $day['date'] >= $today ) {
+			$show = $day;
+			break;
+		}
+	}
+	$rooms = array();
+	foreach ( envelat_dossier_get( $id, 'spaces' ) as $space ) {
+		$term = get_term( $space, 'envelat_space' );
+		if ( $term instanceof WP_Term ) {
+			$rooms[] = $term->name;
+		}
+	}
+	$noon = "{$show['date']} 12:00";
+	return '<a class="card ' . ( $show['date'] === $today ? 'today' : 'later' ) . '" href="' . esc_url( envelat_day_url( $id ) ) . '"><span class="date"><span>' . esc_html( envelat_date( 'D', $noon ) ) . '</span><strong>' . esc_html( envelat_date( 'j', $noon ) ) . '</strong><span>' . esc_html( envelat_date( 'M', $noon ) ) . '</span><time>' . esc_html( $show['start'] ) . '</time></span><span class="what"><strong>' . esc_html( html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ) ) . '</strong>' . ( $rooms ? '<span>' . esc_html( implode( ', ', $rooms ) ) . '</span>' : '' ) . '</span></a>';
+}
+
 /** La pàgina sencera. $id 0: la llista d'actes. */
 function envelat_day_render( int $id ): string {
 	$user  = get_current_user_id();
 	$brand = envelat_brand();
 	$asset = static fn( string $file ) => esc_url( plugins_url( "assets/$file", ENVELAT_GESTIO_FILE ) . '?ver=' . filemtime( ENVELAT_GESTIO_DIR . "assets/$file" ) );
 	$body  = '';
-	if ( $id && envelat_day_can( $id, $user ) ) {
+	// phpcs:disable WordPress.Security.NonceVerification -- el formulari del perfil comprova el seu testimoni.
+	if ( ! $id && isset( $_GET['profile'] ) ) {
+		$saved = null;
+		if ( isset( $_POST['envelat_profile_nonce'] ) && wp_verify_nonce( sanitize_key( $_POST['envelat_profile_nonce'] ), 'envelat_profile' ) ) {
+			$saved = envelat_profile_save( (array) wp_unslash( $_POST ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- es neteja camp a camp.
+		}
+		$body = envelat_profile_page( null === $saved ? '' : ( $saved ?: __( 'Saved.', 'envelat-gestio' ) ), '' === $saved );
+	} elseif ( $id && envelat_day_can( $id, $user ) ) {
 		$body = envelat_day_event( $id );
 	} else {
+		// phpcs:enable
 		$body = '<h1>' . esc_html__( 'My events', 'envelat-gestio' ) . '</h1>';
 		$mine = envelat_day_list( $user );
 		if ( ! $mine ) {
 			$body .= '<p>' . esc_html__( 'You have no events in the coming month.', 'envelat-gestio' ) . '</p>';
 		}
-		$body .= '<ul class="plain">';
-		foreach ( $mine as $item ) {
-			$body .= '<li><a href="' . esc_url( envelat_day_url( $item ) ) . '"><strong>' . esc_html( html_entity_decode( get_the_title( $item ), ENT_QUOTES, 'UTF-8' ) ) . '</strong></a><br>' . esc_html( envelat_date( 'D j/n, H:i', envelat_dossier_get( $item, 'start' ) ) ) . '</li>';
-		}
-		$body .= '</ul>' . envelat_day_phones();
+		$body .= '<div class="cards">' . implode( '', array_map( 'envelat_day_card', $mine ) ) . '</div>' . envelat_day_phones();
 		$id    = 0;
 	}
+	$wide   = $id ? ' class="wide"' : '';
 	$config = array(
 		'user'    => $user,
 		'act'     => $id,
@@ -325,9 +445,9 @@ function envelat_day_render( int $id ): string {
 		'waiting' => __( 'Saved on the phone. It will be sent when there is coverage.', 'envelat-gestio' ),
 		'login'   => __( 'Your session has ended. Log in again to send what is waiting.', 'envelat-gestio' ),
 	);
-	return '<!doctype html><html ' . get_language_attributes() . '><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>' . esc_html( $brand['name'] ) . '</title><link rel="stylesheet" href="' . $asset( 'portal.css' ) . '"><link rel="stylesheet" href="' . $asset( 'day.css' ) . '"></head><body class="' . esc_attr( $brand['theme'] ) . '" style="--brand:' . esc_attr( $brand['color'] ) . ';--on-brand:' . esc_attr( $brand['on_color'] ) . '"><main>'
+	return '<!doctype html><html ' . get_language_attributes() . '><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>' . esc_html( $brand['name'] ) . '</title><link rel="stylesheet" href="' . $asset( 'portal.css' ) . '"><link rel="stylesheet" href="' . $asset( 'day.css' ) . '"></head><body class="' . esc_attr( $brand['theme'] ) . '" style="--brand:' . esc_attr( $brand['color'] ) . ';--on-brand:' . esc_attr( $brand['on_color'] ) . '"><main' . $wide . '>'
 		. envelat_brand_header( __( 'Event day', 'envelat-gestio' ) ) . '<p class="status" role="status"></p><div class="page">' . $body
-		. '<p><a class="logout" href="' . esc_url( wp_logout_url( envelat_day_url() ) ) . '">' . esc_html__( 'Log out', 'envelat-gestio' ) . '</a></p></div></main>'
+		. '<p><a class="profile-link" href="' . esc_url( envelat_profile_url() ) . '">' . esc_html__( 'My profile', 'envelat-gestio' ) . '</a> · <a class="logout" href="' . esc_url( wp_logout_url( envelat_day_url() ) ) . '">' . esc_html__( 'Log out', 'envelat-gestio' ) . '</a></p></div></main>'
 		. '<script type="application/json" id="envelat-day">' . wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP ) . '</script><script src="' . $asset( 'day.js' ) . '"></script></body></html>';
 }
 
