@@ -152,6 +152,9 @@ function envelat_dossier_save( int $id, array $input ): void {
 		}
 		$set( 'tasks', $tasks );
 	}
+	if ( isset( $input['telegram'] ) ) {
+		$set( 'telegram', $input['telegram'] ? '1' : '0' );
+	}
 	if ( isset( $input['origin'] ) ) {
 		$set( 'origin', 'community' === $input['origin'] ? 'community' : '' );
 	}

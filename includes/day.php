@@ -79,7 +79,8 @@ function envelat_day_apply( int $id, array $ops ): array {
 	if ( ! envelat_day_can( $id, $user ) ) {
 		return array();
 	}
-	$done = array();
+	$done   = array();
+	$report = array();
 	foreach ( array_slice( $ops, 0, 200 ) as $op ) {
 		$key = is_array( $op ) && is_string( $op['id'] ?? null ) && preg_match( '/^[A-Za-z0-9-]{8,40}$/', $op['id'] ) ? $op['id'] : '';
 		if ( ! $key ) {
@@ -126,8 +127,11 @@ function envelat_day_apply( int $id, array $ops ): array {
 			case 'step':
 				$step = (string) ( $op['step'] ?? '' );
 				if ( preg_match( '/^\d{4}-\d{2}-\d{2}-(setup|doors|start|end)$/', $step, $m ) && envelat_day_can_step( $id, $user, $m[1] ) ) {
-					$clean = array( 'step' => $step, 'on' => ! empty( $op['on'] ), 'time' => current_datetime()->format( 'H:i' ) );
+					$clean = array( 'step' => $step, 'on' => ! empty( $op['on'] ), 'time' => envelat_clean_hour( $op['time'] ?? '' ) ?: current_datetime()->format( 'H:i' ) );
 				}
+				break;
+			case 'arrive':
+				$clean = array( 'on' => ! empty( $op['on'] ), 'time' => envelat_clean_hour( $op['time'] ?? '' ) ?: current_datetime()->format( 'H:i' ), 'day' => current_datetime()->format( 'Y-m-d' ) );
 				break;
 			case 'signoff':
 				$ok   = ! empty( $op['ok'] );
@@ -148,9 +152,12 @@ function envelat_day_apply( int $id, array $ops ): array {
 		}
 		if ( $clean ) {
 			// Una fila per toc: dues persones comptant alhora no es trepitgen.
-			add_post_meta( $id, "envelat_d_op_$key", wp_slash( array( 'type' => $op['type'], 'user' => $user ) + $clean ), true );
+			if ( add_post_meta( $id, "envelat_d_op_$key", wp_slash( array( 'type' => $op['type'], 'user' => $user ) + $clean ), true ) ) {
+				$report[] = envelat_telegram_line( $id, array( 'type' => $op['type'] ) + $clean, $user );
+			}
 		}
 	}
+	envelat_telegram_report( $id, array_values( array_filter( $report ) ) );
 	return $done;
 }
 
@@ -163,6 +170,7 @@ function envelat_day_state( int $id ): array {
 	$public    = '';
 	$note      = '';
 	$signoff   = null;
+	$arrived   = array();
 	foreach ( get_post_meta( $id ) as $key => $values ) {
 		if ( ! str_starts_with( (string) $key, 'envelat_d_op_' ) ) {
 			continue;
@@ -178,6 +186,11 @@ function envelat_day_state( int $id ): array {
 			$steps[ $op['step'] ] = $op['on'] ? $op['time'] : '';
 		} elseif ( 'public' === $op['type'] ) {
 			$public = $op['value'];
+		} elseif ( 'arrive' === $op['type'] ) {
+			// Només compta per avui: cada dia de l'acte es torna a arribar.
+			if ( current_datetime()->format( 'Y-m-d' ) === $op['day'] ) {
+				$arrived[ $op['user'] ] = $op['on'] ? $op['time'] : '';
+			}
 		} elseif ( 'signoff' === $op['type'] ) {
 			$signoff = $op;
 		} elseif ( 'note' === $op['type'] ) {
@@ -192,6 +205,7 @@ function envelat_day_state( int $id ): array {
 		'public'    => $public,
 		'note'      => $note,
 		'signoff'   => $signoff,
+		'arrived'   => array_filter( $arrived ),
 	);
 }
 
@@ -347,6 +361,14 @@ function envelat_day_event( int $id ): string {
 	}
 	$out  = '<p><a href="' . esc_url( envelat_day_url() ) . '">&lsaquo; ' . esc_html__( 'All my events', 'envelat-gestio' ) . '</a></p><h1>' . esc_html( html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ) ) . '</h1>';
 	$out .= $rooms ? '<p class="rooms">' . esc_html( implode( ', ', $rooms ) ) . '</p>' : '';
+	$here = isset( $state['arrived'][ $user ] );
+	$out .= '<p><button type="button" class="btn" data-arrive aria-pressed="' . ( $here ? 'true' : 'false' ) . '">' . esc_html__( 'I’m here!', 'envelat-gestio' ) . '</button></p>';
+	$names = array();
+	foreach ( $state['arrived'] as $who => $time ) {
+		$data    = get_userdata( (int) $who );
+		$names[] = ( $data ? $data->display_name : '' ) . " $time";
+	}
+	$out .= '<p data-arrived>' . ( $names ? esc_html( __( 'Already here:', 'envelat-gestio' ) . ' ' . implode( ', ', $names ) ) : '' ) . '</p>';
 	$out .= '<div class="tabs"><button type="button" data-tab="day" aria-pressed="true">' . esc_html__( 'The day', 'envelat-gestio' ) . '</button><button type="button" data-tab="contacts" aria-pressed="false">' . esc_html__( 'Contacts', 'envelat-gestio' ) . '</button></div>';
 
 	$out .= '<div class="panel" data-panel="day"><div class="columns"><div>' . envelat_day_timeline( $id );
@@ -479,6 +501,7 @@ function envelat_day_render( int $id ): string {
 		'nonce'   => admin_url( 'admin-ajax.php?action=rest-nonce' ),
 		'worker'  => add_query_arg( 'envelat_day_sw', 1, home_url( '/' ) ),
 		'sent'    => __( 'Everything is saved.', 'envelat-gestio' ),
+		'arrivedYou'     => __( 'You are checked in', 'envelat-gestio' ),
 		'signoffOk'      => __( 'All correct', 'envelat-gestio' ),
 		/* translators: %s: què falta. */
 		'signoffMissing' => __( 'Closing, something missing: %s', 'envelat-gestio' ),

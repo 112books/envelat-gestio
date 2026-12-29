@@ -69,6 +69,9 @@ function envelat_dossier_box( WP_Post $post ): void {
 	}
 	echo '</fieldset>';
 
+	if ( envelat_telegram_token() && envelat_setting( 'telegram_chat' ) ) {
+		echo '<p><input type="hidden" name="envelat_d[telegram]" value="0"><label><input type="checkbox" name="envelat_d[telegram]" value="1"' . checked( envelat_telegram_on( $id ), true, false ) . '> ' . esc_html__( 'Report on Telegram what happens on the day', 'envelat-gestio' ) . '</label></p>';
+	}
 	echo '<h3>' . esc_html__( 'Decision', 'envelat-gestio' ) . '</h3>';
 	envelat_dossier_field( $id, 'pros', __( 'In favour', 'envelat-gestio' ), 'textarea' );
 	envelat_dossier_field( $id, 'cons', __( 'Against', 'envelat-gestio' ), 'textarea' );

@@ -39,6 +39,11 @@
     } else if (op.type === 'task') {
       var box = document.querySelector('[data-task="' + op.index + '"]');
       if (box) box.checked = op.on;
+    } else if (op.type === 'arrive') {
+      var here = document.querySelector('[data-arrive]');
+      if (here) here.setAttribute('aria-pressed', op.on ? 'true' : 'false');
+      var list = document.querySelector('[data-arrived]');
+      if (list && op.on && list.textContent.indexOf(C.arrivedYou) < 0) list.textContent += (list.textContent ? ' · ' : '') + C.arrivedYou + ' ' + op.time;
     } else if (op.type === 'signoff') {
       var status = document.querySelector('[data-signoff-status]');
       if (status) status.textContent = op.ok ? C.signoffOk : C.signoffMissing.replace('%s', op.text);
@@ -51,6 +56,7 @@
   }
   if (document.querySelector('[data-panel]')) show_tab('day');
   function push(op) {
+    if (!op.time) op.time = new Date().toTimeString().slice(0, 5);
     op.id = uid();
     var q = queue(); q.push({ act: C.act, op: op }); store(q);
     show(op);
@@ -101,6 +107,8 @@
     if (step && !step.disabled) push({ type: 'step', step: step.dataset.step, on: step.getAttribute('aria-pressed') !== 'true' });
     var pub = e.target.closest('[data-public]');
     if (pub) push({ type: 'public', value: pub.dataset.public });
+    var arrive = e.target.closest('[data-arrive]');
+    if (arrive) push({ type: 'arrive', on: arrive.getAttribute('aria-pressed') !== 'true' });
     var sign = e.target.closest('[data-signoff]');
     if (sign) {
       var missing = document.querySelector('[data-missing]');

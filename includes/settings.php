@@ -70,6 +70,7 @@ function envelat_gestio_apply_settings( array $settings, array $input ): array {
 	// Són caselles: si no arriben, és que estan desmarcades.
 	$settings['trust_words']        = ! empty( $input['trust_words'] );
 	$settings['delete_people_data'] = ! empty( $input['delete_people_data'] );
+	$settings = envelat_telegram_apply_settings( $settings, $input );
 	// Opció a part: en desinstal·lar l'agenda s'esborren les seves, i aquesta s'ha de conservar.
 	update_option( 'envelatgestio_delete', $settings['delete_people_data'] );
 	return $settings;
