@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 21:42+0100\n"
+"POT-Creation-Date: 2026-12-29 22:07+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -62,11 +62,11 @@ msgstr "Les teves dades"
 msgid "Programme calendar"
 msgstr "Calendari de programació"
 
-#: includes/calendar.php:76 includes/dossier-admin.php:170
+#: includes/calendar.php:76 includes/dossier-admin.php:193
 msgid "Previous month"
 msgstr "Mes anterior"
 
-#: includes/calendar.php:76 includes/dossier-admin.php:170
+#: includes/calendar.php:76 includes/dossier-admin.php:193
 msgid "Next month"
 msgstr "Mes següent"
 
@@ -74,7 +74,7 @@ msgstr "Mes següent"
 msgid "Rooms, whole year"
 msgstr "Sales, tot l’any"
 
-#: includes/calendar.php:101 includes/dossier-admin.php:190
+#: includes/calendar.php:101 includes/dossier-admin.php:213
 msgid "Overlaps"
 msgstr "Coincideix"
 
@@ -331,11 +331,11 @@ msgstr "Entitat o col·lectiu, si n’hi ha"
 msgid "Room you have in mind"
 msgstr "Espai d’interès"
 
-#: includes/contact.php:260 includes/dossier-admin.php:184
+#: includes/contact.php:260 includes/dossier-admin.php:207
 msgid "From"
 msgstr "Des de"
 
-#: includes/contact.php:260 includes/dossier-admin.php:184
+#: includes/contact.php:260 includes/dossier-admin.php:207
 msgid "To"
 msgstr "Fins a"
 
@@ -390,8 +390,8 @@ msgstr "Nova proposta"
 msgid "Proposals"
 msgstr "Propostes"
 
-#: includes/dashboard.php:14 includes/dossier-admin.php:168
-#: includes/dossier-admin.php:198 includes/dossier-admin.php:251
+#: includes/dashboard.php:14 includes/dossier-admin.php:191
+#: includes/dossier-admin.php:221 includes/dossier-admin.php:274
 msgid "Room occupancy"
 msgstr "Ocupació d’espais"
 
@@ -866,7 +866,8 @@ msgstr "Sales"
 msgid "Chairs"
 msgstr "Cadires"
 
-#: includes/documents.php:51 includes/organiser.php:207 includes/team.php:13
+#: includes/documents.php:51 includes/dossier-admin.php:132
+#: includes/organiser.php:207 includes/team.php:13
 msgid "Organiser"
 msgstr "Organitzador"
 
@@ -1069,7 +1070,7 @@ msgstr ""
 msgid "Create the starting documents"
 msgstr "Crea els documents de partida"
 
-#: includes/dossier-admin.php:41 includes/dossier-admin.php:132
+#: includes/dossier-admin.php:41 includes/dossier-admin.php:155
 msgid "To sort out"
 msgstr "Per resoldre"
 
@@ -1077,18 +1078,18 @@ msgstr "Per resoldre"
 msgid "Programmed by"
 msgstr "Qui ho programa"
 
-#: includes/dossier-admin.php:49 includes/dossier-admin.php:130
+#: includes/dossier-admin.php:49 includes/dossier-admin.php:153
 #: includes/programme.php:189
 msgid "Phase"
 msgstr "Fase"
 
-#: includes/dossier-admin.php:50 includes/dossier-admin.php:131
+#: includes/dossier-admin.php:50 includes/dossier-admin.php:154
 msgid "Responsible"
 msgstr "Responsable"
 
 #: includes/dossier-admin.php:52 includes/dossier-admin.php:113
-#: includes/dossier.php:14 includes/dossier.php:45 includes/dossier.php:47
-#: includes/promotion.php:253
+#: includes/dossier-admin.php:129 includes/dossier.php:14
+#: includes/dossier.php:45 includes/dossier.php:47 includes/promotion.php:253
 msgid "Proposal"
 msgstr "Proposta"
 
@@ -1170,40 +1171,59 @@ msgstr "Tasca %d"
 msgid "By"
 msgstr "Abans del"
 
-#: includes/dossier-admin.php:129
+#: includes/dossier-admin.php:130 includes/services.php:227
+#: includes/services.php:229 includes/services.php:302
+msgid "Budget"
+msgstr "Pressupost"
+
+#: includes/dossier-admin.php:131 includes/team.php:272
+msgid "Days and team"
+msgstr "Dies i equip"
+
+#: includes/dossier-admin.php:133 includes/dossier.php:18
+#: includes/promotion.php:219 includes/promotion.php:261
+#: includes/settings.php:115 includes/team.php:21
+msgid "Promotion"
+msgstr "Difusió"
+
+#: includes/dossier-admin.php:134
+msgid "Access and loading"
+msgstr "Accés i càrrega"
+
+#: includes/dossier-admin.php:152
 msgid "When"
 msgstr "Quan"
 
-#: includes/dossier-admin.php:169
+#: includes/dossier-admin.php:192
 msgid "See the whole year"
 msgstr "Mira tot l’any"
 
-#: includes/dossier-admin.php:173 includes/dossier-admin.php:248
+#: includes/dossier-admin.php:196 includes/dossier-admin.php:271
 msgid "No room set"
 msgstr "Sense sala"
 
-#: includes/dossier-admin.php:181
+#: includes/dossier-admin.php:204
 msgid "Free all month."
 msgstr "Lliure tot el mes."
 
-#: includes/dossier-admin.php:184 includes/promotion.php:192
+#: includes/dossier-admin.php:207 includes/promotion.php:192
 #: includes/promotion.php:253
 msgid "What"
 msgstr "Què"
 
-#: includes/dossier-admin.php:204 includes/dossier-admin.php:209
+#: includes/dossier-admin.php:227 includes/dossier-admin.php:232
 msgid "This is the whole venue: booking it books every room"
 msgstr "És tota la instal·lació: reservar-la reserva totes les sales"
 
-#: includes/dossier-admin.php:209
+#: includes/dossier-admin.php:232
 msgid "Whole venue"
 msgstr "Tota la instal·lació"
 
-#: includes/dossier-admin.php:252
+#: includes/dossier-admin.php:275
 msgid "Month by month"
 msgstr "Mes a mes"
 
-#: includes/dossier-admin.php:276
+#: includes/dossier-admin.php:299
 msgid ""
 "Solid: booked. Striped: asked for, not accepted yet. Blue: organisations, "
 "groups and residents. Each bar opens its file."
@@ -1222,11 +1242,6 @@ msgstr "Acceptat"
 #: includes/dossier.php:17
 msgid "Production"
 msgstr "Producció"
-
-#: includes/dossier.php:18 includes/promotion.php:219
-#: includes/promotion.php:261 includes/settings.php:115 includes/team.php:21
-msgid "Promotion"
-msgstr "Difusió"
 
 #: includes/dossier.php:20
 msgid "Evaluation"
@@ -2771,11 +2786,6 @@ msgstr "IVA %d%%"
 msgid "Total"
 msgstr "Total"
 
-#: includes/services.php:227 includes/services.php:229
-#: includes/services.php:302
-msgid "Budget"
-msgstr "Pressupost"
-
 #: includes/services.php:238
 msgid "Conditions"
 msgstr "Condicions"
@@ -3088,10 +3098,6 @@ msgstr "Membre de l’equip %d"
 #: includes/team.php:263
 msgid "Role"
 msgstr "Funció"
-
-#: includes/team.php:272
-msgid "Days and team"
-msgstr "Dies i equip"
 
 #: includes/telegram.php:73
 #, php-format

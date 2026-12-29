@@ -114,6 +114,29 @@ function envelat_dossier_boxes(): void {
 }
 add_action( 'add_meta_boxes', 'envelat_dossier_boxes' );
 
+/** Les caixes de la proposta, cadascuna en una pestanya. */
+function envelat_dossier_tabs(): void {
+	$screen = get_current_screen();
+	if ( ! $screen || 'post' !== $screen->base || 'envelat_dossier' !== $screen->post_type ) {
+		return;
+	}
+	wp_enqueue_style( 'envelat-tabs', plugins_url( 'assets/tabs.css', ENVELAT_GESTIO_FILE ), array(), (string) filemtime( ENVELAT_GESTIO_DIR . 'assets/tabs.css' ) );
+	wp_enqueue_script( 'envelat-tabs', plugins_url( 'assets/tabs.js', ENVELAT_GESTIO_FILE ), array(), (string) filemtime( ENVELAT_GESTIO_DIR . 'assets/tabs.js' ), true );
+	wp_localize_script(
+		'envelat-tabs',
+		'envelatTabs',
+		array(
+			'envelat-dossier'   => __( 'Proposal', 'envelat-gestio' ),
+			'envelat-budget'    => __( 'Budget', 'envelat-gestio' ),
+			'envelat-team'      => __( 'Days and team', 'envelat-gestio' ),
+			'envelat-organiser' => __( 'Organiser', 'envelat-gestio' ),
+			'envelat-promotion' => __( 'Promotion', 'envelat-gestio' ),
+			'envelat-load'      => __( 'Access and loading', 'envelat-gestio' ),
+		)
+	);
+}
+add_action( 'admin_enqueue_scripts', 'envelat_dossier_tabs' );
+
 function envelat_dossier_save_post( int $post_id ): void {
 	if ( ! isset( $_POST['envelat_dossier_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['envelat_dossier_nonce'] ), 'envelat_dossier' ) || wp_is_post_revision( $post_id ) ) {
 		return;
