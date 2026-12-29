@@ -13,6 +13,8 @@ function envelat_gestio_screen_texts( array $texts ): array {
 		'envelat_person'       => $person,
 		'edit-envelat_dossier' => $file,
 		'envelat_dossier'      => $file,
+		'edit-envelat_service' => __( 'What the organisation can offer to whoever organises an event: services and material, with price, conditions and, for material, how many units there are.', 'envelat-gestio' ),
+		'envelat_service'      => __( 'A service or a piece of material of the catalogue. Its price is copied into each budget when you add it.', 'envelat-gestio' ),
 		'envelat-occupancy'    => __( 'Which room is taken and when, month by month, counting setting up and taking down. Check it before saying yes to a proposal.', 'envelat-gestio' ),
 		'envelat-team'         => __( 'The people who look after the event day. Each gets access to the phone screen with the timetable, contacts, counters and incidents.', 'envelat-gestio' ),
 		'envelat-import-nau'   => __( 'Copies the files of the previous management tool into event files. The originals are not changed.', 'envelat-gestio' ),

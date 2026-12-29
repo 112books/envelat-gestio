@@ -62,7 +62,7 @@ add_action( 'init', 'envelat_register_dossiers' );
 /** Valor d'un camp; les llistes sempre són llistes. */
 function envelat_dossier_get( int $id, string $key ): mixed {
 	$value = get_post_meta( $id, "envelat_d_$key", true );
-	if ( 'spaces' === $key || 'tasks' === $key ) {
+	if ( 'spaces' === $key || 'tasks' === $key || 'budget' === $key ) {
 		return is_array( $value ) ? $value : array();
 	}
 	if ( 'phase' === $key ) {
@@ -107,6 +107,17 @@ function envelat_dossier_save( int $id, array $input ): void {
 	}
 	if ( isset( $input['spaces'] ) ) {
 		$set( 'spaces', array_values( array_filter( array_map( 'absint', (array) $input['spaces'] ), static fn( $term ) => $term && term_exists( $term, 'envelat_space' ) ) ) );
+	}
+	if ( isset( $input['budget'] ) ) {
+		$set( 'budget', envelat_budget_clean( (array) $input['budget'] ) );
+	}
+	if ( isset( $input['vat'] ) ) {
+		$rate = min( 50, max( 0, (int) $input['vat'] ) );
+		$set( 'vat', $rate ? (string) $rate : '' );
+	}
+	if ( isset( $input['deposit'] ) ) {
+		$cents = envelat_cents( $input['deposit'] );
+		$set( 'deposit', $cents ? (string) $cents : '' );
 	}
 	if ( isset( $input['tasks'] ) ) {
 		$tasks = array();
@@ -262,6 +273,7 @@ function envelat_dossier_missing( int $id ): array {
 	} elseif ( ! $approved ) {
 		$out[] = $day < $today ? __( 'The date has passed without a decision', 'envelat-gestio' ) : __( 'Waiting for a decision', 'envelat-gestio' );
 	}
+	$out  = array_merge( $out, envelat_material_clashes( $id ) );
 	$late = count( array_filter( envelat_dossier_get( $id, 'tasks' ), static fn( $task ) => ! $task['done'] && $task['due'] && $task['due'] < $today ) );
 	if ( $late ) {
 		/* translators: %d: nombre de tasques. */

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat-gestio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 09:14+0100\n"
+"POT-Creation-Date: 2026-12-29 10:44+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -174,7 +174,7 @@ msgstr ""
 msgid "Call %s"
 msgstr ""
 
-#: includes/day.php:189 includes/day.php:280
+#: includes/day.php:189 includes/day.php:289
 msgid "Call"
 msgstr ""
 
@@ -219,102 +219,106 @@ msgstr ""
 msgid "Email"
 msgstr ""
 
-#: includes/day.php:245 includes/dossier-admin.php:81
+#: includes/day.php:246
+msgid "Providers"
+msgstr ""
+
+#: includes/day.php:254 includes/dossier-admin.php:81
 msgid "Tasks"
 msgstr ""
 
-#: includes/day.php:252
+#: includes/day.php:261
 msgid "Opening and closing"
 msgstr ""
 
-#: includes/day.php:257
+#: includes/day.php:266
 msgid "Counters"
 msgstr ""
 
-#: includes/day.php:260
+#: includes/day.php:269
 msgid "Estimated age of the public"
 msgstr ""
 
-#: includes/day.php:263
+#: includes/day.php:272
 msgid "Subtract 1:"
 msgstr ""
 
-#: includes/day.php:263
+#: includes/day.php:272
 msgid "Add 1:"
 msgstr ""
 
-#: includes/day.php:263
+#: includes/day.php:272
 msgid "Add 5:"
 msgstr ""
 
-#: includes/day.php:266
+#: includes/day.php:275
 msgid "Incidents"
 msgstr ""
 
-#: includes/day.php:267 includes/people-admin.php:110 includes/people.php:131
+#: includes/day.php:276 includes/people-admin.php:110 includes/people.php:131
 msgid "Kind"
 msgstr ""
 
-#: includes/day.php:271
+#: includes/day.php:280
 msgid "What has happened (no names of the people affected)"
 msgstr ""
 
-#: includes/day.php:271
+#: includes/day.php:280
 msgid "How it was solved"
 msgstr ""
 
-#: includes/day.php:271
+#: includes/day.php:280
 msgid "Note the incident"
 msgstr ""
 
-#: includes/day.php:280
+#: includes/day.php:289
 msgid "Emergencies"
 msgstr ""
 
-#: includes/day.php:296
+#: includes/day.php:305
 msgid "My events"
 msgstr ""
 
-#: includes/day.php:299
+#: includes/day.php:308
 msgid "You have no events in the coming month."
 msgstr ""
 
-#: includes/day.php:314
+#: includes/day.php:323
 msgid "Everything is saved."
 msgstr ""
 
-#: includes/day.php:315
+#: includes/day.php:324
 msgid ""
 "There are notes not sent yet. They stay on this phone until you log in "
 "again. Log out anyway?"
 msgstr ""
 
-#: includes/day.php:316
+#: includes/day.php:325
 msgid "Saved on the phone. It will be sent when there is coverage."
 msgstr ""
 
-#: includes/day.php:317
+#: includes/day.php:326
 msgid "Your session has ended. Log in again to send what is waiting."
 msgstr ""
 
-#: includes/day.php:320 includes/day.php:399 includes/dossier.php:18
+#: includes/day.php:329 includes/day.php:408 includes/dossier.php:18
 #: includes/invite.php:97 includes/settings.php:82
 msgid "Event day"
 msgstr ""
 
-#: includes/day.php:321
+#: includes/day.php:330
 msgid "Log out"
 msgstr ""
 
-#: includes/day.php:382
+#: includes/day.php:391
 msgid "Phone for event days"
 msgstr ""
 
-#: includes/day.php:382
+#: includes/day.php:391
 msgid "Shown to the team on the event day screen."
 msgstr ""
 
-#: includes/day.php:399
+#: includes/day.php:408
 msgid "Open the phone screen"
 msgstr ""
 
@@ -444,7 +448,7 @@ msgstr ""
 msgid "Under discussion"
 msgstr ""
 
-#: includes/dossier.php:15 includes/help.php:50
+#: includes/dossier.php:15 includes/help.php:52
 msgid "Accepted"
 msgstr ""
 
@@ -480,54 +484,54 @@ msgstr ""
 msgid "No event files yet."
 msgstr ""
 
-#: includes/dossier.php:239
+#: includes/dossier.php:250
 msgid "Postponed: it needs a new date"
 msgstr ""
 
-#: includes/dossier.php:253
+#: includes/dossier.php:264
 #, php-format
 msgid "%1$s is also taken by \"%2$s\""
 msgstr ""
 
-#: includes/dossier.php:258
+#: includes/dossier.php:269
 #, php-format
 msgid "The provisional booking expired on %s"
 msgstr ""
 
-#: includes/dossier.php:258
+#: includes/dossier.php:269
 #, php-format
 msgid "The provisional booking expires on %s"
 msgstr ""
 
-#: includes/dossier.php:261
+#: includes/dossier.php:272
 msgid "No date"
 msgstr ""
 
-#: includes/dossier.php:263
+#: includes/dossier.php:274
 msgid "The date has passed without a decision"
 msgstr ""
 
-#: includes/dossier.php:263
+#: includes/dossier.php:274
 msgid "Waiting for a decision"
 msgstr ""
 
-#: includes/dossier.php:268
+#: includes/dossier.php:280
 #, php-format
 msgid "%d task overdue"
 msgid_plural "%d tasks overdue"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/dossier.php:271
+#: includes/dossier.php:283
 msgid "No room assigned"
 msgstr ""
 
-#: includes/dossier.php:278
+#: includes/dossier.php:290
 #, php-format
 msgid "%1$d expected for a capacity of %2$d"
 msgstr ""
 
-#: includes/dossier.php:283
+#: includes/dossier.php:295
 msgid "Nobody responsible"
 msgstr ""
 
@@ -547,69 +551,81 @@ msgstr ""
 
 #: includes/help.php:16
 msgid ""
+"What the organisation can offer to whoever organises an event: services and "
+"material, with price, conditions and, for material, how many units there are."
+msgstr ""
+
+#: includes/help.php:17
+msgid ""
+"A service or a piece of material of the catalogue. Its price is copied into "
+"each budget when you add it."
+msgstr ""
+
+#: includes/help.php:18
+msgid ""
 "Which room is taken and when, month by month, counting setting up and taking "
 "down. Check it before saying yes to a proposal."
 msgstr ""
 
-#: includes/help.php:17
+#: includes/help.php:19
 msgid ""
 "The people who look after the event day. Each gets access to the phone "
 "screen with the timetable, contacts, counters and incidents."
 msgstr ""
 
-#: includes/help.php:18
+#: includes/help.php:20
 msgid ""
 "Copies the files of the previous management tool into event files. The "
 "originals are not changed."
 msgstr ""
 
-#: includes/help.php:31
+#: includes/help.php:33
 #, php-format
 msgid "Accepted on %s"
 msgstr ""
 
-#: includes/help.php:35
+#: includes/help.php:37
 #, php-format
 msgid "Consent withdrawn on %s"
 msgstr ""
 
-#: includes/help.php:38
+#: includes/help.php:40
 #, php-format
 msgid "Must accept again (texts or conditions have changed since %s)"
 msgstr ""
 
-#: includes/help.php:38
+#: includes/help.php:40
 msgid "Not accepted yet"
 msgstr ""
 
-#: includes/help.php:45
+#: includes/help.php:47
 msgid ""
 "To ask for it, save the person with an email address and use \"Email the "
 "link\" in the list: they review their data and accept from their own phone "
 "or computer."
 msgstr ""
 
-#: includes/help.php:50
+#: includes/help.php:52
 msgid "Consent withdrawn"
 msgstr ""
 
-#: includes/help.php:51
+#: includes/help.php:53
 msgid "confirmed with an email code"
 msgstr ""
 
-#: includes/help.php:51
+#: includes/help.php:53
 msgid "without an email code"
 msgstr ""
 
-#: includes/help.php:52
+#: includes/help.php:54
 msgid "contact about future projects: yes"
 msgstr ""
 
-#: includes/help.php:52
+#: includes/help.php:54
 msgid "contact about future projects: no"
 msgstr ""
 
-#: includes/help.php:59 includes/people-admin.php:111
+#: includes/help.php:61 includes/people-admin.php:111
 msgid "Data protection (GDPR)"
 msgstr ""
 
@@ -629,7 +645,7 @@ msgid "Import (up to 100 at a time)"
 msgstr ""
 
 #: includes/import-nau.php:102 includes/invite.php:108 includes/invite.php:197
-#: includes/people-admin.php:174
+#: includes/people-admin.php:174 includes/services.php:270
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -1142,6 +1158,202 @@ msgid ""
 "are shown to the other members on the event day screen. That screen keeps a "
 "copy on each team phone so it works without coverage; logging out removes "
 "it. Incident notes must not name the people affected."
+msgstr ""
+
+#: includes/services.php:13 includes/services.php:17
+msgid "Services and material"
+msgstr ""
+
+#: includes/services.php:14 includes/services.php:16 includes/services.php:248
+msgid "Service"
+msgstr ""
+
+#: includes/services.php:15
+msgid "Add a service or material"
+msgstr ""
+
+#: includes/services.php:18
+msgid "Nothing in the catalogue yet."
+msgstr ""
+
+#: includes/services.php:33
+msgid "per event"
+msgstr ""
+
+#: includes/services.php:34
+msgid "per hour"
+msgstr ""
+
+#: includes/services.php:35
+msgid "per day"
+msgstr ""
+
+#: includes/services.php:36
+msgid "per unit"
+msgstr ""
+
+#: includes/services.php:94
+msgid "Extra heating or cooling"
+msgstr ""
+
+#: includes/services.php:94
+msgid "Cleaning"
+msgstr ""
+
+#: includes/services.php:94
+msgid "Sound technician"
+msgstr ""
+
+#: includes/services.php:94
+msgid "Extra lighting"
+msgstr ""
+
+#: includes/services.php:94
+msgid "Projector and screen"
+msgstr ""
+
+#: includes/services.php:94
+msgid "Security and access control"
+msgstr ""
+
+#: includes/services.php:94
+msgid "Catering"
+msgstr ""
+
+#: includes/services.php:94
+msgid "Bar service"
+msgstr ""
+
+#: includes/services.php:94
+msgid "Photography"
+msgstr ""
+
+#: includes/services.php:94
+msgid "Video"
+msgstr ""
+
+#: includes/services.php:94
+msgid "Graphic design"
+msgstr ""
+
+#: includes/services.php:94
+msgid "Leaflet and poster distribution"
+msgstr ""
+
+#: includes/services.php:196
+#, php-format
+msgid "%1$s: %2$s asked for at the same time and there are %3$d"
+msgstr ""
+
+#: includes/services.php:207 includes/services.php:209
+#: includes/services.php:294
+msgid "Budget"
+msgstr ""
+
+#: includes/services.php:210 includes/services.php:249
+msgid "Concept"
+msgstr ""
+
+#: includes/services.php:210 includes/services.php:250
+msgid "Quantity"
+msgstr ""
+
+#: includes/services.php:210 includes/services.php:251
+#: includes/services.php:281
+msgid "Price"
+msgstr ""
+
+#: includes/services.php:210
+msgid "Amount"
+msgstr ""
+
+#: includes/services.php:212 includes/services.php:254
+msgid "Included"
+msgstr ""
+
+#: includes/services.php:217
+msgid "Subtotal"
+msgstr ""
+
+#: includes/services.php:217
+#, php-format
+msgid "VAT %d%%"
+msgstr ""
+
+#: includes/services.php:219
+msgid "Total"
+msgstr ""
+
+#: includes/services.php:221 includes/services.php:259
+msgid "Deposit"
+msgstr ""
+
+#: includes/services.php:230
+msgid "Conditions"
+msgstr ""
+
+#: includes/services.php:231
+msgid "Print or save as PDF"
+msgstr ""
+
+#: includes/services.php:242
+msgid ""
+"Choose from the catalogue or write a line by hand. Leave the price empty to "
+"take the one in the catalogue. Included lines are listed but not added up."
+msgstr ""
+
+#: includes/services.php:247
+#, php-format
+msgid "Budget line %d"
+msgstr ""
+
+#: includes/services.php:256
+msgid "Provider"
+msgstr ""
+
+#: includes/services.php:259
+msgid "VAT % to add (0 if prices already include it)"
+msgstr ""
+
+#: includes/services.php:263
+#, php-format
+msgid "Total: %s €"
+msgstr ""
+
+#: includes/services.php:263
+msgid "Version to send (print or PDF)"
+msgstr ""
+
+#: includes/services.php:282
+msgid "Unit"
+msgstr ""
+
+#: includes/services.php:283
+msgid "Usual provider"
+msgstr ""
+
+#: includes/services.php:285
+msgid "Included in the use of the space (not charged apart)"
+msgstr ""
+
+#: includes/services.php:285
+msgid "Given by someone outside the organisation"
+msgstr ""
+
+#: includes/services.php:288
+msgid "Units you have (only for material: warns when two events ask for more)"
+msgstr ""
+
+#: includes/services.php:289
+msgid "Conditions or technical details (shown on the budget)"
+msgstr ""
+
+#: includes/services.php:293
+msgid "Price and conditions"
+msgstr ""
+
+#: includes/services.php:310
+msgid "Add the usual services"
 msgstr ""
 
 #: includes/settings.php:72

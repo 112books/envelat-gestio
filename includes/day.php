@@ -241,6 +241,15 @@ function envelat_day_event( int $id ): string {
 		}
 	}
 
+	$providers = envelat_dossier_providers( $id );
+	if ( $providers ) {
+		$out .= '<h3>' . esc_html__( 'Providers', 'envelat-gestio' ) . '</h3>';
+		foreach ( $providers as $provider ) {
+			$data = envelat_person( $provider );
+			$out .= '<div class="who"><span>' . esc_html( html_entity_decode( $data['name'], ENT_QUOTES, 'UTF-8' ) ) . '</span><span>' . envelat_call_buttons( $data['phone'], $data['name'] ) . '</span></div>';
+		}
+	}
+
 	if ( $tasks ) {
 		$out .= '<h2>' . esc_html__( 'Tasks', 'envelat-gestio' ) . '</h2>';
 		foreach ( $tasks as $i => $task ) {
