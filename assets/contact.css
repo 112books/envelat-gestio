@@ -1,7 +1,9 @@
 /* Hereta la lletra i els colors del tema; només ordena i marca el que cal. */
 .envelat-contact{max-width:40em}
+/* Dins d'una columna del tema, l'ample el marca la columna. */
+.wp-block-column .envelat-contact{max-width:none}
 .envelat-contact label{display:block;margin:0 0 16px;font-weight:600}
-.envelat-contact input:not([type=radio]):not([type=checkbox]),.envelat-contact select,.envelat-contact textarea{display:block;box-sizing:border-box;width:100%;max-width:30em;min-height:38px;margin-top:4px;padding:4px 8px;font:inherit;font-weight:400;border:1px solid #6b6b6b;background:#fff;color:#111}
+.envelat-contact input:not([type=radio]):not([type=checkbox]),.envelat-contact select,.envelat-contact textarea{display:block;box-sizing:border-box;width:100%;min-height:38px;margin-top:4px;padding:4px 8px;font:inherit;font-weight:400;border:1px solid #6b6b6b;background:#fff;color:#111}
 .envelat-contact textarea{height:7em}
 /* La llegenda flota perquè el marge de sota es respecti a tots els navegadors. */
 .envelat-contact fieldset{border:0;padding:0;margin:0 0 24px}.envelat-contact legend{float:left;width:100%;font-size:1.3em;font-weight:700;margin:0 0 16px;padding:0}.envelat-contact legend+*{clear:both}
