@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 18:00+0100\n"
+"POT-Creation-Date: 2026-12-29 20:02+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -228,19 +228,19 @@ msgstr "Trieu una data futura."
 msgid "Activities must end by %s."
 msgstr "Les activitats han d’acabar com a màxim a les %s."
 
-#: includes/contact.php:122 includes/contact.php:265 includes/invite.php:178
+#: includes/contact.php:122 includes/contact.php:269 includes/invite.php:178
 #: includes/invite.php:189 includes/people-admin.php:109
 #: includes/portal.php:213 includes/profile.php:92 includes/team.php:265
 msgid "Name"
 msgstr "Nom"
 
-#: includes/contact.php:123 includes/contact.php:265 includes/invite.php:178
+#: includes/contact.php:123 includes/contact.php:269 includes/invite.php:178
 #: includes/invite.php:189 includes/people.php:123 includes/portal.php:214
 #: includes/profile.php:97
 msgid "Email"
 msgstr "Correu"
 
-#: includes/contact.php:124 includes/contact.php:265 includes/invite.php:178
+#: includes/contact.php:124 includes/contact.php:269 includes/invite.php:178
 #: includes/invite.php:189 includes/people.php:124 includes/portal.php:215
 #: includes/profile.php:94 includes/team.php:266
 msgid "Phone"
@@ -344,20 +344,24 @@ msgid "Everything must end by %1$s. Please ask at least %2$d days ahead."
 msgstr ""
 "Tot ha d’acabar com a màxim a les %1$s. Demaneu-ho almenys %2$d dies abans."
 
-#: includes/contact.php:263
+#: includes/contact.php:265
 #, php-format
-msgid "If it is urgent, call %s."
-msgstr "Si és urgent, truqueu al %s."
+msgid "If it is urgent, %s."
+msgstr "Si és urgent, %s."
 
-#: includes/contact.php:263
+#: includes/contact.php:265
+msgid "call us"
+msgstr "truqueu-nos"
+
+#: includes/contact.php:266
 msgid "If it is urgent, call us."
 msgstr "Si és urgent, truqueu-nos."
 
-#: includes/contact.php:266
+#: includes/contact.php:270
 msgid "Message"
 msgstr "Missatge"
 
-#: includes/contact.php:268
+#: includes/contact.php:272
 msgid ""
 "I agree that my data is used to answer me and, if I propose an activity, to "
 "manage it."
@@ -365,13 +369,17 @@ msgstr ""
 "Accepto que les meves dades s’usin per respondre’m i, si proposo una "
 "activitat, per gestionar-la."
 
-#: includes/contact.php:268
+#: includes/contact.php:272
 msgid "Privacy"
 msgstr "Privacitat"
 
-#: includes/contact.php:269
+#: includes/contact.php:273
 msgid "Send"
 msgstr "Envia"
+
+#: includes/contact.php:284
+msgid "(switch on JavaScript to see it)"
+msgstr "(activeu el JavaScript per veure-ho)"
 
 #: includes/dashboard.php:12 includes/dossier.php:46 includes/programme.php:32
 msgid "New proposal"
@@ -3100,7 +3108,10 @@ msgid ""
 "Optional. The team follows big events in Telegram: who has arrived, steps "
 "done, incidents and the closing. Automatic follow-up only works with "
 "Telegram, not with WhatsApp."
-msgstr "Opcional. L’equip segueix els actes grans per Telegram: qui ha arribat, els passos fets, les incidències i el tancament. El seguiment automàtic només funciona amb Telegram, no amb WhatsApp."
+msgstr ""
+"Opcional. L’equip segueix els actes grans per Telegram: qui ha arribat, els "
+"passos fets, les incidències i el tancament. El seguiment automàtic només "
+"funciona amb Telegram, no amb WhatsApp."
 
 #: includes/telegram.php:100
 msgid "Create a bot with @BotFather and copy its token."
@@ -3136,15 +3147,21 @@ msgstr "Identificador del grup"
 
 #: includes/telegram.php:106
 msgid "Group not found yet: write any message in it and save again."
-msgstr "Encara no s’ha trobat el grup: escriviu-hi un missatge qualsevol i torneu a desar."
+msgstr ""
+"Encara no s’ha trobat el grup: escriviu-hi un missatge qualsevol i torneu a "
+"desar."
 
 #: includes/telegram.php:107
 msgid ""
 "Report events expecting at least this many people (0: only the ones ticked)"
-msgstr "Informa dels actes on s’esperen com a mínim aquestes persones (0: només els marcats)"
+msgstr ""
+"Informa dels actes on s’esperen com a mínim aquestes persones (0: només els "
+"marcats)"
 
 #: includes/telegram.php:108
 msgid ""
 "Team names are sent to Telegram: tell the team in your data protection text. "
 "Joining the group is voluntary."
-msgstr "Els noms de l’equip s’envien a Telegram: digueu-ho al text de protecció de dades. Entrar al grup és voluntari."
+msgstr ""
+"Els noms de l’equip s’envien a Telegram: digueu-ho al text de protecció de "
+"dades. Entrar al grup és voluntari."

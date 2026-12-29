@@ -92,6 +92,17 @@ class ContactTest extends Envelat_TestCase {
 		$this->assertFalse( envelat_contact_handle( $this->input( array( 'kind' => 'info' ) ) )['ok'] );
 	}
 
+	public function test_phone_and_email_are_not_written_for_robots(): void {
+		update_option( 'envelat_settings', array( 'contact_phone' => '+34 933 408 350' ) );
+		$html = do_shortcode( '[envelat_contact] [envelat_protected email="info@example.org"] [envelat_protected tel="+34 600 111 222"]' );
+		foreach ( array( '933', '408 350', 'info@', 'example.org', '600 111', 'tel:', 'mailto:' ) as $secret ) {
+			$this->assertStringNotContainsString( $secret, $html, $secret );
+		}
+		$this->assertStringContainsString( '>call us</a>', $html );
+		$this->assertSame( 3, substr_count( $html, 'data-p="' ) );
+		$this->assertStringContainsString( base64_encode( strrev( 'info@example.org' ) ), $html );
+	}
+
 	public function test_the_form_offers_the_four_ways_and_the_rooms(): void {
 		wp_insert_term( 'Sala nova', 'envelat_space' );
 		$form = do_shortcode( '[envelat_contact]' );

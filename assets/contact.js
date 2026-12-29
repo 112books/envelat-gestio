@@ -1,5 +1,11 @@
 /* Ensenya només els camps del que s'ha triat i atura les festes privades abans d'enviar. */
 (function () {
+  // Telèfons i correus: arriben capgirats i codificats, i aquí es tornen enllaços.
+  document.querySelectorAll('a.envelat-protected').forEach(function (a) {
+    var value = atob(a.dataset.p).split('').reverse().join('');
+    a.href = a.dataset.kind === 'mail' ? 'mailto:' + value : 'tel:' + value.replace(/[^+\d]/g, '');
+    if (!a.dataset.label) a.textContent = value;
+  });
   document.querySelectorAll('.envelat-contact form').forEach(function (form) {
     var update = function () {
       var kind = (form.querySelector('input[type="radio"]:checked') || {}).value || 'info';

@@ -260,7 +260,11 @@ function envelat_contact_form(): string {
 		. '<div class="row">' . $field( 'date', 'date', __( 'Date', 'envelat-gestio' ), 'min="' . esc_attr( current_datetime()->modify( '+1 day' )->format( 'Y-m-d' ) ) . '" data-min-days="' . (int) $rules['min_days'] . '"' ) . $field( 'time', 'from', __( 'From', 'envelat-gestio' ) ) . $field( 'time', 'to', __( 'To', 'envelat-gestio' ), 'max="' . esc_attr( $rules['max_end'] ) . '"' ) . $field( 'number', 'attendees', __( 'Expected attendees', 'envelat-gestio' ), 'min="1"' ) . '</div>'
 		/* translators: 1: hora, 2: dies. */
 		. '<p class="hint">' . esc_html( sprintf( __( 'Everything must end by %1$s. Please ask at least %2$d days ahead.', 'envelat-gestio' ), $rules['max_end'], $rules['min_days'] ) ) . '</p></div>';
-	$out .= '<div data-for="incident"><p class="note">' . esc_html( $brand['phone'] ? sprintf( /* translators: %s: telèfon. */ __( 'If it is urgent, call %s.', 'envelat-gestio' ), $brand['phone'] ) : __( 'If it is urgent, call us.', 'envelat-gestio' ) ) . '</p></div>';
+	$urgent = $brand['phone']
+		/* translators: %s: enllaç «truqueu-nos». */
+		? sprintf( esc_html__( 'If it is urgent, %s.', 'envelat-gestio' ), envelat_protected_link( 'tel', $brand['phone'], __( 'call us', 'envelat-gestio' ) ) )
+		: esc_html__( 'If it is urgent, call us.', 'envelat-gestio' );
+	$out .= '<div data-for="incident"><p class="note">' . $urgent . '</p></div>';
 
 	$out .= $field( 'text', 'name', __( 'Name', 'envelat-gestio' ), 'required autocomplete="name"' ) . $field( 'email', 'email', __( 'Email', 'envelat-gestio' ), 'required autocomplete="email"' ) . $field( 'tel', 'phone', __( 'Phone', 'envelat-gestio' ), 'autocomplete="tel"' );
 	$out .= '<label>' . esc_html__( 'Message', 'envelat-gestio' ) . '<textarea name="envelat_c[message]" rows="5" required>' . esc_textarea( (string) ( $old['message'] ?? '' ) ) . '</textarea></label>';
@@ -269,3 +273,22 @@ function envelat_contact_form(): string {
 	return $out . '<button type="submit">' . esc_html__( 'Send', 'envelat-gestio' ) . '</button></form></div>';
 }
 add_shortcode( 'envelat_contact', 'envelat_contact_form' );
+
+/**
+ * Un telèfon o un correu que no queda escrit a la pàgina: el munta el navegador. Els robots que recullen
+ * adreces i els cercadors no el troben.
+ */
+function envelat_protected_link( string $kind, string $value, string $label = '' ): string {
+	wp_enqueue_script( 'envelat-contact', plugins_url( 'assets/contact.js', ENVELAT_GESTIO_FILE ), array(), (string) filemtime( ENVELAT_GESTIO_DIR . 'assets/contact.js' ), true );
+	return '<a class="envelat-protected" data-kind="' . esc_attr( $kind ) . '" data-p="' . esc_attr( base64_encode( strrev( $value ) ) ) . '"' . ( $label ? ' data-label="1"' : '' ) . '>'
+		. esc_html( $label ?: __( '(switch on JavaScript to see it)', 'envelat-gestio' ) ) . '</a>';
+}
+
+/** [envelat_protected email="..."] o [envelat_protected tel="..." text="..."] */
+function envelat_protected_shortcode( $atts ): string {
+	$atts = shortcode_atts( array( 'tel' => '', 'email' => '', 'text' => '' ), $atts );
+	$kind = $atts['email'] ? 'mail' : 'tel';
+	$value = (string) ( $atts['email'] ?: $atts['tel'] );
+	return $value ? envelat_protected_link( $kind, $value, (string) $atts['text'] ) : '';
+}
+add_shortcode( 'envelat_protected', 'envelat_protected_shortcode' );

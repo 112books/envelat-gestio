@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat-gestio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 18:00+0100\n"
+"POT-Creation-Date: 2026-12-29 20:02+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -213,19 +213,19 @@ msgstr ""
 msgid "Activities must end by %s."
 msgstr ""
 
-#: includes/contact.php:122 includes/contact.php:265 includes/invite.php:178
+#: includes/contact.php:122 includes/contact.php:269 includes/invite.php:178
 #: includes/invite.php:189 includes/people-admin.php:109
 #: includes/portal.php:213 includes/profile.php:92 includes/team.php:265
 msgid "Name"
 msgstr ""
 
-#: includes/contact.php:123 includes/contact.php:265 includes/invite.php:178
+#: includes/contact.php:123 includes/contact.php:269 includes/invite.php:178
 #: includes/invite.php:189 includes/people.php:123 includes/portal.php:214
 #: includes/profile.php:97
 msgid "Email"
 msgstr ""
 
-#: includes/contact.php:124 includes/contact.php:265 includes/invite.php:178
+#: includes/contact.php:124 includes/contact.php:269 includes/invite.php:178
 #: includes/invite.php:189 includes/people.php:124 includes/portal.php:215
 #: includes/profile.php:94 includes/team.php:266
 msgid "Phone"
@@ -328,31 +328,39 @@ msgstr ""
 msgid "Everything must end by %1$s. Please ask at least %2$d days ahead."
 msgstr ""
 
-#: includes/contact.php:263
+#: includes/contact.php:265
 #, php-format
-msgid "If it is urgent, call %s."
+msgid "If it is urgent, %s."
 msgstr ""
 
-#: includes/contact.php:263
-msgid "If it is urgent, call us."
+#: includes/contact.php:265
+msgid "call us"
 msgstr ""
 
 #: includes/contact.php:266
+msgid "If it is urgent, call us."
+msgstr ""
+
+#: includes/contact.php:270
 msgid "Message"
 msgstr ""
 
-#: includes/contact.php:268
+#: includes/contact.php:272
 msgid ""
 "I agree that my data is used to answer me and, if I propose an activity, to "
 "manage it."
 msgstr ""
 
-#: includes/contact.php:268
+#: includes/contact.php:272
 msgid "Privacy"
 msgstr ""
 
-#: includes/contact.php:269
+#: includes/contact.php:273
 msgid "Send"
+msgstr ""
+
+#: includes/contact.php:284
+msgid "(switch on JavaScript to see it)"
 msgstr ""
 
 #: includes/dashboard.php:12 includes/dossier.php:46 includes/programme.php:32
