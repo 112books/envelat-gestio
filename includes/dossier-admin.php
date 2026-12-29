@@ -144,9 +144,13 @@ function envelat_occupancy_page(): void {
 	$url = static fn( string $m ) => admin_url( 'admin.php?page=envelat-occupancy&month=' . $m );
 	echo '<div class="wrap"><h1>' . esc_html__( 'Room occupancy', 'envelat-gestio' ) . '</h1>';
 	echo '<p><a class="button" href="' . esc_url( $url( $first->modify( '-1 month' )->format( 'Y-m' ) ) ) . '">&lsaquo; ' . esc_html__( 'Previous month', 'envelat-gestio' ) . '</a> <strong style="margin:0 1em">' . esc_html( wp_date( 'F Y', $first->getTimestamp() + 43200 ) ) . '</strong> <a class="button" href="' . esc_url( $url( $first->modify( '+1 month' )->format( 'Y-m' ) ) ) . '">' . esc_html__( 'Next month', 'envelat-gestio' ) . ' &rsaquo;</a></p>';
-	foreach ( get_terms( array( 'taxonomy' => 'envelat_space', 'hide_empty' => false ) ) as $space ) {
-		echo '<h2>' . esc_html( $space->name ) . '</h2>';
-		$mine = array_filter( $uses, static fn( $use ) => $use['space'] === (int) $space->term_id );
+	$rooms = array_column( get_terms( array( 'taxonomy' => 'envelat_space', 'hide_empty' => false ) ), 'name', 'term_id' );
+	if ( in_array( 0, array_column( $uses, 'space' ), true ) ) {
+		$rooms = array( 0 => __( 'No room set', 'envelat-gestio' ) ) + $rooms;
+	}
+	foreach ( $rooms as $room => $name ) {
+		echo '<h2>' . esc_html( $name ) . '</h2>';
+		$mine = array_filter( $uses, static fn( $use ) => $use['space'] === (int) $room );
 		if ( ! $mine ) {
 			echo '<p>' . esc_html__( 'Free all month.', 'envelat-gestio' ) . '</p>';
 			continue;
@@ -154,9 +158,9 @@ function envelat_occupancy_page(): void {
 		echo '<table class="widefat striped" style="max-width:60em"><thead><tr><th>' . esc_html__( 'From', 'envelat-gestio' ) . '</th><th>' . esc_html__( 'To', 'envelat-gestio' ) . '</th><th>' . esc_html__( 'What', 'envelat-gestio' ) . '</th></tr></thead><tbody>';
 		$last = '';
 		foreach ( $mine as $use ) {
-			$clash = $last && $use['from'] < $last;
+			$clash = $room && $last && $use['from'] < $last;
 			$last  = max( $last, $use['to'] );
-			$link  = get_edit_post_link( $use['dossier'] ?: $use['event'] );
+			$link  = $use['link'] ?? get_edit_post_link( $use['dossier'] ?: $use['event'] );
 			echo '<tr><td>' . esc_html( envelat_date( 'D j, H:i', $use['from'] ) ) . '</td><td>' . esc_html( envelat_date( 'D j, H:i', $use['to'] ) ) . '</td><td><a href="' . esc_url( (string) $link ) . '">' . esc_html( $use['title'] ) . '</a>' . ( $clash ? ' <strong style="color:#b32d2e">' . esc_html__( 'Overlaps', 'envelat-gestio' ) . '</strong>' : '' ) . '</td></tr>';
 		}
 		echo '</tbody></table>';

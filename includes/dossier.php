@@ -214,7 +214,8 @@ function envelat_occupancy( string $from, string $to ): array {
 			$out[] = array( 'title' => $title( $item['id'] ), 'space' => (int) $space->term_id, 'from' => $item['start'], 'to' => $item['end'], 'dossier' => 0, 'event' => (int) $item['id'] );
 		}
 	}
-	return $out;
+	// Un web amb calendari propi hi afegeix el seu; space 0 és «sense sala apuntada».
+	return (array) apply_filters( 'envelat_occupancy', $out, $from, $to );
 }
 
 /** El que es trepitja amb aquest expedient, tant si la sala la té demanada com assignada. */

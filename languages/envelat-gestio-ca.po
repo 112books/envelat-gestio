@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 13:19+0100\n"
+"POT-Creation-Date: 2026-12-29 13:37+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -97,7 +97,7 @@ msgid "Proposals"
 msgstr "Propostes"
 
 #: includes/dashboard.php:14 includes/dossier-admin.php:145
-#: includes/dossier-admin.php:168
+#: includes/dossier-admin.php:172
 msgid "Room occupancy"
 msgstr "Ocupació d’espais"
 
@@ -487,23 +487,27 @@ msgstr "Mes anterior"
 msgid "Next month"
 msgstr "Mes següent"
 
-#: includes/dossier-admin.php:151
+#: includes/dossier-admin.php:149
+msgid "No room set"
+msgstr "Sense sala"
+
+#: includes/dossier-admin.php:155
 msgid "Free all month."
 msgstr "Lliure tot el mes."
 
-#: includes/dossier-admin.php:154
+#: includes/dossier-admin.php:158
 msgid "From"
 msgstr "Des de"
 
-#: includes/dossier-admin.php:154
+#: includes/dossier-admin.php:158
 msgid "To"
 msgstr "Fins a"
 
-#: includes/dossier-admin.php:154
+#: includes/dossier-admin.php:158
 msgid "What"
 msgstr "Què"
 
-#: includes/dossier-admin.php:160
+#: includes/dossier-admin.php:164
 msgid "Overlaps"
 msgstr "Coincideix"
 
@@ -547,54 +551,54 @@ msgstr "Cancel·lat"
 msgid "No proposals yet."
 msgstr "Encara no hi ha cap proposta."
 
-#: includes/dossier.php:241
+#: includes/dossier.php:242
 msgid "Postponed: it needs a new date"
 msgstr "Ajornat: cal una data nova"
 
-#: includes/dossier.php:255
+#: includes/dossier.php:256
 #, php-format
 msgid "%1$s is also taken by \"%2$s\""
 msgstr "%1$s també la té «%2$s»"
 
-#: includes/dossier.php:260
+#: includes/dossier.php:261
 #, php-format
 msgid "The provisional booking expired on %s"
 msgstr "La reserva provisional va caducar el %s"
 
-#: includes/dossier.php:260
+#: includes/dossier.php:261
 #, php-format
 msgid "The provisional booking expires on %s"
 msgstr "La reserva provisional caduca el %s"
 
-#: includes/dossier.php:263
+#: includes/dossier.php:264
 msgid "No date"
 msgstr "Sense data"
 
-#: includes/dossier.php:265
+#: includes/dossier.php:266
 msgid "The date has passed without a decision"
 msgstr "La data ha passat sense cap decisió"
 
-#: includes/dossier.php:265
+#: includes/dossier.php:266
 msgid "Waiting for a decision"
 msgstr "Pendent de decisió"
 
-#: includes/dossier.php:271
+#: includes/dossier.php:272
 #, php-format
 msgid "%d task overdue"
 msgid_plural "%d tasks overdue"
 msgstr[0] "%d tasca endarrerida"
 msgstr[1] "%d tasques endarrerides"
 
-#: includes/dossier.php:274
+#: includes/dossier.php:275
 msgid "No room assigned"
 msgstr "Sense sala assignada"
 
-#: includes/dossier.php:281
+#: includes/dossier.php:282
 #, php-format
 msgid "%1$d expected for a capacity of %2$d"
 msgstr "%1$d persones previstes per a un aforament de %2$d"
 
-#: includes/dossier.php:286
+#: includes/dossier.php:287
 msgid "Nobody responsible"
 msgstr "Sense responsable"
 
