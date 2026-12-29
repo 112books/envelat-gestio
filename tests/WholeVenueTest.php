@@ -41,7 +41,7 @@ class WholeVenueTest extends Envelat_TestCase {
 		envelat_occupancy_page();
 		$page = ob_get_clean();
 		$_GET = array();
-		foreach ( array( 'Sala u', 'Sala buida', 'Fira de març', 'left:16', '2031', 'view=year&#038;year=2032' ) as $piece ) {
+		foreach ( array( 'Sala u', 'Sala buida', 'Fira de març', 'style="left:16', '2031', 'view=year&#038;year=2032' ) as $piece ) {
 			$this->assertStringContainsString( $piece, $page, $piece );
 		}
 	}

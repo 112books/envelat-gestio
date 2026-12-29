@@ -252,7 +252,7 @@ function envelat_occupancy_year(): void {
 			$label = $use['title'] . ' · ' . envelat_date( 'j M', $use['from'] ) . ( substr( $use['from'], 0, 10 ) === substr( $use['to'], 0, 10 ) ? '' : ' – ' . envelat_date( 'j M', $use['to'] ) );
 			$link  = $use['link'] ?? (string) get_edit_post_link( $use['dossier'] ?: $use['event'] );
 			$origin = $use['origin'] ?? ( $use['dossier'] ? envelat_origin( $use['dossier'] ) : 'own' );
-			echo '<a class="' . esc_attr( ( empty( $use['asked'] ) ? '' : 'asked ' ) . $origin ) . '" style=""left:' . esc_attr( number_format( $left, 2, '.', '' ) ) . '%;width:' . esc_attr( number_format( $at( $use['to'] ) - $left, 2, '.', '' ) ) . '%" href="' . esc_url( $link ) . '" title="' . esc_attr( $label ) . '" aria-label="' . esc_attr( $label ) . '"></a>';
+			echo '<a class="' . esc_attr( ( empty( $use['asked'] ) ? '' : 'asked ' ) . $origin ) . '" style="left:' . esc_attr( number_format( $left, 2, '.', '' ) ) . '%;width:' . esc_attr( number_format( $at( $use['to'] ) - $left, 2, '.', '' ) ) . '%" href="' . esc_url( $link ) . '" title="' . esc_attr( $label ) . '" aria-label="' . esc_attr( $label ) . '"></a>';
 		}
 		echo '</div></div>';
 	}
