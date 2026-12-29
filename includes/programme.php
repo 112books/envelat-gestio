@@ -28,6 +28,7 @@ function envelat_programme_order(): void {
 	$item  = static fn( string $label, string $url, string $cap = ENVELAT_DOSSIER_CAP ) => array( $label, $cap, $url, $label );
 	$order = array(
 		'edit.php?post_type=envelat_dossier'     => null,
+		'envelat-calendar'                       => null,
 		'post-new.php?post_type=envelat_dossier' => $item( __( 'New proposal', 'envelat-gestio' ), 'post-new.php?post_type=envelat_dossier' ),
 		'envelat-occupancy'                      => null,
 		'envelat-promotion'                      => null,

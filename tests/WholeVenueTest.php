@@ -31,4 +31,18 @@ class WholeVenueTest extends Envelat_TestCase {
 		sort( $titles );
 		return $titles;
 	}
+
+	public function test_the_year_view_has_a_line_per_room_with_every_booking(): void {
+		$room = wp_insert_term( 'Sala u', 'envelat_space' )['term_id'];
+		wp_insert_term( 'Sala buida', 'envelat_space' );
+		$this->proposal( 'Fira de març', $room, '2031-03-01' );
+		$_GET = array( 'view' => 'year', 'year' => '2031' );
+		ob_start();
+		envelat_occupancy_page();
+		$page = ob_get_clean();
+		$_GET = array();
+		foreach ( array( 'Sala u', 'Sala buida', 'Fira de març', 'left:16', '2031', 'view=year&#038;year=2032' ) as $piece ) {
+			$this->assertStringContainsString( $piece, $page, $piece );
+		}
+	}
 }

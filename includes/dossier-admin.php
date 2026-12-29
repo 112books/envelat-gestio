@@ -136,6 +136,11 @@ function envelat_occupancy_page(): void {
 	if ( ! current_user_can( ENVELAT_DOSSIER_CAP ) ) {
 		return;
 	}
+	// phpcs:ignore WordPress.Security.NonceVerification -- només tria la vista.
+	if ( isset( $_GET['view'] ) && 'year' === $_GET['view'] ) {
+		envelat_occupancy_year();
+		return;
+	}
 	// phpcs:ignore WordPress.Security.NonceVerification -- només tria el mes que es mostra.
 	$month = isset( $_GET['month'] ) && preg_match( '/^\d{4}-\d{2}$/', (string) $_GET['month'] ) ? sanitize_text_field( wp_unslash( $_GET['month'] ) ) : current_datetime()->format( 'Y-m' );
 	$first = new DateTimeImmutable( "$month-01", new DateTimeZone( 'UTC' ) );
@@ -143,6 +148,7 @@ function envelat_occupancy_page(): void {
 	usort( $uses, static fn( $a, $b ) => strcmp( $a['from'], $b['from'] ) );
 	$url = static fn( string $m ) => admin_url( 'admin.php?page=envelat-occupancy&month=' . $m );
 	echo '<div class="wrap"><h1>' . esc_html__( 'Room occupancy', 'envelat-gestio' ) . '</h1>';
+	echo '<p><a class="button button-primary" href="' . esc_url( admin_url( 'admin.php?page=envelat-occupancy&view=year&year=' . $first->format( 'Y' ) ) ) . '">' . esc_html__( 'See the whole year', 'envelat-gestio' ) . '</a></p>';
 	echo '<p><a class="button" href="' . esc_url( $url( $first->modify( '-1 month' )->format( 'Y-m' ) ) ) . '">&lsaquo; ' . esc_html__( 'Previous month', 'envelat-gestio' ) . '</a> <strong style="margin:0 1em">' . esc_html( wp_date( 'F Y', $first->getTimestamp() + 43200 ) ) . '</strong> <a class="button" href="' . esc_url( $url( $first->modify( '+1 month' )->format( 'Y-m' ) ) ) . '">' . esc_html__( 'Next month', 'envelat-gestio' ) . ' &rsaquo;</a></p>';
 	$rooms = array_column( get_terms( array( 'taxonomy' => 'envelat_space', 'hide_empty' => false ) ), 'name', 'term_id' );
 	if ( in_array( 0, array_column( $uses, 'space' ), true ) ) {
@@ -195,3 +201,58 @@ function envelat_whole_save( int $term ): void {
 }
 add_action( 'created_envelat_space', 'envelat_whole_save' );
 add_action( 'edited_envelat_space', 'envelat_whole_save' );
+
+/**
+ * Tot l'any d'un cop d'ull: una línia per sala i una barra per cada ocupació. Ple, assignada;
+ * ratllat, encara demanada. El que ocupa tota la instal·lació surt a totes les línies.
+ */
+function envelat_occupancy_year(): void {
+	// phpcs:ignore WordPress.Security.NonceVerification -- només tria l'any.
+	$year  = isset( $_GET['year'] ) && preg_match( '/^\d{4}$/', (string) $_GET['year'] ) ? (int) $_GET['year'] : (int) current_datetime()->format( 'Y' );
+	$start = strtotime( "$year-01-01 00:00 UTC" );
+	$total = strtotime( ( $year + 1 ) . '-01-01 00:00 UTC' ) - $start;
+	$at    = static fn( string $when ) => max( 0, min( 100, ( strtotime( "$when UTC" ) - $start ) * 100 / $total ) );
+	$uses  = envelat_occupancy( "$year-01-01", "$year-12-31" );
+	// Les demanades: propostes vives amb sala que encara no s'han acceptat.
+	foreach ( get_posts( array( 'post_type' => 'envelat_dossier', 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids' ) ) as $id ) {
+		$range = envelat_dossier_range( $id );
+		if ( ! $range || envelat_dossier_assigned( $id ) || in_array( envelat_dossier_get( $id, 'phase' ), envelat_dead_phases(), true ) || $range[0] > "$year-12-31 23:59" || $range[1] < "$year-01-01" ) {
+			continue;
+		}
+		foreach ( envelat_dossier_get( $id, 'spaces' ) as $space ) {
+			$uses[] = array( 'title' => html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ), 'space' => (int) $space, 'from' => $range[0], 'to' => $range[1], 'dossier' => $id, 'event' => 0, 'asked' => true );
+		}
+	}
+	$url   = static fn( int $y ) => admin_url( "admin.php?page=envelat-occupancy&view=year&year=$y" );
+	$rooms = array_column( get_terms( array( 'taxonomy' => 'envelat_space', 'hide_empty' => false ) ), 'name', 'term_id' );
+	$whole = envelat_whole_rooms();
+	if ( in_array( 0, array_column( $uses, 'space' ), true ) ) {
+		$rooms = array( 0 => __( 'No room set', 'envelat-gestio' ) ) + $rooms;
+	}
+	echo '<style>.envelat-year{max-width:1200px;background:#fff;border:1px solid #c3c4c7;padding:12px}.envelat-year .row{display:grid;grid-template-columns:minmax(8em,14em) 1fr;gap:10px;align-items:center;border-top:1px solid #dcdcde;min-height:34px}.envelat-year .line{position:relative;height:22px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(8.333% - 1px),#c3c4c7 calc(8.333% - 1px),#c3c4c7 8.333%)}.envelat-year .line i{position:absolute;top:0;bottom:0;width:3px;background:#d63638;opacity:.45}.envelat-year .line a{position:absolute;top:0;bottom:0;min-width:5px;background:' . esc_attr( envelat_brand()['color'] ) . ';outline:1px solid #fff}.envelat-year .line a.asked{background:repeating-linear-gradient(45deg,#50575e 0,#50575e 2px,#dcdcde 2px,#dcdcde 5px)}.envelat-year .months{display:grid;grid-template-columns:repeat(12,1fr);font-size:12px}</style>';
+	echo '<div class="wrap"><h1>' . esc_html__( 'Room occupancy', 'envelat-gestio' ) . ' · ' . (int) $year . '</h1>';
+	echo '<p><a class="button" href="' . esc_url( $url( $year - 1 ) ) . '">&lsaquo; ' . (int) ( $year - 1 ) . '</a> <a class="button" href="' . esc_url( $url( $year + 1 ) ) . '">' . (int) ( $year + 1 ) . ' &rsaquo;</a> <a class="button" href="' . esc_url( admin_url( 'admin.php?page=envelat-occupancy' ) ) . '">' . esc_html__( 'Month by month', 'envelat-gestio' ) . '</a></p>';
+	echo '<div class="envelat-year"><div class="row"><span></span><div class="months" aria-hidden="true">';
+	for ( $m = 1; $m <= 12; $m++ ) {
+		echo '<span>' . esc_html( wp_date( 'M', gmmktime( 12, 0, 0, $m, 1, $year ) ) ) . '</span>';
+	}
+	echo '</div></div>';
+	$marks = '';
+	foreach ( envelat_observances( "$year-01-01", "$year-12-31" ) as $day ) {
+		$marks .= '<i style="left:' . esc_attr( number_format( $at( $day['date'] . ' 00:00' ), 2, '.', '' ) ) . '%" title="' . esc_attr( $day['name'] . ' · ' . envelat_date( 'j M', $day['date'] . ' 12:00' ) ) . '"></i>';
+	}
+	foreach ( $rooms as $room => $name ) {
+		echo '<div class="row"><strong>' . esc_html( $name ) . '</strong><div class="line">' . $marks;
+		foreach ( $uses as $use ) {
+			if ( $use['space'] !== (int) $room && ! ( $room && in_array( $use['space'], $whole, true ) ) ) {
+				continue;
+			}
+			$left  = $at( $use['from'] );
+			$label = $use['title'] . ' · ' . envelat_date( 'j M', $use['from'] ) . ( substr( $use['from'], 0, 10 ) === substr( $use['to'], 0, 10 ) ? '' : ' – ' . envelat_date( 'j M', $use['to'] ) );
+			$link  = $use['link'] ?? (string) get_edit_post_link( $use['dossier'] ?: $use['event'] );
+			echo '<a class="' . ( empty( $use['asked'] ) ? '' : 'asked' ) . '" style="left:' . esc_attr( number_format( $left, 2, '.', '' ) ) . '%;width:' . esc_attr( number_format( $at( $use['to'] ) - $left, 2, '.', '' ) ) . '%" href="' . esc_url( $link ) . '" title="' . esc_attr( $label ) . '" aria-label="' . esc_attr( $label ) . '"></a>';
+		}
+		echo '</div></div>';
+	}
+	echo '</div><p>' . esc_html__( 'Solid: booked. Striped: asked for, not accepted yet. Each bar opens its file.', 'envelat-gestio' ) . '</p></div>';
+}
