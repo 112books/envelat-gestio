@@ -1,6 +1,6 @@
 <?php
 /**
- * Càrrega i descàrrega de cada acte i avisos d'accés al web: una franja que es pot tancar.
+ * Càrrega i descàrrega de cada acte i avisos d'accés al web: una targeta al lateral que es pot amagar.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -79,20 +79,16 @@ function envelat_notices(): array {
 }
 
 /**
- * La franja. Els que encara no toquen hi van amagats i el guió els ensenya el dia que comencen:
+ * La targeta. Els que encara no toquen hi van amagats i el guió els ensenya el dia que comencen:
  * així una pàgina desada a la memòria cau continua dient la veritat.
  */
 function envelat_notice_print(): void {
-	static $printed = 0;
-	if ( ! envelat_setting( 'notice_on' ) || ( doing_action( 'wp_footer' ) && $printed ) ) {
+	if ( ! envelat_setting( 'notice_on' ) ) {
 		return;
 	}
 	$notices = envelat_notices();
 	if ( ! $notices ) {
 		return;
-	}
-	if ( doing_action( 'wp_body_open' ) ) {
-		$printed = 1;
 	}
 	$today = current_datetime()->format( 'Y-m-d' );
 	$brand = envelat_brand();
@@ -103,11 +99,10 @@ function envelat_notice_print(): void {
 	// Text petit: cal 4,5 de contrast. Si el blanc no hi arriba, negre (un dels dos sempre hi arriba); el color de l'entitat no es toca.
 	$on   = 1.05 / ( envelat_luminance( $brand['color'] ) + 0.05 ) >= 4.5 ? '#ffffff' : '#000000';
 	$live = (bool) array_filter( $notices, static fn( $notice ) => $notice['from'] <= $today );
-	echo '<div class="envelat-notice" role="region" aria-label="' . esc_attr__( 'Access notice', 'envelat-gestio' ) . '" style="--notice:' . esc_attr( $brand['color'] ) . ';--on-notice:' . esc_attr( $on ) . '"' . ( $live ? '' : ' hidden' ) . '><div>' . $items . '</div><button type="button" aria-label="' . esc_attr__( 'Close the notice', 'envelat-gestio' ) . '">&times;</button></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $items ja va escapat.
+	echo '<aside class="envelat-notice" role="region" aria-label="' . esc_attr__( 'Access notice', 'envelat-gestio' ) . '" style="--notice:' . esc_attr( $brand['color'] ) . ';--on-notice:' . esc_attr( $on ) . '"' . ( $live ? '' : ' hidden' ) . '><div class="card">' . $items . '<button type="button" class="hide">' . esc_html__( 'Hide', 'envelat-gestio' ) . '</button></div><button type="button" class="tab" aria-expanded="true">' . esc_html__( 'Access notice', 'envelat-gestio' ) . '</button></aside>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $items ja va escapat.
 	wp_enqueue_style( 'envelat-notice', plugins_url( 'assets/notice.css', ENVELAT_GESTIO_FILE ), array(), (string) filemtime( ENVELAT_GESTIO_DIR . 'assets/notice.css' ) );
 	wp_enqueue_script( 'envelat-notice', plugins_url( 'assets/notice.js', ENVELAT_GESTIO_FILE ), array(), (string) filemtime( ENVELAT_GESTIO_DIR . 'assets/notice.js' ), true );
 }
-add_action( 'wp_body_open', 'envelat_notice_print' );
 add_action( 'wp_footer', 'envelat_notice_print', 2 );
 
 /** Els camps dins l'expedient. */

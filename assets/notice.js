@@ -1,4 +1,4 @@
-/* La franja d'avisos: ensenya els d'avui i recorda que s'ha tancat mentre duri la visita. */
+/* L'avís d'accés: ensenya els d'avui. Al telèfon surt amagat en una pestanya perquè no tapi el web. */
 (function () {
   var box = document.querySelector('.envelat-notice');
   if (!box) return;
@@ -9,13 +9,21 @@
     p.hidden = !on;
     if (on) live.push(p.textContent);
   });
-  var key = live.join('|');
-  var closed = null;
-  try { closed = sessionStorage.getItem('envelat-notice'); } catch (e) {}
-  box.hidden = !live.length || closed === key;
-  if (box.parentNode !== document.body || document.body.firstElementChild !== box) document.body.prepend(box);
-  box.querySelector('button').addEventListener('click', function () {
-    box.hidden = true;
-    try { sessionStorage.setItem('envelat-notice', key); } catch (e) {}
-  });
+  box.hidden = !live.length;
+  var key = 'envelat-notice:' + live.join('|');
+  var tab = box.querySelector('.tab');
+  var set = function (open) {
+    box.classList.toggle('closed', !open);
+    tab.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  var choose = function (open) {
+    set(open);
+    try { sessionStorage.setItem(key, open ? 'open' : 'closed'); } catch (e) {}
+    (open ? box.querySelector('.hide') : tab).focus();
+  };
+  var saved = null;
+  try { saved = sessionStorage.getItem(key); } catch (e) {}
+  set(saved ? saved === 'open' : window.matchMedia('(min-width: 700px)').matches);
+  box.querySelector('.hide').addEventListener('click', function () { choose(false); });
+  tab.addEventListener('click', function () { choose(true); });
 })();

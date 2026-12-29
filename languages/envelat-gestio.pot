@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat-gestio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 12:40+0100\n"
+"POT-Creation-Date: 2026-12-29 12:53+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -840,113 +840,113 @@ msgstr ""
 msgid "You need to identify yourself or show accreditation to get in."
 msgstr ""
 
-#: includes/notices.php:106
+#: includes/notices.php:102
 msgid "Access notice"
 msgstr ""
 
-#: includes/notices.php:106
-msgid "Close the notice"
+#: includes/notices.php:102
+msgid "Hide"
 msgstr ""
 
-#: includes/notices.php:118
+#: includes/notices.php:113
 msgid "Loading and unloading zone"
 msgstr ""
 
-#: includes/notices.php:119
+#: includes/notices.php:114
 msgid "Loading from"
 msgstr ""
 
-#: includes/notices.php:119
+#: includes/notices.php:114
 msgid "Loading to"
 msgstr ""
 
-#: includes/notices.php:119
+#: includes/notices.php:114
 msgid "Unloading from"
 msgstr ""
 
-#: includes/notices.php:119
+#: includes/notices.php:114
 msgid "Unloading to"
 msgstr ""
 
-#: includes/notices.php:122 includes/notices.php:206
+#: includes/notices.php:117 includes/notices.php:201
 msgid "Permits and instructions"
 msgstr ""
 
-#: includes/notices.php:124 includes/notices.php:207
+#: includes/notices.php:119 includes/notices.php:202
 msgid "Chairs"
 msgstr ""
 
-#: includes/notices.php:124
+#: includes/notices.php:119
 msgid "How many chairs are needed"
 msgstr ""
 
-#: includes/notices.php:124
+#: includes/notices.php:119
 msgid "Who sets them out and puts them away"
 msgstr ""
 
-#: includes/notices.php:126
+#: includes/notices.php:121
 msgid "Nobody yet"
 msgstr ""
 
-#: includes/notices.php:131
+#: includes/notices.php:126
 msgid "Task for"
 msgstr ""
 
-#: includes/notices.php:132
+#: includes/notices.php:127
 msgid ""
 "With a number of chairs, a task is created for that person, to be ticked on "
 "the event day screen."
 msgstr ""
 
-#: includes/notices.php:134
+#: includes/notices.php:129
 msgid "Access notice on the website"
 msgstr ""
 
-#: includes/notices.php:134
+#: includes/notices.php:129
 msgid ""
 "Shown to everyone from a few days before until the event ends, only once it "
 "is accepted."
 msgstr ""
 
-#: includes/notices.php:136
+#: includes/notices.php:131
 msgid ""
 "Website notices are switched off. Switch them on in the Envelat settings."
 msgstr ""
 
-#: includes/notices.php:139
+#: includes/notices.php:134
 msgid "Days before"
 msgstr ""
 
-#: includes/notices.php:139
+#: includes/notices.php:134
 msgid "Show the name of the event"
 msgstr ""
 
-#: includes/notices.php:147
+#: includes/notices.php:142
 msgid "Your own message"
 msgstr ""
 
-#: includes/notices.php:151
+#: includes/notices.php:146
 msgid "Loading, unloading and access"
 msgstr ""
 
-#: includes/notices.php:173
+#: includes/notices.php:168
 #, php-format
 msgid "Set out and put away %s chairs"
 msgstr ""
 
-#: includes/notices.php:203
+#: includes/notices.php:198
 msgid "Zone"
 msgstr ""
 
-#: includes/notices.php:204
+#: includes/notices.php:199
 msgid "Loading"
 msgstr ""
 
-#: includes/notices.php:205
+#: includes/notices.php:200
 msgid "Unloading"
 msgstr ""
 
-#: includes/notices.php:211
+#: includes/notices.php:206
 msgid "Loading and room setup"
 msgstr ""
 
@@ -1666,7 +1666,8 @@ msgstr ""
 
 #: includes/settings.php:102
 msgid ""
-"Show access notices on the public website, in a bar that visitors can close."
+"Show access notices on the public website, in a side card that visitors can "
+"hide."
 msgstr ""
 
 #: includes/settings.php:104

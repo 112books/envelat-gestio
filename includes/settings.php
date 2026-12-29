@@ -99,7 +99,7 @@ function envelat_gestio_settings_sections(): void {
 
 	$brand = envelat_brand();
 	echo '<h2>' . esc_html__( 'Access notices on the website', 'envelat-gestio' ) . '</h2>';
-	envelat_check( 'notice_on', __( 'Show access notices on the public website, in a bar that visitors can close.', 'envelat-gestio' ) );
+	envelat_check( 'notice_on', __( 'Show access notices on the public website, in a side card that visitors can hide.', 'envelat-gestio' ) );
 	$general = (array) envelat_setting( 'notice_general' );
 	echo '<p><strong>' . esc_html__( 'General notice, without any event', 'envelat-gestio' ) . '</strong></p>';
 	envelat_notice_fields( 'envelat[notice_general]', $general );

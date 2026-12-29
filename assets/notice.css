@@ -1,4 +1,11 @@
-.envelat-notice{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:10px 16px;background:var(--notice);color:var(--on-notice);position:relative;z-index:1000}
+/* Al lateral dret, sense tapar la capçalera; amagada queda en una pestanya. */
+.envelat-notice{position:fixed;right:0;top:120px;z-index:998;display:flex;justify-content:flex-end;align-items:flex-start;max-width:100vw}
 .envelat-notice[hidden],.envelat-notice p[hidden]{display:none}
-.envelat-notice div{flex:1;min-width:0}.envelat-notice p{margin:0;padding:2px 0;font-size:16px;line-height:1.4}
-.envelat-notice button{flex:none;width:44px;height:44px;border:2px solid currentColor;background:none;color:inherit;font-size:26px;line-height:1;cursor:pointer;padding:0}
+.envelat-notice .card{box-sizing:border-box;width:min(19em,calc(100vw - 48px));max-height:60vh;overflow:auto;padding:14px 16px;background:var(--notice);color:var(--on-notice);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.envelat-notice p{margin:0 0 10px;font-size:16px;line-height:1.4}
+.envelat-notice button{font:inherit;font-weight:700;cursor:pointer;min-height:44px;color:var(--on-notice);background:var(--notice)}
+.envelat-notice .hide{padding:0 14px;border:2px solid currentColor}
+.envelat-notice .tab{display:none;writing-mode:vertical-rl;min-width:44px;padding:14px 8px;border:0;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.envelat-notice.closed .card{display:none}
+.envelat-notice.closed .tab{display:block}
+@media print{.envelat-notice{display:none}}
