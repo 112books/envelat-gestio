@@ -116,4 +116,12 @@ class TeamTest extends Envelat_TestCase {
 		$steps = envelat_day_steps( 0, array( 'date' => $date, 'doors' => '18:00', 'start' => '19:00' ) );
 		$this->assertSame( array( 'todo', 'todo' ), array_column( $steps, 'status' ) );
 	}
+
+	public function test_written_days_extend_the_range_of_the_file(): void {
+		$id    = $this->dossier( array( 'start' => $this->day( 1 ) . 'T20:00', 'days' => array(
+			array( 'date' => $this->day( 1 ), 'setup_from' => '10:00', 'start' => '20:00' ),
+			array( 'date' => $this->day( 3 ), 'start' => '19:00', 'end' => '22:00' ),
+		) ) );
+		$this->assertSame( array( $this->day( 1 ) . ' 10:00', $this->day( 3 ) . ' 22:00' ), envelat_dossier_range( $id ) );
+	}
 }

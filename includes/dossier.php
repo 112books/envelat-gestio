@@ -202,7 +202,15 @@ function envelat_dossier_range( int $id ): ?array {
 	$end   = envelat_dossier_get( $id, 'end' ) ?: substr( $start, 0, 10 ) . ' 23:59';
 	$setup = envelat_dossier_get( $id, 'setup_start' );
 	$down  = envelat_dossier_get( $id, 'teardown_end' );
-	return array( $setup && $setup < $start ? $setup : $start, $down && $down > $end ? $down : max( $end, $start ) );
+	$from = $setup && $setup < $start ? $setup : $start;
+	$to   = $down && $down > $end ? $down : max( $end, $start );
+	// Els dies escrits a «Dies i equip» també ocupen.
+	foreach ( envelat_dossier_get( $id, 'days' ) as $day ) {
+		$hours = array_filter( array( $day['setup_from'] ?? '', $day['doors'] ?? '', $day['start'] ?? '' ) );
+		$from  = min( $from, $day['date'] . ' ' . ( $hours ? min( $hours ) : '00:00' ) );
+		$to    = max( $to, $day['date'] . ' ' . ( ( $day['end'] ?? '' ) ?: '23:59' ) );
+	}
+	return array( $from, $to );
 }
 
 /**
