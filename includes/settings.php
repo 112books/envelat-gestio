@@ -62,6 +62,7 @@ function envelat_gestio_apply_settings( array $settings, array $input ): array {
 	$settings['day_no_whatsapp'] = ! empty( $input['day_no_whatsapp'] );
 	$settings['day_no_telegram'] = ! empty( $input['day_no_telegram'] );
 	$settings['notice_on']      = ! empty( $input['notice_on'] );
+	$settings['notice_weather'] = ! empty( $input['notice_weather'] );
 	$settings['notice_general'] = envelat_notice_clean( (array) ( $input['notice_general'] ?? array() ) );
 	// Són caselles: si no arriben, és que estan desmarcades.
 	$settings['trust_words']        = ! empty( $input['trust_words'] );
@@ -111,6 +112,7 @@ function envelat_gestio_settings_sections(): void {
 	$brand = envelat_brand();
 	echo '<h2>' . esc_html__( 'Access notices on the website', 'envelat-gestio' ) . '</h2>';
 	envelat_check( 'notice_on', __( 'Show access notices on the public website, in a side card that visitors can hide.', 'envelat-gestio' ) );
+	envelat_check( 'notice_weather', __( 'Also show a notice when the forecast has weather alerts (needs the weather forecast switched on).', 'envelat-gestio' ) );
 	$general = (array) envelat_setting( 'notice_general' );
 	echo '<p><strong>' . esc_html__( 'General notice, without any event', 'envelat-gestio' ) . '</strong></p>';
 	envelat_notice_fields( 'envelat[notice_general]', $general );

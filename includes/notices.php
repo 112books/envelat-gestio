@@ -53,6 +53,26 @@ function envelat_notice_lines( array $notice ): array {
 	return $lines;
 }
 
+/** @return array<string,string> data => avís del temps, d'avui i els dos dies següents, si s'ha demanat. */
+function envelat_notice_weather(): array {
+	if ( ! envelat_setting( 'notice_weather' ) ) {
+		return array();
+	}
+	$places = envelat_setting( 'weather' ) ? envelat_weather_places() : array();
+	$place  = reset( $places );
+	$days   = (array) apply_filters( 'envelat_notice_forecast', $place ? envelat_forecast( $place[1], $place[2] ) : array() );
+	$today  = current_datetime()->format( 'Y-m-d' );
+	$last   = current_datetime()->modify( '+2 days' )->format( 'Y-m-d' );
+	$out    = array();
+	foreach ( $days as $date => $day ) {
+		$alerts = $date >= $today && $date <= $last ? envelat_weather_alerts( $day ) : array();
+		if ( $alerts ) {
+			$out[ $date ] = html_entity_decode( wp_strip_all_tags( envelat_alert_html( $alerts, envelat_date( 'l j', "$date 12:00" ) ) ), ENT_QUOTES, 'UTF-8' );
+		}
+	}
+	return $out;
+}
+
 /** Els avisos d'ara i dels pròxims 60 dies, per data. */
 function envelat_notices(): array {
 	$today = current_datetime()->format( 'Y-m-d' );
@@ -73,6 +93,10 @@ function envelat_notices(): array {
 		}
 		$from = ( new DateTimeImmutable( substr( $range[0], 0, 10 ) ) )->modify( '-' . (int) ( $notice['days'] ?? 1 ) . ' days' )->format( 'Y-m-d' );
 		$add( $from, substr( $range[1], 0, 10 ), empty( $notice['name'] ) ? '' : html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ), envelat_notice_lines( $notice ) );
+	}
+	foreach ( envelat_notice_weather() as $date => $line ) {
+		// Des del dia abans, per poder-s'hi preparar.
+		$add( ( new DateTimeImmutable( $date ) )->modify( '-1 day' )->format( 'Y-m-d' ), $date, '', array( $line ) );
 	}
 	usort( $out, static fn( $a, $b ) => strcmp( $a['from'], $b['from'] ) );
 	return $out;

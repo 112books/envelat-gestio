@@ -74,4 +74,16 @@ class NoticeTest extends Envelat_TestCase {
 		$this->assertStringContainsString( '80 · Ho fa l’organitzador', envelat_load_screen( $id ) );
 		$this->assertSame( array(), envelat_dossier_get( $this->dossier( array( 'load' => array( 'chairs' => '0' ) ) ), 'load' ) ?: array() );
 	}
+
+	public function test_weather_alerts_pop_up_only_when_asked_for(): void {
+		$forecast = fn() => array( $this->day( 1 ) => array( 'code' => 95, 'min' => 4, 'max' => 9, 'rain' => 90, 'mm' => 40, 'gust' => 95 ) );
+		add_filter( 'envelat_notice_forecast', $forecast );
+		$this->assertSame( array(), envelat_notices() );
+		update_option( 'envelat_settings', array_merge( (array) get_option( 'envelat_settings' ), array( 'notice_weather' => true ) ) );
+		$found = envelat_notices();
+		remove_filter( 'envelat_notice_forecast', $forecast );
+		$this->assertCount( 1, $found );
+		$this->assertSame( array( $this->day( 0 ), $this->day( 1 ) ), array( $found[0]['from'], $found[0]['to'] ) );
+		$this->assertStringContainsString( 'not an official warning', $found[0]['lines'][0] );
+	}
 }
