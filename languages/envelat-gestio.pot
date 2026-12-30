@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat-gestio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:48+0100\n"
+"POT-Creation-Date: 2026-12-31 00:55+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -67,11 +67,11 @@ msgstr ""
 msgid "Programme calendar"
 msgstr ""
 
-#: includes/calendar.php:76 includes/dossier-admin.php:193
+#: includes/calendar.php:76 includes/dossier-admin.php:198
 msgid "Previous month"
 msgstr ""
 
-#: includes/calendar.php:76 includes/dossier-admin.php:193
+#: includes/calendar.php:76 includes/dossier-admin.php:198
 msgid "Next month"
 msgstr ""
 
@@ -79,7 +79,7 @@ msgstr ""
 msgid "Rooms, whole year"
 msgstr ""
 
-#: includes/calendar.php:101 includes/dossier-admin.php:213
+#: includes/calendar.php:101 includes/dossier-admin.php:218
 msgid "Overlaps"
 msgstr ""
 
@@ -248,7 +248,7 @@ msgstr ""
 msgid "Room"
 msgstr ""
 
-#: includes/contact.php:131 includes/contact.php:260 includes/promotion.php:257
+#: includes/contact.php:131 includes/contact.php:260 includes/promotion.php:260
 #: includes/team.php:243
 msgid "Date"
 msgstr ""
@@ -316,11 +316,11 @@ msgstr ""
 msgid "Room you have in mind"
 msgstr ""
 
-#: includes/contact.php:260 includes/dossier-admin.php:207
+#: includes/contact.php:260 includes/dossier-admin.php:212
 msgid "From"
 msgstr ""
 
-#: includes/contact.php:260 includes/dossier-admin.php:207
+#: includes/contact.php:260 includes/dossier-admin.php:212
 msgid "To"
 msgstr ""
 
@@ -372,8 +372,8 @@ msgstr ""
 msgid "Proposals"
 msgstr ""
 
-#: includes/dashboard.php:14 includes/dossier-admin.php:191
-#: includes/dossier-admin.php:221 includes/dossier-admin.php:274
+#: includes/dashboard.php:14 includes/dossier-admin.php:196
+#: includes/dossier-admin.php:226 includes/dossier-admin.php:279
 msgid "Room occupancy"
 msgstr ""
 
@@ -501,8 +501,8 @@ msgstr ""
 
 #: includes/day.php:342 includes/departments.php:129
 #: includes/departments.php:135 includes/dossier-admin.php:97
-#: includes/organiser.php:187 includes/promotion.php:211
-#: includes/promotion.php:217
+#: includes/organiser.php:187 includes/promotion.php:214
+#: includes/promotion.php:220
 msgid "Done"
 msgstr ""
 
@@ -978,7 +978,7 @@ msgstr ""
 msgid "Create the starting documents"
 msgstr ""
 
-#: includes/dossier-admin.php:41 includes/dossier-admin.php:155
+#: includes/dossier-admin.php:41 includes/dossier-admin.php:160
 msgid "To sort out"
 msgstr ""
 
@@ -986,18 +986,18 @@ msgstr ""
 msgid "Programmed by"
 msgstr ""
 
-#: includes/dossier-admin.php:49 includes/dossier-admin.php:153
+#: includes/dossier-admin.php:49 includes/dossier-admin.php:158
 #: includes/programme.php:191
 msgid "Phase"
 msgstr ""
 
-#: includes/dossier-admin.php:50 includes/dossier-admin.php:154
+#: includes/dossier-admin.php:50 includes/dossier-admin.php:159
 msgid "Responsible"
 msgstr ""
 
 #: includes/dossier-admin.php:52 includes/dossier-admin.php:113
 #: includes/dossier-admin.php:129 includes/dossier.php:14
-#: includes/dossier.php:46 includes/dossier.php:48 includes/promotion.php:257
+#: includes/dossier.php:46 includes/dossier.php:48 includes/promotion.php:260
 msgid "Proposal"
 msgstr ""
 
@@ -1074,8 +1074,8 @@ msgstr ""
 msgid "Task %d"
 msgstr ""
 
-#: includes/dossier-admin.php:101 includes/promotion.php:192
-#: includes/promotion.php:197
+#: includes/dossier-admin.php:101 includes/promotion.php:198
+#: includes/promotion.php:203
 msgid "By"
 msgstr ""
 
@@ -1089,8 +1089,8 @@ msgid "Days and team"
 msgstr ""
 
 #: includes/dossier-admin.php:133 includes/dossier.php:19
-#: includes/promotion.php:223 includes/promotion.php:265
-#: includes/settings.php:115 includes/team.php:21
+#: includes/material.php:137 includes/promotion.php:226
+#: includes/promotion.php:268 includes/settings.php:115 includes/team.php:21
 msgid "Promotion"
 msgstr ""
 
@@ -1098,40 +1098,40 @@ msgstr ""
 msgid "Access and loading"
 msgstr ""
 
-#: includes/dossier-admin.php:152
+#: includes/dossier-admin.php:157
 msgid "When"
 msgstr ""
 
-#: includes/dossier-admin.php:192
+#: includes/dossier-admin.php:197
 msgid "See the whole year"
 msgstr ""
 
-#: includes/dossier-admin.php:196 includes/dossier-admin.php:271
+#: includes/dossier-admin.php:201 includes/dossier-admin.php:276
 msgid "No room set"
 msgstr ""
 
-#: includes/dossier-admin.php:204
+#: includes/dossier-admin.php:209
 msgid "Free all month."
 msgstr ""
 
-#: includes/dossier-admin.php:207 includes/promotion.php:196
-#: includes/promotion.php:257
+#: includes/dossier-admin.php:212 includes/material.php:173
+#: includes/promotion.php:202 includes/promotion.php:260
 msgid "What"
 msgstr ""
 
-#: includes/dossier-admin.php:227 includes/dossier-admin.php:232
+#: includes/dossier-admin.php:232 includes/dossier-admin.php:237
 msgid "This is the whole venue: booking it books every room"
 msgstr ""
 
-#: includes/dossier-admin.php:232
+#: includes/dossier-admin.php:237
 msgid "Whole venue"
 msgstr ""
 
-#: includes/dossier-admin.php:275
+#: includes/dossier-admin.php:280
 msgid "Month by month"
 msgstr ""
 
-#: includes/dossier-admin.php:299
+#: includes/dossier-admin.php:304
 msgid ""
 "Solid: booked. Striped: asked for, not accepted yet. Blue: organisations, "
 "groups and residents. Each bar opens its file."
@@ -1464,6 +1464,205 @@ msgstr ""
 
 #: includes/invite.php:196
 msgid "Print"
+msgstr ""
+
+#: includes/material.php:17
+msgid "Website"
+msgstr ""
+
+#: includes/material.php:18
+msgid "Printed material"
+msgstr ""
+
+#: includes/material.php:19
+msgid "Screens and mail"
+msgstr ""
+
+#: includes/material.php:20
+msgid "Texts, photographs and logos"
+msgstr ""
+
+#: includes/material.php:22
+msgid "Event image for the website"
+msgstr ""
+
+#: includes/material.php:23
+msgid "Wide image for the front page"
+msgstr ""
+
+#: includes/material.php:24
+msgid "Image shown when the page is shared"
+msgstr ""
+
+#: includes/material.php:25
+msgid "Poster A3"
+msgstr ""
+
+#: includes/material.php:26
+msgid "Poster A4"
+msgstr ""
+
+#: includes/material.php:27
+msgid "Poster A2"
+msgstr ""
+
+#: includes/material.php:28
+msgid "Flyer A6"
+msgstr ""
+
+#: includes/material.php:29
+msgid "Instagram · post"
+msgstr ""
+
+#: includes/material.php:30
+msgid "Instagram · square post"
+msgstr ""
+
+#: includes/material.php:31
+msgid "Instagram · story"
+msgstr ""
+
+#: includes/material.php:32
+msgid "Instagram · reel"
+msgstr ""
+
+#: includes/material.php:33 includes/material.php:34 includes/material.php:35
+#: includes/material.php:36 includes/material.php:37
+msgid "Other networks"
+msgstr ""
+
+#: includes/material.php:33
+msgid "Facebook · post"
+msgstr ""
+
+#: includes/material.php:34
+msgid "Facebook · event cover"
+msgstr ""
+
+#: includes/material.php:35
+msgid "TikTok · video"
+msgstr ""
+
+#: includes/material.php:36
+msgid "YouTube · thumbnail"
+msgstr ""
+
+#: includes/material.php:37
+msgid "WhatsApp or Telegram image"
+msgstr ""
+
+#: includes/material.php:38
+msgid "Screen at the venue"
+msgstr ""
+
+#: includes/material.php:39
+msgid "Newsletter header"
+msgstr ""
+
+#: includes/material.php:40
+msgid "Short text (two lines)"
+msgstr ""
+
+#: includes/material.php:40 includes/material.php:41
+msgid "plain text or DOCX"
+msgstr ""
+
+#: includes/material.php:41
+msgid "Long text (up to 1,500 characters)"
+msgstr ""
+
+#: includes/material.php:42
+msgid "Photographs, at least 3,000 px on the long side, with the author"
+msgstr ""
+
+#: includes/material.php:43
+msgid "Logos of organisers and partners, transparent background"
+msgstr ""
+
+#: includes/material.php:46
+msgid "Our own pieces"
+msgstr ""
+
+#: includes/material.php:57
+msgid "ppi"
+msgstr ""
+
+#: includes/material.php:60
+msgid "square"
+msgstr ""
+
+#: includes/material.php:62
+msgid "vertical"
+msgstr ""
+
+#: includes/material.php:62
+msgid "horizontal"
+msgstr ""
+
+#: includes/material.php:135
+#, php-format
+msgid "Material for \"%s\""
+msgstr ""
+
+#: includes/material.php:160
+msgid "Choose what to ask for"
+msgstr ""
+
+#: includes/material.php:165
+msgid "One of your usual pieces"
+msgstr ""
+
+#: includes/material.php:169
+msgid "Another size"
+msgstr ""
+
+#: includes/material.php:174
+msgid "Width"
+msgstr ""
+
+#: includes/material.php:175
+msgid "Height"
+msgstr ""
+
+#: includes/material.php:176 includes/services.php:290
+msgid "Unit"
+msgstr ""
+
+#: includes/material.php:177
+msgid "Resolution (ppi)"
+msgstr ""
+
+#: includes/material.php:178
+msgid "File formats"
+msgstr ""
+
+#: includes/material.php:179
+msgid "Add to the list and save"
+msgstr ""
+
+#: includes/material.php:179
+msgid "Remember this choice as our usual one"
+msgstr ""
+
+#: includes/material.php:188
+#, php-format
+msgid "Last request sent on %1$s to %2$s."
+msgstr ""
+
+#: includes/material.php:193
+msgid "Ask the organiser for it"
+msgstr ""
+
+#: includes/material.php:193
+msgid "Recipient"
+msgstr ""
+
+#: includes/material.php:193
+msgid "Message (you can change it)"
+msgstr ""
+
+#: includes/material.php:193
+msgid "Send the request by email"
 msgstr ""
 
 #: includes/notices.php:11
@@ -2381,114 +2580,110 @@ msgid ""
 "Story the day before | 1"
 msgstr ""
 
-#: includes/promotion.php:142
+#: includes/promotion.php:146
 #, php-format
 msgid "%d material is past its deadline"
 msgid_plural "%d materials are past their deadline"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/promotion.php:146
+#: includes/promotion.php:150
 #, php-format
 msgid "%d material is due in the next days"
 msgid_plural "%d materials are due in the next days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/promotion.php:150
+#: includes/promotion.php:154
 #, php-format
 msgid "%d publication is pending"
 msgid_plural "%d publications are pending"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/promotion.php:162
+#: includes/promotion.php:166
 msgid "Hello,"
 msgstr ""
 
-#: includes/promotion.php:162
+#: includes/promotion.php:166
 #, php-format
 msgid "To announce \"%s\" we still need this material:"
 msgstr ""
 
-#: includes/promotion.php:165
+#: includes/promotion.php:169
 #, php-format
 msgid "by %s"
 msgstr ""
 
-#: includes/promotion.php:167
+#: includes/promotion.php:171
 msgid "Thank you."
 msgstr ""
 
-#: includes/promotion.php:189
+#: includes/promotion.php:193
 msgid ""
 "Add the usual material and channels when saving, with dates counted back "
 "from the event"
 msgstr ""
 
-#: includes/promotion.php:191
+#: includes/promotion.php:195
 msgid "Material"
 msgstr ""
 
-#: includes/promotion.php:192
+#: includes/promotion.php:198
 msgid "What, and its size or format"
 msgstr ""
 
-#: includes/promotion.php:192 includes/promotion.php:198
+#: includes/promotion.php:198 includes/promotion.php:204
 msgid "State"
 msgstr ""
 
-#: includes/promotion.php:192 includes/promotion.php:202
+#: includes/promotion.php:198 includes/promotion.php:208
 msgid "Sent by the organiser"
 msgstr ""
 
-#: includes/promotion.php:196
+#: includes/promotion.php:202
 msgid "Size or format"
 msgstr ""
 
-#: includes/promotion.php:207
-msgid "Message to ask the organiser for what is missing (copy it)"
-msgstr ""
-
-#: includes/promotion.php:210
+#: includes/promotion.php:213
 msgid "Channels"
 msgstr ""
 
-#: includes/promotion.php:211 includes/promotion.php:215
+#: includes/promotion.php:214 includes/promotion.php:218
 msgid "Where"
 msgstr ""
 
-#: includes/promotion.php:211 includes/promotion.php:216
+#: includes/promotion.php:214 includes/promotion.php:219
 msgid "When to publish"
 msgstr ""
 
-#: includes/promotion.php:242
+#: includes/promotion.php:245
 msgid "Publish"
 msgstr ""
 
-#: includes/promotion.php:247
+#: includes/promotion.php:250
 msgid "Receive"
 msgstr ""
 
-#: includes/promotion.php:252
+#: includes/promotion.php:255
 msgid "Promotion: the next 30 days"
 msgstr ""
 
-#: includes/promotion.php:254
+#: includes/promotion.php:257
 msgid "Nothing pending"
 msgstr ""
 
-#: includes/promotion.php:254
+#: includes/promotion.php:257
 msgid ""
 "No material to publish or receive in the next 30 days. Add the channels and "
 "dates inside each proposal and they will show up here."
 msgstr ""
 
-#: includes/promotion.php:257
+#: includes/promotion.php:260
 msgid "Action"
 msgstr ""
 
-#: includes/promotion.php:259
+#: includes/promotion.php:262
 msgid "Late"
 msgstr ""
 
@@ -2633,10 +2828,6 @@ msgstr ""
 
 #: includes/services.php:271
 msgid "Version to send (print or PDF)"
-msgstr ""
-
-#: includes/services.php:290
-msgid "Unit"
 msgstr ""
 
 #: includes/services.php:291

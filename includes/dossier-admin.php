@@ -142,7 +142,12 @@ function envelat_dossier_save_post( int $post_id ): void {
 		return;
 	}
 	// Cada camp es neteja a envelat_dossier_save.
-	envelat_dossier_save( $post_id, (array) wp_unslash( $_POST['envelat_d'] ?? array() ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	$input = (array) wp_unslash( $_POST['envelat_d'] ?? array() ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	envelat_dossier_save( $post_id, $input );
+	// El correu només surt des d'aquí, amb el formulari de l'expedient comprovat: mai des d'un formulari públic.
+	if ( ! empty( $input['send_request'] ) && current_user_can( 'edit_post', $post_id ) ) {
+		envelat_material_send( $post_id, sanitize_email( (string) ( $input['request_to'] ?? '' ) ), sanitize_textarea_field( (string) ( $input['request_text'] ?? '' ) ) );
+	}
 }
 add_action( 'save_post_envelat_dossier', 'envelat_dossier_save_post' );
 

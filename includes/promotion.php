@@ -83,6 +83,7 @@ function envelat_channels_clean( array $rows ): array {
 
 /** Desa el que arriba i, si s'ha demanat, hi afegeix les llistes habituals sense repetir res. */
 function envelat_promo_save( int $id, array $input ): void {
+	$picked = ! empty( $input['pick_add'] );
 	$store = static function ( string $key, array $rows ) use ( $id ) {
 		if ( $rows ) {
 			update_post_meta( $id, "envelat_d_$key", wp_slash( $rows ) );
@@ -95,6 +96,9 @@ function envelat_promo_save( int $id, array $input ): void {
 	}
 	if ( isset( $input['channels'] ) ) {
 		$store( 'channels', envelat_channels_clean( (array) $input['channels'] ) );
+	}
+	if ( $picked ) {
+		envelat_material_pick( $id, $input );
 	}
 	if ( empty( $input['promo_usual'] ) ) {
 		return;
@@ -188,7 +192,9 @@ function envelat_promo_box( WP_Post $post ): void {
 	};
 	echo '<p><label><input type="checkbox" name="envelat_d[promo_usual]" value="1"> ' . esc_html__( 'Add the usual material and channels when saving, with dates counted back from the event', 'envelat-gestio' ) . '</label></p>';
 
-	echo '<h3>' . esc_html__( 'Material', 'envelat-gestio' ) . '</h3><input type="hidden" name="envelat_d[material][0][name]" value="">';
+	echo '<h3>' . esc_html__( 'Material', 'envelat-gestio' ) . '</h3>';
+	envelat_material_picker( $id );
+	echo '<input type="hidden" name="envelat_d[material][0][name]" value="">';
 	$head( array( __( 'What, and its size or format', 'envelat-gestio' ) => '62%', __( 'By', 'envelat-gestio' ) => '14%', __( 'State', 'envelat-gestio' ) => '16%', __( 'Sent by the organiser', 'envelat-gestio' ) => '8%' ) );
 	foreach ( array_merge( $material, array_fill( 0, 2, array( 'name' => '', 'format' => '', 'due' => '', 'state' => 'pending', 'organiser' => true ) ) ) as $i => $row ) {
 		$base = 'envelat_d[material][' . ( $i + 1 ) . ']';
@@ -202,10 +208,7 @@ function envelat_promo_box( WP_Post $post ): void {
 		printf( '</select></td><td><input type="checkbox" name="%s[organiser]" value="1"%s aria-label="%s"></td></tr>', esc_attr( $base ), checked( $row['organiser'], true, false ), esc_attr__( 'Sent by the organiser', 'envelat-gestio' ) );
 	}
 	echo '</tbody></table>';
-	$message = envelat_promo_message( $id );
-	if ( $message ) {
-		echo '<p><label>' . esc_html__( 'Message to ask the organiser for what is missing (copy it)', 'envelat-gestio' ) . '<br><textarea class="large-text" rows="8" readonly>' . esc_textarea( $message ) . '</textarea></label></p>';
-	}
+	envelat_material_request( $id );
 
 	echo '<h3>' . esc_html__( 'Channels', 'envelat-gestio' ) . '</h3><input type="hidden" name="envelat_d[channels][0][name]" value="">';
 	$head( array( __( 'Where', 'envelat-gestio' ) => '70%', __( 'When to publish', 'envelat-gestio' ) => '20%', __( 'Done', 'envelat-gestio' ) => '10%' ) );
