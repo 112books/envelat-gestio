@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:29+0100\n"
+"POT-Creation-Date: 2026-12-31 00:48+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -2674,8 +2674,14 @@ msgid "Promotion: the next 30 days"
 msgstr "Promoció: els pròxims 30 dies"
 
 #: includes/promotion.php:254
-msgid "Nothing pending."
-msgstr "Res pendent."
+msgid "Nothing pending"
+msgstr "Res pendent"
+
+#: includes/promotion.php:254
+msgid ""
+"No material to publish or receive in the next 30 days. Add the channels and "
+"dates inside each proposal and they will show up here."
+msgstr "En els pròxims 30 dies no hi ha cap material per publicar ni per rebre. Afegiu els canals i les dates dins de cada proposta i sortiran aquí."
 
 #: includes/promotion.php:257
 msgid "Action"

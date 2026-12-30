@@ -251,7 +251,7 @@ function envelat_promo_page(): void {
 	sort( $rows );
 	echo '<div class="wrap"><h1>' . esc_html__( 'Promotion: the next 30 days', 'envelat-gestio' ) . '</h1>';
 	if ( ! $rows ) {
-		echo '<p>' . esc_html__( 'Nothing pending.', 'envelat-gestio' ) . '</p></div>';
+		echo '<div class="envelat-empty"><h2>' . esc_html__( 'Nothing pending', 'envelat-gestio' ) . '</h2><p>' . esc_html__( 'No material to publish or receive in the next 30 days. Add the channels and dates inside each proposal and they will show up here.', 'envelat-gestio' ) . '</p></div></div>';
 		return;
 	}
 	echo '<table class="widefat striped" style="max-width:70em"><thead><tr><th>' . esc_html__( 'Date', 'envelat-gestio' ) . '</th><th>' . esc_html__( 'Action', 'envelat-gestio' ) . '</th><th>' . esc_html__( 'What', 'envelat-gestio' ) . '</th><th>' . esc_html__( 'Proposal', 'envelat-gestio' ) . '</th></tr></thead><tbody>';
