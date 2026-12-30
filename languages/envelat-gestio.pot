@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat-gestio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:04+0100\n"
+"POT-Creation-Date: 2026-12-31 00:29+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -736,6 +736,11 @@ msgstr ""
 #: includes/organiser.php:386 includes/people-admin.php:174
 #: includes/profile.php:31 includes/services.php:278
 msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/departments.php:173 includes/settings.php:91
+#: includes/telegram.php:98
+msgid "Departments, event day and Telegram"
 msgstr ""
 
 #: includes/departments.php:173
@@ -2656,6 +2661,10 @@ msgstr ""
 msgid "Add the usual services"
 msgstr ""
 
+#: includes/settings.php:81
+msgid "Privacy texts, web form and organiser file"
+msgstr ""
+
 #: includes/settings.php:81 includes/settings.php:105 includes/settings.php:112
 msgid "Organisers and data"
 msgstr ""
@@ -2735,6 +2744,10 @@ msgstr ""
 
 #: includes/settings.php:113
 msgid "How to pay: bank account, concept, deadlines"
+msgstr ""
+
+#: includes/settings.php:115
+msgid "Channels, access notices and emails"
 msgstr ""
 
 #: includes/settings.php:115 includes/settings.php:124

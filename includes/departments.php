@@ -170,7 +170,7 @@ add_action( 'admin_menu', 'envelat_tasks_menu' );
 
 /** Als ajustos: la llista i, a cadascun, qui n'és el cap. */
 function envelat_departments_settings(): void {
-	echo '<h2 data-tab="' . esc_attr__( 'Programming', 'envelat-gestio' ) . '">' . esc_html__( 'Departments', 'envelat-gestio' ) . '</h2>';
+	echo '<h2 data-icon="smartphone" data-desc="' . esc_attr__( 'Departments, event day and Telegram', 'envelat-gestio' ) . '" data-tab="' . esc_attr__( 'Programming', 'envelat-gestio' ) . '">' . esc_html__( 'Departments', 'envelat-gestio' ) . '</h2>';
 	printf( '<p><label for="envelat-departments">%s</label><br><textarea id="envelat-departments" name="envelat[departments]" rows="6" class="large-text">%s</textarea></p>', esc_html__( 'One department or committee per line. Save to choose who heads each new one.', 'envelat-gestio' ), esc_textarea( (string) envelat_setting( 'departments' ) ?: envelat_default_departments() ) );
 	$users = array( 0 => __( 'Nobody', 'envelat-gestio' ) ) + envelat_dossier_users();
 	echo '<p>';

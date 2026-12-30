@@ -78,7 +78,7 @@ function envelat_gestio_apply_settings( array $settings, array $input ): array {
 add_filter( 'envelat_apply_settings', 'envelat_gestio_apply_settings', 10, 2 );
 
 function envelat_gestio_settings_sections(): void {
-	echo '<h2 data-tab="' . esc_attr__( 'Organisers and data', 'envelat-gestio' ) . '">' . esc_html__( 'Personal data texts', 'envelat-gestio' ) . '</h2><p>' . esc_html__( 'Shown to each person before they accept. Have them reviewed by your legal adviser. Empty uses the template.', 'envelat-gestio' ) . '</p>';
+	echo '<h2 data-icon="shield" data-desc="' . esc_attr__( 'Privacy texts, web form and organiser file', 'envelat-gestio' ) . '" data-tab="' . esc_attr__( 'Organisers and data', 'envelat-gestio' ) . '">' . esc_html__( 'Personal data texts', 'envelat-gestio' ) . '</h2><p>' . esc_html__( 'Shown to each person before they accept. Have them reviewed by your legal adviser. Empty uses the template.', 'envelat-gestio' ) . '</p>';
 	$texts = array(
 		'text_privacy' => __( 'Privacy information', 'envelat-gestio' ),
 		'text_terms'   => __( 'Conditions for projects (optional)', 'envelat-gestio' ),
@@ -88,7 +88,7 @@ function envelat_gestio_settings_sections(): void {
 		printf( '<p><label for="envelat-%1$s">%2$s</label><br><textarea id="envelat-%1$s" name="envelat[%1$s]" rows="%3$d" class="large-text">%4$s</textarea></p>', esc_attr( $key ), esc_html( $label ), 'text_contact' === $key ? 2 : 6, esc_textarea( (string) envelat_setting( $key ) ) );
 	}
 
-	echo '<h2 data-tab="' . esc_attr__( 'Programming', 'envelat-gestio' ) . '">' . esc_html__( 'Event day', 'envelat-gestio' ) . '</h2>';
+	echo '<h2 data-icon="smartphone" data-desc="' . esc_attr__( 'Departments, event day and Telegram', 'envelat-gestio' ) . '" data-tab="' . esc_attr__( 'Programming', 'envelat-gestio' ) . '">' . esc_html__( 'Event day', 'envelat-gestio' ) . '</h2>';
 	$day = array(
 		'day_phones'         => array( __( 'Essential phones, one per line as "Name | number", the most trusted first. 112 is always there.', 'envelat-gestio' ), '' ),
 		'day_checklist'      => array( __( 'Opening and closing checklist, one item per line', 'envelat-gestio' ), envelat_day_default_checklist() ),
@@ -112,7 +112,7 @@ function envelat_gestio_settings_sections(): void {
 	echo '<h2 data-tab="' . esc_attr__( 'Organisers and data', 'envelat-gestio' ) . '">' . esc_html__( 'File for the organiser', 'envelat-gestio' ) . '</h2>';
 	printf( '<p><label for="envelat-payment_info">%s</label><br><textarea id="envelat-payment_info" name="envelat[payment_info]" rows="4" class="large-text">%s</textarea></p>', esc_html__( 'How to pay: bank account, concept, deadlines', 'envelat-gestio' ), esc_textarea( (string) envelat_setting( 'payment_info' ) ) );
 
-	echo '<h2 data-tab="' . esc_attr__( 'Promotion and notices', 'envelat-gestio' ) . '">' . esc_html__( 'Promotion', 'envelat-gestio' ) . '</h2>';
+	echo '<h2 data-icon="megaphone" data-desc="' . esc_attr__( 'Channels, access notices and emails', 'envelat-gestio' ) . '" data-tab="' . esc_attr__( 'Promotion and notices', 'envelat-gestio' ) . '">' . esc_html__( 'Promotion', 'envelat-gestio' ) . '</h2>';
 	foreach ( array(
 		'promo_material' => array( __( 'Usual material, one per line as "Name | size or format | days before"', 'envelat-gestio' ), envelat_promo_default_material() ),
 		'promo_channels' => array( __( 'Usual channels, one per line as "Name | days before"', 'envelat-gestio' ), envelat_promo_default_channels() ),
