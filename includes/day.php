@@ -252,15 +252,16 @@ function envelat_call_buttons( string $number, string $name, string $whatsapp = 
 	$mobile = static function ( string $n ): string {
 		return str_starts_with( $n, '+' ) && ! preg_match( '/^\+34[89]/', $n ) ? substr( $n, 1 ) : '';
 	};
-	$wa     = $mobile( envelat_tel( $whatsapp ?: $number ) );
-	if ( $wa && ! envelat_setting( 'day_no_whatsapp' ) ) {
-		/* translators: %s: persona. */
-		$out .= ' <a class="call alt" href="https://wa.me/' . esc_attr( $wa ) . '" rel="noopener" aria-label="' . esc_attr( sprintf( __( 'WhatsApp to %s', 'envelat-gestio' ), $name ) ) . '">WhatsApp</a>';
-	}
+	// Telegram davant: és el que fa servir el seguiment. WhatsApp, com a segona opció.
 	$tg = $telegram ?: ( $mobile( $tel ) ? '+' . $mobile( $tel ) : '' );
 	if ( $tg && ! envelat_setting( 'day_no_telegram' ) ) {
 		/* translators: %s: persona. */
 		$out .= ' <a class="call alt" href="https://t.me/' . esc_attr( $tg ) . '" rel="noopener" aria-label="' . esc_attr( sprintf( __( 'Telegram to %s', 'envelat-gestio' ), $name ) ) . '">Telegram</a>';
+	}
+	$wa     = $mobile( envelat_tel( $whatsapp ?: $number ) );
+	if ( $wa && ! envelat_setting( 'day_no_whatsapp' ) ) {
+		/* translators: %s: persona. */
+		$out .= ' <a class="call alt" href="https://wa.me/' . esc_attr( $wa ) . '" rel="noopener" aria-label="' . esc_attr( sprintf( __( 'WhatsApp to %s', 'envelat-gestio' ), $name ) ) . '">WhatsApp</a>';
 	}
 	return trim( $out );
 }
