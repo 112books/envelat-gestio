@@ -270,7 +270,18 @@ function envelat_programme_current(): string {
 	// phpcs:ignore WordPress.Security.NonceVerification -- només decideix quin menú es marca.
 	return 'envelat-settings' === sanitize_key( $_GET['page'] ?? '' ) ? 'edit.php?post_type=envelat_event&page=envelat-settings' : '';
 }
-add_filter( 'parent_file', static fn( $parent ) => envelat_programme_current() ? ENVELAT_MENU : $parent );
+add_filter(
+	'parent_file',
+	static function ( $parent ) {
+		if ( ! envelat_programme_current() ) {
+			return $parent;
+		}
+		// En una pàgina de connector el WordPress torna a calcular el pare després d'aquest filtre:
+		// cal dir-li també que el menú de l'agenda és, aquí, el de programació.
+		$GLOBALS['_wp_real_parent_file']['edit.php?post_type=envelat_event'] = ENVELAT_MENU;
+		return ENVELAT_MENU;
+	}
+);
 add_filter( 'submenu_file', static fn( $file ) => envelat_programme_current() ?: $file );
 
 /* La pantalla del dia és per al mòbil i no té menú: s'obre en una pestanya nova. */
