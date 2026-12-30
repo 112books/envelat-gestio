@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 23:07+0100\n"
+"POT-Creation-Date: 2026-12-31 00:04+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -410,7 +410,8 @@ msgstr[1] "%d expedients tenen coses per resoldre."
 msgid "Event day on the phone"
 msgstr "Dia de l’esdeveniment al mòbil"
 
-#: includes/dashboard.php:27 includes/programme.php:12
+#: includes/dashboard.php:27 includes/departments.php:173
+#: includes/programme.php:12 includes/settings.php:91 includes/telegram.php:98
 msgid "Programming"
 msgstr "Programació"
 
@@ -493,188 +494,188 @@ msgstr ""
 msgid "Call %s"
 msgstr "Truca a %s"
 
-#: includes/day.php:249 includes/day.php:441
+#: includes/day.php:249 includes/day.php:442
 msgid "Call"
 msgstr "Truca"
 
-#: includes/day.php:258
-#, php-format
-msgid "WhatsApp to %s"
-msgstr "WhatsApp a %s"
-
-#: includes/day.php:263
+#: includes/day.php:259
 #, php-format
 msgid "Telegram to %s"
 msgstr "Telegram a %s"
 
-#: includes/day.php:293
+#: includes/day.php:264
+#, php-format
+msgid "WhatsApp to %s"
+msgstr "WhatsApp a %s"
+
+#: includes/day.php:294
 msgid "Has tasks"
 msgstr "Té tasques"
 
-#: includes/day.php:298 includes/services.php:264
+#: includes/day.php:299 includes/services.php:264
 msgid "Provider"
 msgstr "Proveïdor"
 
-#: includes/day.php:301 includes/day.php:340
+#: includes/day.php:302 includes/day.php:341
 msgid "Nobody assigned yet."
 msgstr "Encara no hi ha ningú assignat."
 
-#: includes/day.php:306
+#: includes/day.php:307
 msgid "No phone"
 msgstr "Sense telèfon"
 
-#: includes/day.php:325
+#: includes/day.php:326
 #, php-format
 msgid "Day %1$d · %2$s"
 msgstr "Dia %1$d · %2$s"
 
-#: includes/day.php:326
+#: includes/day.php:327
 #, php-format
 msgid "%1$d of %2$d steps done"
 msgstr "%1$d de %2$d passos fets"
 
-#: includes/day.php:341 includes/departments.php:129
+#: includes/day.php:342 includes/departments.php:129
 #: includes/departments.php:135 includes/dossier-admin.php:97
 #: includes/organiser.php:187 includes/promotion.php:211
 #: includes/promotion.php:217
 msgid "Done"
 msgstr "Feta"
 
-#: includes/day.php:342
+#: includes/day.php:343
 msgid "Closing protocol"
 msgstr "Protocol de tancament"
 
-#: includes/day.php:347
+#: includes/day.php:348
 msgid "No times written for this event yet."
 msgstr "Encara no hi ha horaris escrits per a aquest esdeveniment."
 
-#: includes/day.php:362 includes/profile.php:84
+#: includes/day.php:363 includes/profile.php:84
 msgid "All my events"
 msgstr "Tots els meus esdeveniments"
 
-#: includes/day.php:365
+#: includes/day.php:366
 msgid "I’m here!"
 msgstr "Ja hi soc!"
 
-#: includes/day.php:371
+#: includes/day.php:372
 msgid "Already here:"
 msgstr "Ja hi són:"
 
-#: includes/day.php:372
+#: includes/day.php:373
 msgid "The day"
 msgstr "El dia"
 
-#: includes/day.php:372 includes/day.php:414
+#: includes/day.php:373 includes/day.php:415
 msgid "Contacts"
 msgstr "Contactes"
 
-#: includes/day.php:378 includes/departments.php:167
+#: includes/day.php:379 includes/departments.php:167
 #: includes/dossier-admin.php:92
 msgid "Tasks"
 msgstr "Tasques"
 
-#: includes/day.php:387
+#: includes/day.php:388
 msgid "Opening and closing"
 msgstr "Obertura i tancament"
 
-#: includes/day.php:391
+#: includes/day.php:392
 msgid "State of the room, lost property, material not collected"
 msgstr "Estat de la sala, objectes perduts, material sense recollir"
 
-#: includes/day.php:394
+#: includes/day.php:395
 msgid "Counters"
 msgstr "Comptadors"
 
-#: includes/day.php:397
+#: includes/day.php:398
 msgid "Subtract 1:"
 msgstr "Treu 1:"
 
-#: includes/day.php:397
+#: includes/day.php:398
 msgid "Add 1:"
 msgstr "Suma 1:"
 
-#: includes/day.php:397
+#: includes/day.php:398
 msgid "Add 5:"
 msgstr "Suma 5:"
 
-#: includes/day.php:399
+#: includes/day.php:400
 msgid "Main audience"
 msgstr "Públic principal"
 
-#: includes/day.php:403
+#: includes/day.php:404
 msgid "Incidents"
 msgstr "Incidències"
 
-#: includes/day.php:404 includes/people-admin.php:110 includes/people.php:131
+#: includes/day.php:405 includes/people-admin.php:110 includes/people.php:131
 msgid "Kind"
 msgstr "Classe"
 
-#: includes/day.php:408
+#: includes/day.php:409
 msgid "What has happened (no names of the people affected)"
 msgstr "Què ha passat (sense noms de les persones afectades)"
 
-#: includes/day.php:408
+#: includes/day.php:409
 msgid "How it was solved"
 msgstr "Com s’ha resolt"
 
-#: includes/day.php:408
+#: includes/day.php:409
 msgid "Note the incident"
 msgstr "Apunta la incidència"
 
-#: includes/day.php:412
+#: includes/day.php:413
 msgid "Emergencies and essential phones"
 msgstr "Emergències i telèfons imprescindibles"
 
-#: includes/day.php:419 includes/dossier.php:339
+#: includes/day.php:420 includes/dossier.php:339
 msgid "Closing not confirmed"
 msgstr "Tancament sense confirmar"
 
-#: includes/day.php:422 includes/day.php:434 includes/day.php:505
+#: includes/day.php:423 includes/day.php:435 includes/day.php:506
 msgid "All correct"
 msgstr "Tot correcte"
 
-#: includes/day.php:424 includes/day.php:507 includes/dossier.php:337
+#: includes/day.php:425 includes/day.php:508 includes/dossier.php:337
 #, php-format
 msgid "Closing, something missing: %s"
 msgstr "Tancament, falta alguna cosa: %s"
 
-#: includes/day.php:430
+#: includes/day.php:431
 msgid "End of the event"
 msgstr "Final de l’acte"
 
-#: includes/day.php:435
+#: includes/day.php:436
 msgid "If something is missing, write what"
 msgstr "Si falta alguna cosa, escriviu què"
 
-#: includes/day.php:436
+#: includes/day.php:437
 msgid "Something is missing"
 msgstr "Falta alguna cosa"
 
-#: includes/day.php:441
+#: includes/day.php:442
 msgid "Emergencies"
 msgstr "Emergències"
 
-#: includes/day.php:483
+#: includes/day.php:484
 msgid "Saved."
 msgstr "Desat."
 
-#: includes/day.php:488
+#: includes/day.php:489
 msgid "My events"
 msgstr "Els meus esdeveniments"
 
-#: includes/day.php:491
+#: includes/day.php:492
 msgid "You have no events in the coming month."
 msgstr "No teniu cap esdeveniment el mes que ve."
 
-#: includes/day.php:503
+#: includes/day.php:504
 msgid "Everything is saved."
 msgstr "Tot està desat."
 
-#: includes/day.php:504
+#: includes/day.php:505
 msgid "You are checked in"
 msgstr "Ja hi sou"
 
-#: includes/day.php:508
+#: includes/day.php:509
 msgid ""
 "There are notes not sent yet. They stay on this phone until you log in "
 "again. Log out anyway?"
@@ -682,36 +683,36 @@ msgstr ""
 "Hi ha anotacions que encara no s’han enviat. Es quedaran en aquest telèfon "
 "fins que torneu a entrar. Voleu sortir igualment?"
 
-#: includes/day.php:509
+#: includes/day.php:510
 msgid "Saved on the phone. It will be sent when there is coverage."
 msgstr "Desat al telèfon. S’enviarà quan hi hagi cobertura."
 
-#: includes/day.php:510
+#: includes/day.php:511
 msgid "Your session has ended. Log in again to send what is waiting."
 msgstr "La sessió s’ha acabat. Torneu a entrar per enviar el que queda."
 
-#: includes/day.php:513 includes/day.php:592 includes/dossier.php:20
+#: includes/day.php:514 includes/day.php:593 includes/dossier.php:20
 #: includes/invite.php:102 includes/settings.php:91
 msgid "Event day"
 msgstr "Dia de l’esdeveniment"
 
-#: includes/day.php:514 includes/profile.php:84
+#: includes/day.php:515 includes/profile.php:84
 msgid "My profile"
 msgstr "El meu perfil"
 
-#: includes/day.php:514
+#: includes/day.php:515
 msgid "Log out"
 msgstr "Surt"
 
-#: includes/day.php:575
+#: includes/day.php:576
 msgid "Phone for event days"
 msgstr "Telèfon per als dies d’esdeveniment"
 
-#: includes/day.php:575
+#: includes/day.php:576
 msgid "Shown to the team on the event day screen."
 msgstr "El veu l’equip a la pantalla del dia."
 
-#: includes/day.php:592
+#: includes/day.php:593
 msgid "Open the phone screen"
 msgstr "Obre la pantalla del telèfon"
 
@@ -1079,7 +1080,7 @@ msgid "Programmed by"
 msgstr "Qui ho programa"
 
 #: includes/dossier-admin.php:49 includes/dossier-admin.php:153
-#: includes/programme.php:189
+#: includes/programme.php:191
 msgid "Phase"
 msgstr "Fase"
 
@@ -1741,7 +1742,7 @@ msgstr "A qui trucar en cas d’urgència"
 msgid "Phase:"
 msgstr "Fase:"
 
-#: includes/organiser.php:187 includes/programme.php:232
+#: includes/organiser.php:187 includes/programme.php:234
 msgid "Pending"
 msgstr "Pendent"
 
@@ -2436,23 +2437,23 @@ msgstr "Desa el meu perfil"
 msgid "Settings"
 msgstr "Ajustos"
 
-#: includes/programme.php:138
+#: includes/programme.php:140
 msgid "Scheduled: it is on the website."
 msgstr "Programada: ja és al web."
 
-#: includes/programme.php:138
+#: includes/programme.php:140
 msgid "View"
 msgstr "Mira-la"
 
-#: includes/programme.php:138
+#: includes/programme.php:140
 msgid "Edit the public event"
 msgstr "Edita l’esdeveniment públic"
 
-#: includes/programme.php:139
+#: includes/programme.php:141
 msgid "Update the website"
 msgstr "Actualitza al web"
 
-#: includes/programme.php:139
+#: includes/programme.php:141
 msgid ""
 "The website will take the title, description, dates and rooms of the "
 "proposal. Have you saved your changes?"
@@ -2460,56 +2461,56 @@ msgstr ""
 "El web agafarà el títol, la descripció, les dates i les sales de la "
 "proposta. Heu desat els canvis?"
 
-#: includes/programme.php:140
+#: includes/programme.php:142
 msgid "Changes to the proposal do not reach the website on their own."
 msgstr "Els canvis de la proposta no passen sols al web."
 
-#: includes/programme.php:143
+#: includes/programme.php:145
 msgid "Internal: the public cannot see it."
 msgstr "Intern: el públic no el veu."
 
-#: includes/programme.php:145
+#: includes/programme.php:147
 msgid "To publish it, it must be accepted, dated and saved."
 msgstr "Per publicar-la cal que estigui acceptada, amb data i desada."
 
-#: includes/programme.php:147
+#: includes/programme.php:149
 msgid "The person responsible for the proposal publishes it."
 msgstr "La publica la persona responsable de la proposta."
 
-#: includes/programme.php:149
+#: includes/programme.php:151
 msgid "Publish on the website"
 msgstr "Publica al web"
 
-#: includes/programme.php:149
+#: includes/programme.php:151
 msgid ""
 "It will appear on the public website right now. Have you saved your changes?"
 msgstr "Sortirà ara mateix al web públic. Heu desat els canvis?"
 
-#: includes/programme.php:155
+#: includes/programme.php:157
 msgid "Public website"
 msgstr "Web públic"
 
-#: includes/programme.php:163
+#: includes/programme.php:165
 msgid "It could not be published."
 msgstr "No s’ha pogut publicar."
 
-#: includes/programme.php:172
+#: includes/programme.php:174
 msgid "On the website"
 msgstr "Al web"
 
-#: includes/programme.php:178
+#: includes/programme.php:180
 msgid "Scheduled"
 msgstr "Programada"
 
-#: includes/programme.php:189
+#: includes/programme.php:191
 msgid "All phases"
 msgstr "Totes les fases"
 
-#: includes/programme.php:231
+#: includes/programme.php:233
 msgid "Approved"
 msgstr "Aprovades"
 
-#: includes/programme.php:233
+#: includes/programme.php:235
 msgid "Discarded"
 msgstr "Descartades"
 
@@ -2858,6 +2859,10 @@ msgstr "Preu i condicions"
 msgid "Add the usual services"
 msgstr "Afegeix els serveis habituals"
 
+#: includes/settings.php:81 includes/settings.php:105 includes/settings.php:112
+msgid "Organisers and data"
+msgstr "Formularis i dades"
+
 #: includes/settings.php:81
 msgid "Personal data texts"
 msgstr "Textos de dades personals"
@@ -2942,6 +2947,11 @@ msgstr "Nota per als actes de partits polítics (arriben marcats per valorar)"
 #: includes/settings.php:113
 msgid "How to pay: bank account, concept, deadlines"
 msgstr "Com pagar: compte bancari, concepte, terminis"
+
+#: includes/settings.php:115 includes/settings.php:124
+#: includes/settings.php:133
+msgid "Promotion and notices"
+msgstr "Difusió i avisos"
 
 #: includes/settings.php:117
 msgid "Usual material, one per line as \"Name | size or format | days before\""

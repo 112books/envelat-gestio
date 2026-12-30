@@ -95,7 +95,7 @@ function envelat_telegram_line( int $id, array $op, int $user ): string {
 
 function envelat_telegram_settings(): void {
 	$has = (bool) envelat_setting( 'telegram_token' ) || defined( 'ENVELAT_TELEGRAM_TOKEN' );
-	echo '<h2>' . esc_html__( 'Telegram follow-up', 'envelat-gestio' ) . '</h2>';
+	echo '<h2 data-tab="' . esc_attr__( 'Programming', 'envelat-gestio' ) . '">' . esc_html__( 'Telegram follow-up', 'envelat-gestio' ) . '</h2>';
 	echo '<p>' . esc_html__( 'Optional. The team follows big events in Telegram: who has arrived, steps done, incidents and the closing. Automatic follow-up only works with Telegram, not with WhatsApp.', 'envelat-gestio' ) . '</p>';
 	$steps = array(
 		__( 'In Telegram, search for @BotFather (the official account, with the blue tick), press Start and write /newbot.', 'envelat-gestio' ),
