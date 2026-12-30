@@ -83,8 +83,10 @@ function envelat_publish_data( int $id ): ?array {
 
 /** Decideix que surti la persona responsable, o un administrador. */
 function envelat_can_publish( int $id ): bool {
-	return current_user_can( ENVELAT_DOSSIER_CAP )
+	$can = current_user_can( ENVELAT_DOSSIER_CAP )
 		&& ( current_user_can( 'manage_options' ) || (int) envelat_dossier_get( $id, 'responsible' ) === get_current_user_id() );
+	// Cada entitat hi pot posar la seva regla de qui publica.
+	return (bool) apply_filters( 'envelat_can_publish', $can, $id );
 }
 
 /** L'esdeveniment públic d'aquesta proposta, o 0. Un web amb calendari propi el diu amb el filtre. */
