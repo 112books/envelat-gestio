@@ -260,3 +260,21 @@ function envelat_programme_legend( string $type ): void {
 	echo '</span>';
 }
 add_action( 'restrict_manage_posts', 'envelat_programme_legend', 20 );
+
+/* El que penja d'altres menús (sales, ajustos) es queda dins de Programació. */
+function envelat_programme_current(): string {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( $screen && 'envelat_space' === $screen->taxonomy ) {
+		return 'edit-tags.php?taxonomy=envelat_space&amp;post_type=envelat_event';
+	}
+	// phpcs:ignore WordPress.Security.NonceVerification -- només decideix quin menú es marca.
+	return 'envelat-settings' === sanitize_key( $_GET['page'] ?? '' ) ? 'edit.php?post_type=envelat_event&page=envelat-settings' : '';
+}
+add_filter( 'parent_file', static fn( $parent ) => envelat_programme_current() ? ENVELAT_MENU : $parent );
+add_filter( 'submenu_file', static fn( $file ) => envelat_programme_current() ?: $file );
+
+/* La pantalla del dia és per al mòbil i no té menú: s'obre en una pestanya nova. */
+function envelat_programme_day_tab(): void {
+	echo '<script>document.querySelectorAll("#adminmenu a[href*=\'envelat_day=1\']").forEach(function(a){a.target="_blank";a.rel="noopener";});</script>';
+}
+add_action( 'admin_print_footer_scripts', 'envelat_programme_day_tab' );
