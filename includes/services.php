@@ -86,6 +86,78 @@ function envelat_service_save( int $id, array $input ): void {
 	}
 }
 
+/** Qui ho dona: la casa o algú de fora. */
+function envelat_service_origins(): array {
+	return array(
+		'own'      => __( 'Our own', 'envelat-gestio' ),
+		'external' => __( 'External', 'envelat-gestio' ),
+	);
+}
+
+/** @return array{own:int,external:int} el que sumen les línies del pressupost segons qui les dona, en cèntims. */
+function envelat_budget_by_origin( int $dossier ): array {
+	$out = array( 'own' => 0, 'external' => 0 );
+	foreach ( envelat_budget( $dossier )['lines'] as $line ) {
+		if ( ! $line['included'] ) {
+			// Una línia escrita a mà amb proveïdor també és de fora.
+			$external = $line['service'] ? envelat_service( $line['service'] )['external'] : (bool) $line['provider'];
+			$out[ $external ? 'external' : 'own' ] += (int) round( $line['qty'] * $line['price'] );
+		}
+	}
+	return $out;
+}
+
+/** La condició per llistar només els propis o només els externs. */
+function envelat_service_origin_query( string $origin ): array {
+	if ( 'external' === $origin ) {
+		return array( array( 'key' => 'envelat_s_external', 'value' => '1' ) );
+	}
+	return 'own' === $origin ? array( array( 'key' => 'envelat_s_external', 'compare' => 'NOT EXISTS' ) ) : array();
+}
+
+function envelat_service_columns( array $columns ): array {
+	return array( 'cb' => $columns['cb'] ?? '', 'title' => $columns['title'] ?? '', 'envelat_origin' => __( 'Provided by', 'envelat-gestio' ), 'envelat_provider' => __( 'Usual provider', 'envelat-gestio' ), 'envelat_price' => __( 'Price', 'envelat-gestio' ) );
+}
+add_filter( 'manage_envelat_service_posts_columns', 'envelat_service_columns' );
+
+function envelat_service_column( string $column, int $id ): void {
+	$data = envelat_service( $id );
+	if ( 'envelat_origin' === $column ) {
+		echo esc_html( envelat_service_origins()[ $data['external'] ? 'external' : 'own' ] );
+	} elseif ( 'envelat_provider' === $column ) {
+		echo esc_html( envelat_suppliers()[ $data['provider'] ] ?? '—' );
+	} elseif ( 'envelat_price' === $column ) {
+		echo esc_html( $data['price'] ? envelat_money( $data['price'] ) . ' € ' . envelat_service_units()[ $data['unit'] ] : '—' );
+	}
+}
+add_action( 'manage_envelat_service_posts_custom_column', 'envelat_service_column', 10, 2 );
+
+function envelat_service_filter( string $type ): void {
+	if ( 'envelat_service' !== $type ) {
+		return;
+	}
+	// phpcs:ignore WordPress.Security.NonceVerification -- només tria què es llista.
+	$chosen = sanitize_key( $_GET['envelat_origin'] ?? '' );
+	echo '<label class="screen-reader-text" for="envelat-origin">' . esc_html__( 'Provided by', 'envelat-gestio' ) . '</label><select id="envelat-origin" name="envelat_origin"><option value="">' . esc_html__( 'Our own and external', 'envelat-gestio' ) . '</option>';
+	foreach ( envelat_service_origins() as $key => $label ) {
+		echo '<option value="' . esc_attr( $key ) . '"' . selected( $chosen, $key, false ) . '>' . esc_html( $label ) . '</option>';
+	}
+	echo '</select>';
+}
+add_action( 'restrict_manage_posts', 'envelat_service_filter' );
+
+function envelat_service_list_query( WP_Query $query ): void {
+	if ( ! is_admin() || ! $query->is_main_query() || 'envelat_service' !== $query->get( 'post_type' ) ) {
+		return;
+	}
+	// phpcs:ignore WordPress.Security.NonceVerification -- només tria què es llista.
+	$filter = envelat_service_origin_query( sanitize_key( $_GET['envelat_origin'] ?? '' ) );
+	if ( $filter ) {
+		$query->set( 'meta_query', $filter );
+	}
+}
+add_action( 'pre_get_posts', 'envelat_service_list_query' );
+
 /** Els serveis habituals, per no començar de zero. Només quan el catàleg és buit. */
 function envelat_services_seed(): int {
 	if ( ! current_user_can( ENVELAT_DOSSIER_CAP ) || get_posts( array( 'post_type' => 'envelat_service', 'post_status' => 'any', 'numberposts' => 1 ) ) ) {
@@ -240,10 +312,10 @@ function envelat_budget_print_html( int $dossier ): string {
 }
 
 function envelat_budget_box( WP_Post $post ): void {
-	$services  = array( 0 => '—' );
+	$services = array( 'own' => array(), 'external' => array() );
 	foreach ( get_posts( array( 'post_type' => 'envelat_service', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC' ) ) as $service ) {
 		$data                       = envelat_service( $service->ID );
-		$services[ $service->ID ] = $data['name'] . ( $data['price'] ? ' · ' . envelat_money( $data['price'] ) . ' € ' . envelat_service_units()[ $data['unit'] ] : '' );
+		$services[ $data['external'] ? 'external' : 'own' ][ $service->ID ] = $data['name'] . ( $data['price'] ? ' · ' . envelat_money( $data['price'] ) . ' € ' . envelat_service_units()[ $data['unit'] ] : '' );
 	}
 	$suppliers = array( 0 => '—' ) + envelat_suppliers();
 	$budget    = envelat_budget( $post->ID );
@@ -253,7 +325,17 @@ function envelat_budget_box( WP_Post $post ): void {
 		$n = $i + 1;
 		/* translators: %d: número de línia. */
 		echo '<fieldset style="margin-bottom:.4em"><legend class="screen-reader-text">' . esc_html( sprintf( __( 'Budget line %d', 'envelat-gestio' ), $n ) ) . '</legend>';
-		envelat_dossier_select( "envelat_d[budget][$n][service]", $services, $line['service'], __( 'Service', 'envelat-gestio' ) );
+		echo '<label style="display:inline-block;margin:0 1em .8em 0">' . esc_html__( 'Service', 'envelat-gestio' ) . '<br><select name="' . esc_attr( "envelat_d[budget][$n][service]" ) . '"><option value="0">—</option>';
+		foreach ( array( 'own' => __( 'Our own', 'envelat-gestio' ), 'external' => __( 'External suppliers', 'envelat-gestio' ) ) as $group => $label ) {
+			if ( $services[ $group ] ) {
+				echo '<optgroup label="' . esc_attr( $label ) . '">';
+				foreach ( $services[ $group ] as $id => $name ) {
+					echo '<option value="' . (int) $id . '"' . selected( (int) $line['service'], $id, false ) . '>' . esc_html( $name ) . '</option>';
+				}
+				echo '</optgroup>';
+			}
+		}
+		echo '</select></label>';
 		printf( '<label style="display:inline-block;margin:0 1em .8em 0">%s<br><input type="text" name="envelat_d[budget][%d][text]" value="%s"></label>', esc_html__( 'Concept', 'envelat-gestio' ), (int) $n, esc_attr( $line['text'] ) );
 		printf( '<label style="display:inline-block;margin:0 1em .8em 0">%s<br><input type="text" name="envelat_d[budget][%d][qty]" value="%s" size="4" inputmode="decimal"></label>', esc_html__( 'Quantity', 'envelat-gestio' ), (int) $n, esc_attr( '' === $line['qty'] ? '' : str_replace( '.', ',', (string) $line['qty'] ) ) );
 		printf( '<label style="display:inline-block;margin:0 1em .8em 0">%s<br><input type="text" name="envelat_d[budget][%d][price]" value="%s" size="8" inputmode="decimal"></label>', esc_html__( 'Price', 'envelat-gestio' ), (int) $n, esc_attr( null === $line['price'] ? '' : number_format( $line['price'] / 100, 2, ',', '' ) ) );
@@ -266,6 +348,9 @@ function envelat_budget_box( WP_Post $post ): void {
 	}
 	printf( '<p><label>%s <input type="number" min="0" max="50" name="envelat_d[vat]" value="%d" class="small-text"></label> <label>%s <input type="text" name="envelat_d[deposit]" value="%s" size="8" inputmode="decimal"></label></p>', esc_html__( 'VAT % to add (0 if prices already include it)', 'envelat-gestio' ), (int) $budget['vat_rate'], esc_html__( 'Deposit', 'envelat-gestio' ), esc_attr( $budget['deposit'] ? number_format( $budget['deposit'] / 100, 2, ',', '' ) : '' ) );
 	if ( $budget['lines'] ) {
+		$split = envelat_budget_by_origin( $post->ID );
+		/* translators: 1: amount of own services, 2: amount of external ones. */
+		echo '<p>' . esc_html( sprintf( __( 'Our own: %1$s € · External suppliers: %2$s € (before VAT)', 'envelat-gestio' ), envelat_money( $split['own'] ), envelat_money( $split['external'] ) ) ) . '</p>';
 		$url = wp_nonce_url( admin_url( "admin-post.php?action=envelat_budget&dossier=$post->ID" ), "envelat_budget_$post->ID" );
 		/* translators: %s: import total. */
 		echo '<p><strong>' . esc_html( sprintf( __( 'Total: %s €', 'envelat-gestio' ), envelat_money( $budget['total'] ) ) ) . '</strong> <a class="button" href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html__( 'Version to send (print or PDF)', 'envelat-gestio' ) . '</a></p>';
@@ -290,9 +375,12 @@ function envelat_service_box( WP_Post $post ): void {
 	envelat_dossier_select( 'envelat_s[unit]', envelat_service_units(), $data['unit'], __( 'Unit', 'envelat-gestio' ) );
 	envelat_dossier_select( 'envelat_s[provider]', array( 0 => '—' ) + envelat_suppliers(), $data['provider'], __( 'Usual provider', 'envelat-gestio' ) );
 	echo '</p>';
-	foreach ( array( 'included' => __( 'Included in the use of the space (not charged apart)', 'envelat-gestio' ), 'external' => __( 'Given by someone outside the organisation', 'envelat-gestio' ) ) as $key => $label ) {
-		printf( '<p><label><input type="hidden" name="envelat_s[%1$s]" value="0"><input type="checkbox" name="envelat_s[%1$s]" value="1"%2$s> %3$s</label></p>', esc_attr( $key ), checked( $data[ $key ], true, false ), esc_html( $label ) );
+	echo '<fieldset><legend><strong>' . esc_html__( 'Provided by', 'envelat-gestio' ) . '</strong></legend>';
+	foreach ( array( '0' => __( 'Our own: the team or our equipment', 'envelat-gestio' ), '1' => __( 'An external supplier', 'envelat-gestio' ) ) as $value => $label ) {
+		printf( '<p><label><input type="radio" name="envelat_s[external]" value="%s"%s> %s</label></p>', esc_attr( (string) $value ), checked( $data['external'], (bool) $value, false ), esc_html( $label ) );
 	}
+	echo '</fieldset>';
+	printf( '<p><label><input type="hidden" name="envelat_s[included]" value="0"><input type="checkbox" name="envelat_s[included]" value="1"%s> %s</label></p>', checked( $data['included'], true, false ), esc_html__( 'Included in the use of the space (not charged apart)', 'envelat-gestio' ) );
 	echo '<p><label>' . esc_html__( 'Units you have (only for material: warns when two events ask for more)', 'envelat-gestio' ) . ' <input type="number" min="0" name="envelat_s[stock]" value="' . esc_attr( $data['stock'] ? (string) $data['stock'] : '' ) . '" class="small-text"></label></p>';
 	echo '<p><label>' . esc_html__( 'Conditions or technical details (shown on the budget)', 'envelat-gestio' ) . '<br><textarea name="envelat_s[conditions]" rows="3" class="large-text">' . esc_textarea( $data['conditions'] ) . '</textarea></label></p>';
 }
