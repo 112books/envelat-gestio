@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 09:59+0100\n"
+"POT-Creation-Date: 2026-12-31 10:03+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -136,43 +136,43 @@ msgstr "Vull participar"
 msgid "Incident"
 msgstr "Incidència"
 
-#: includes/contact.php:22
-msgid "Cultural, social or community activity"
-msgstr "Activitat cultural, social o comunitària"
-
-#: includes/contact.php:23
-msgid "Filming or photography"
-msgstr "Rodatge o fotografia"
-
-#: includes/contact.php:24
+#: includes/contact.php:35
 msgid "Private party (wedding, birthday, friends)"
 msgstr "Festa privada (boda, aniversari, amics)"
 
-#: includes/contact.php:25
+#: includes/contact.php:36
 msgid "Event of a political party"
 msgstr "Acte d’un partit polític"
 
-#: includes/contact.php:26
+#: includes/contact.php:46
+msgid "Cultural, social or community activity"
+msgstr "Activitat cultural, social o comunitària"
+
+#: includes/contact.php:47
+msgid "Filming or photography"
+msgstr "Rodatge o fotografia"
+
+#: includes/contact.php:48
 msgid "Something else"
 msgstr "Una altra cosa"
 
-#: includes/contact.php:32
+#: includes/contact.php:61
 msgid "Propose a one-off activity"
 msgstr "Proposar una activitat puntual"
 
-#: includes/contact.php:33
+#: includes/contact.php:62
 msgid "Residency as a group"
 msgstr "Residència com a col·lectiu"
 
-#: includes/contact.php:34
+#: includes/contact.php:63
 msgid "Volunteering"
 msgstr "Voluntariat"
 
-#: includes/contact.php:35
+#: includes/contact.php:64
 msgid "Other"
 msgstr "Altres"
 
-#: includes/contact.php:44
+#: includes/contact.php:73
 msgid ""
 "We do not lend our spaces for private parties (weddings, birthdays, "
 "gatherings of friends or similar)."
@@ -180,7 +180,7 @@ msgstr ""
 "No cedim els espais per a festes privades de particulars (bodes, "
 "aniversaris, trobades d’amics ni similars)."
 
-#: includes/contact.php:45
+#: includes/contact.php:74
 msgid ""
 "Events of political parties are assessed one by one; sending this form does "
 "not mean acceptance."
@@ -188,181 +188,186 @@ msgstr ""
 "Els actes de partits polítics es valoren un per un; enviar aquest formulari "
 "no vol dir que s’accepti."
 
-#: includes/contact.php:69
+#: includes/contact.php:98
 msgid "It could not be sent. Reload the page and try again in a few seconds."
 msgstr ""
 "No s’ha pogut enviar. Torneu a carregar la pàgina i proveu-ho d’aquí a uns "
 "segons."
 
-#: includes/contact.php:72
+#: includes/contact.php:101
 msgid "Too many messages in a short time. Try again in an hour or call us."
 msgstr ""
 "Massa missatges en poc temps. Proveu-ho d’aquí a una hora o truqueu-nos."
 
-#: includes/contact.php:90
+#: includes/contact.php:119
 msgid "Choose what you need."
 msgstr "Trieu què necessiteu."
 
-#: includes/contact.php:93
+#: includes/contact.php:122
 msgid "Write your name, a correct email address and your message."
 msgstr "Escriviu el vostre nom, un correu correcte i el missatge."
 
-#: includes/contact.php:96
+#: includes/contact.php:125
 msgid "You must accept how your data is handled."
 msgstr "Cal que accepteu com es tracten les vostres dades."
 
-#: includes/contact.php:103
+#: includes/contact.php:132
 msgid "Say what kind of activity it is."
 msgstr "Digueu quin tipus d’activitat és."
 
-#: includes/contact.php:106
+#: includes/contact.php:135
 msgid "Say which party organises it."
 msgstr "Digueu quin partit l’organitza."
 
-#: includes/contact.php:109
+#: includes/contact.php:138
 msgid "Choose a future date."
 msgstr "Trieu una data futura."
 
-#: includes/contact.php:113
+#: includes/contact.php:142
 #, php-format
 msgid "Activities must end by %s."
 msgstr "Les activitats han d’acabar com a màxim a les %s."
 
-#: includes/contact.php:122 includes/contact.php:269 includes/invite.php:178
+#: includes/contact.php:153
+#, php-format
+msgid "Answer this question: %s"
+msgstr "Responeu aquesta pregunta: %s"
+
+#: includes/contact.php:165 includes/contact.php:328 includes/invite.php:178
 #: includes/invite.php:189 includes/people-admin.php:109
 #: includes/portal.php:213 includes/profile.php:92 includes/team.php:265
 msgid "Name"
 msgstr "Nom"
 
-#: includes/contact.php:123 includes/contact.php:269 includes/invite.php:178
+#: includes/contact.php:166 includes/contact.php:328 includes/invite.php:178
 #: includes/invite.php:189 includes/people.php:123 includes/portal.php:214
 #: includes/profile.php:97
 msgid "Email"
 msgstr "Correu"
 
-#: includes/contact.php:124 includes/contact.php:269 includes/invite.php:178
+#: includes/contact.php:167 includes/contact.php:328 includes/invite.php:178
 #: includes/invite.php:189 includes/people.php:124 includes/portal.php:215
 #: includes/profile.php:94 includes/team.php:266
 msgid "Phone"
 msgstr "Telèfon"
 
-#: includes/contact.php:127 includes/contact.php:254
+#: includes/contact.php:170 includes/contact.php:305
 #: includes/dossier-admin.php:60
 msgid "Kind of activity"
 msgstr "Tipus d’activitat"
 
-#: includes/contact.php:128
+#: includes/contact.php:171
 msgid "Political party"
 msgstr "Partit polític"
 
-#: includes/contact.php:129
+#: includes/contact.php:172
 msgid "Organisation"
 msgstr "Entitat"
 
-#: includes/contact.php:130
+#: includes/contact.php:173
 msgid "Room"
 msgstr "Sala"
 
-#: includes/contact.php:131 includes/contact.php:260 includes/promotion.php:260
+#: includes/contact.php:174 includes/contact.php:311 includes/promotion.php:260
 #: includes/team.php:243
 msgid "Date"
 msgstr "Data"
 
-#: includes/contact.php:132 includes/contact.php:260
+#: includes/contact.php:175 includes/contact.php:311
 #: includes/dossier-admin.php:54
 msgid "Expected attendees"
 msgstr "Assistents previstos"
 
-#: includes/contact.php:143
+#: includes/contact.php:186
 #, php-format
 msgid "To be assessed: event of a political party (%s)"
 msgstr "Cal valorar-ho: acte d’un partit polític (%s)"
 
-#: includes/contact.php:146
+#: includes/contact.php:189
 msgid "Short notice"
 msgstr "Demanat amb poca antelació"
 
-#: includes/contact.php:185
+#: includes/contact.php:229
 msgid "Open the proposal"
 msgstr "Obre la proposta"
 
-#: includes/contact.php:189
+#: includes/contact.php:233
 #, php-format
 msgid "Web form: %s"
 msgstr "Formulari del web: %s"
 
-#: includes/contact.php:192
+#: includes/contact.php:236
 msgid "We have received your message. We will answer you as soon as we can."
 msgstr "Hem rebut el vostre missatge. Us respondrem tan aviat com puguem."
 
-#: includes/contact.php:193
+#: includes/contact.php:237
 msgid "Message received"
 msgstr "Missatge rebut"
 
-#: includes/contact.php:230
+#: includes/contact.php:277
 msgid "Choose…"
 msgstr "Trieu…"
 
-#: includes/contact.php:241
+#: includes/contact.php:288
 msgid "Message received. We will answer you as soon as we can."
 msgstr "Missatge rebut. Us respondrem tan aviat com puguem."
 
-#: includes/contact.php:248
+#: includes/contact.php:298
 msgid "How can we help you?"
 msgstr "Com et podem ajudar?"
 
-#: includes/contact.php:256
+#: includes/contact.php:307
 msgid "Which party organises it"
 msgstr "Quin partit l’organitza"
 
-#: includes/contact.php:257
+#: includes/contact.php:308
 msgid "How do you want to take part?"
 msgstr "Com vols participar?"
 
-#: includes/contact.php:257
+#: includes/contact.php:308
 msgid "Name of the activity"
 msgstr "Nom de l’activitat"
 
-#: includes/contact.php:258
+#: includes/contact.php:309
 msgid "Organisation or group, if any"
 msgstr "Entitat o col·lectiu, si n’hi ha"
 
-#: includes/contact.php:259
+#: includes/contact.php:310
 msgid "Room you have in mind"
 msgstr "Espai d’interès"
 
-#: includes/contact.php:260 includes/dossier-admin.php:212
+#: includes/contact.php:311 includes/dossier-admin.php:212
 msgid "From"
 msgstr "Des de"
 
-#: includes/contact.php:260 includes/dossier-admin.php:212
+#: includes/contact.php:311 includes/dossier-admin.php:212
 msgid "To"
 msgstr "Fins a"
 
-#: includes/contact.php:262
+#: includes/contact.php:313
 #, php-format
 msgid "Everything must end by %1$s. Please ask at least %2$d days ahead."
 msgstr ""
 "Tot ha d’acabar com a màxim a les %1$s. Demaneu-ho almenys %2$d dies abans."
 
-#: includes/contact.php:265
+#: includes/contact.php:324
 #, php-format
 msgid "If it is urgent, %s."
 msgstr "Si és urgent, %s."
 
-#: includes/contact.php:265
+#: includes/contact.php:324
 msgid "call us"
 msgstr "truqueu-nos"
 
-#: includes/contact.php:266
+#: includes/contact.php:325
 msgid "If it is urgent, call us."
 msgstr "Si és urgent, truqueu-nos."
 
-#: includes/contact.php:270
+#: includes/contact.php:329
 msgid "Message"
 msgstr "Missatge"
 
-#: includes/contact.php:272
+#: includes/contact.php:331
 msgid ""
 "I agree that my data is used to answer me and, if I propose an activity, to "
 "manage it."
@@ -370,15 +375,15 @@ msgstr ""
 "Accepto que les meves dades s’usin per respondre’m i, si proposo una "
 "activitat, per gestionar-la."
 
-#: includes/contact.php:272
+#: includes/contact.php:331
 msgid "Privacy"
 msgstr "Privacitat"
 
-#: includes/contact.php:273
+#: includes/contact.php:332
 msgid "Send"
 msgstr "Envia"
 
-#: includes/contact.php:284
+#: includes/contact.php:343
 msgid "(switch on JavaScript to see it)"
 msgstr "(activeu el JavaScript per veure-ho)"
 
@@ -411,7 +416,7 @@ msgid "Event day on the phone"
 msgstr "Dia de l’esdeveniment al mòbil"
 
 #: includes/dashboard.php:27 includes/departments.php:173
-#: includes/programme.php:12 includes/settings.php:91 includes/telegram.php:98
+#: includes/programme.php:12 includes/settings.php:94 includes/telegram.php:98
 msgid "Programming"
 msgstr "Programació"
 
@@ -692,7 +697,7 @@ msgid "Your session has ended. Log in again to send what is waiting."
 msgstr "La sessió s’ha acabat. Torneu a entrar per enviar el que queda."
 
 #: includes/day.php:514 includes/day.php:593 includes/dossier.php:20
-#: includes/invite.php:102 includes/settings.php:91
+#: includes/invite.php:102 includes/settings.php:94
 msgid "Event day"
 msgstr "Dia de l’esdeveniment"
 
@@ -780,7 +785,7 @@ msgstr "No hi ha tasques pendents. S’escriuen a cada proposta acceptada."
 msgid "You are not allowed to do this."
 msgstr "No teniu permís per fer això."
 
-#: includes/departments.php:173 includes/settings.php:91
+#: includes/departments.php:173 includes/settings.php:94
 #: includes/telegram.php:98
 msgid "Departments, event day and Telegram"
 msgstr "Departaments, dia de l’acte i Telegram"
@@ -1188,7 +1193,7 @@ msgstr "Dies i equip"
 
 #: includes/dossier-admin.php:133 includes/dossier.php:19
 #: includes/material.php:137 includes/promotion.php:226
-#: includes/promotion.php:268 includes/settings.php:115 includes/team.php:21
+#: includes/promotion.php:268 includes/settings.php:126 includes/team.php:21
 msgid "Promotion"
 msgstr "Difusió"
 
@@ -2116,7 +2121,7 @@ msgstr "Els textos han canviat des de llavors."
 msgid "Not accepted yet."
 msgstr "Encara no s’ha acceptat."
 
-#: includes/organiser.php:328 includes/settings.php:112
+#: includes/organiser.php:328 includes/settings.php:123
 msgid "File for the organiser"
 msgstr "Dossier de l’organitzador"
 
@@ -2483,7 +2488,7 @@ msgstr "De moment, cap."
 msgid "3. What we do with your data"
 msgstr "3. Què fem amb les teves dades"
 
-#: includes/portal.php:229 includes/settings.php:83
+#: includes/portal.php:229 includes/settings.php:86
 msgid "Privacy information"
 msgstr "Informació de privacitat"
 
@@ -3094,19 +3099,19 @@ msgstr "Preu i condicions"
 msgid "Add the usual services"
 msgstr "Afegeix els serveis habituals"
 
-#: includes/settings.php:81
+#: includes/settings.php:84
 msgid "Privacy texts, web form and organiser file"
 msgstr "Textos de privacitat, formulari i dossier"
 
-#: includes/settings.php:81 includes/settings.php:105 includes/settings.php:112
+#: includes/settings.php:84 includes/settings.php:108 includes/settings.php:123
 msgid "Organisers and data"
 msgstr "Formularis i dades"
 
-#: includes/settings.php:81
+#: includes/settings.php:84
 msgid "Personal data texts"
 msgstr "Textos de dades personals"
 
-#: includes/settings.php:81
+#: includes/settings.php:84
 msgid ""
 "Shown to each person before they accept. Have them reviewed by your legal "
 "adviser. Empty uses the template."
@@ -3114,15 +3119,15 @@ msgstr ""
 "Es mostra a cada persona abans que accepti. Feu-ho revisar per la vostra "
 "assessoria legal. Si es deixa buit s’usa la plantilla."
 
-#: includes/settings.php:84
+#: includes/settings.php:87
 msgid "Conditions for projects (optional)"
 msgstr "Condicions dels projectes (opcional)"
 
-#: includes/settings.php:85
+#: includes/settings.php:88
 msgid "Sentence for the future contact checkbox"
 msgstr "Frase de la casella de contacte futur"
 
-#: includes/settings.php:93
+#: includes/settings.php:96
 msgid ""
 "Essential phones, one per line as \"Name | number\", the most trusted first. "
 "112 is always there."
@@ -3130,15 +3135,15 @@ msgstr ""
 "Telèfons imprescindibles, un per línia com a «Nom | número», els de més "
 "confiança primer. El 112 hi és sempre."
 
-#: includes/settings.php:94
+#: includes/settings.php:97
 msgid "Opening and closing checklist, one item per line"
 msgstr "Llista d’obertura i tancament, un punt per línia"
 
-#: includes/settings.php:95
+#: includes/settings.php:98
 msgid "Kinds of incident, one per line"
 msgstr "Tipus d’incidència, un per línia"
 
-#: includes/settings.php:96
+#: includes/settings.php:99
 msgid ""
 "Other team roles of your organisation, one per line (cloakroom, box "
 "office...)"
@@ -3146,19 +3151,19 @@ msgstr ""
 "Altres funcions de l’equip de la vostra entitat, una per línia (guarda-roba, "
 "taquilla...)"
 
-#: includes/settings.php:102
+#: includes/settings.php:105
 msgid "Do not offer WhatsApp on the event day screen."
 msgstr "No oferir WhatsApp a la pantalla del dia de l’esdeveniment."
 
-#: includes/settings.php:103
+#: includes/settings.php:106
 msgid "Do not offer Telegram on the event day screen."
 msgstr "No oferir Telegram a la pantalla del dia de l’esdeveniment."
 
-#: includes/settings.php:105
+#: includes/settings.php:108
 msgid "Web form"
 msgstr "Formulari del web"
 
-#: includes/settings.php:105
+#: includes/settings.php:108
 msgid ""
 "Add it to any page with [envelat_contact]. Messages go to the contact email "
 "of the organisation."
@@ -3166,50 +3171,70 @@ msgstr ""
 "Poseu-lo a qualsevol pàgina amb [envelat_contact]. Els missatges van al "
 "correu de contacte de l’entitat."
 
-#: includes/settings.php:107
+#: includes/settings.php:108
+msgid ""
+"For a short form that only collects proposals: [envelat_contact "
+"form=\"express\"]."
+msgstr "Per a un formulari curt que només recull propostes: [envelat_contact form=\"express\"]."
+
+#: includes/settings.php:109
+msgid "What people can write about"
+msgstr "De què es pot escriure"
+
+#: includes/settings.php:114
+msgid "Your kinds of activity, one per line (empty: the usual ones)"
+msgstr "Les vostres classes d’activitat, una per línia (buit: les habituals)"
+
+#: includes/settings.php:114
+msgid ""
+"Your own questions for proposals, one per line; end with * if it is required "
+"(up to 8)"
+msgstr "Preguntes pròpies per a les propostes, una per línia; acabeu-la amb * si és obligatòria (fins a 8)"
+
+#: includes/settings.php:118
 msgid "Activities must end by"
 msgstr "Les activitats han d’acabar com a màxim a les"
 
-#: includes/settings.php:107
+#: includes/settings.php:118
 msgid "Days of notice asked for"
 msgstr "Dies d’antelació que es demanen"
 
-#: includes/settings.php:108
+#: includes/settings.php:119
 msgid "Answer to private parties (they cannot be sent)"
 msgstr "Resposta a les festes privades (no es poden enviar)"
 
-#: includes/settings.php:108
+#: includes/settings.php:119
 msgid ""
 "Note for events of political parties (they arrive marked to be assessed)"
 msgstr "Nota per als actes de partits polítics (arriben marcats per valorar)"
 
-#: includes/settings.php:113
+#: includes/settings.php:124
 msgid "How to pay: bank account, concept, deadlines"
 msgstr "Com pagar: compte bancari, concepte, terminis"
 
-#: includes/settings.php:115
+#: includes/settings.php:126
 msgid "Channels, access notices and emails"
 msgstr "Canals, avisos d’accés i correus"
 
-#: includes/settings.php:115 includes/settings.php:124
-#: includes/settings.php:133
+#: includes/settings.php:126 includes/settings.php:135
+#: includes/settings.php:144
 msgid "Promotion and notices"
 msgstr "Difusió i avisos"
 
-#: includes/settings.php:117
+#: includes/settings.php:128
 msgid "Usual material, one per line as \"Name | size or format | days before\""
 msgstr ""
 "Material habitual, un per línia com a «Nom | mida o format | dies abans»"
 
-#: includes/settings.php:118
+#: includes/settings.php:129
 msgid "Usual channels, one per line as \"Name | days before\""
 msgstr "Canals habituals, un per línia com a «Nom | dies abans»"
 
-#: includes/settings.php:124
+#: includes/settings.php:135
 msgid "Access notices on the website"
 msgstr "Avisos d’accés al web"
 
-#: includes/settings.php:125
+#: includes/settings.php:136
 msgid ""
 "Show access notices on the public website, in a side card that visitors can "
 "hide."
@@ -3217,7 +3242,7 @@ msgstr ""
 "Mostra els avisos d’accés al web públic, en una targeta lateral que es pot "
 "amagar."
 
-#: includes/settings.php:126
+#: includes/settings.php:137
 msgid ""
 "Also show a notice when the forecast has weather alerts (needs the weather "
 "forecast switched on)."
@@ -3225,54 +3250,54 @@ msgstr ""
 "Mostra també un avís quan la previsió porti alertes del temps (cal tenir "
 "activada la previsió)."
 
-#: includes/settings.php:128
+#: includes/settings.php:139
 msgid "General notice, without any event"
 msgstr "Avís general, sense cap esdeveniment"
 
-#: includes/settings.php:130
+#: includes/settings.php:141
 msgid "From day"
 msgstr "Des del dia"
 
-#: includes/settings.php:130
+#: includes/settings.php:141
 msgid "To day"
 msgstr "Fins al dia"
 
-#: includes/settings.php:133
+#: includes/settings.php:144
 msgid "Look of emails and personal page"
 msgstr "Aspecte dels correus i de la pàgina personal"
 
-#: includes/settings.php:134
+#: includes/settings.php:145
 msgid "Logo (PNG, JPG or WebP)"
 msgstr "Logotip (PNG, JPG o WebP)"
 
-#: includes/settings.php:136
+#: includes/settings.php:147
 msgid "Remove the logo"
 msgstr "Treu el logotip"
 
-#: includes/settings.php:138
+#: includes/settings.php:149
 msgid "Brand colour"
 msgstr "Color de la marca"
 
-#: includes/settings.php:141
+#: includes/settings.php:152
 msgid "Profile"
 msgstr "Perfil"
 
-#: includes/settings.php:144
+#: includes/settings.php:155
 msgid "Light header"
 msgstr "Capçalera clara"
 
-#: includes/settings.php:145
+#: includes/settings.php:156
 msgid "Dark header"
 msgstr "Capçalera fosca"
 
-#: includes/settings.php:150
+#: includes/settings.php:161
 msgid ""
 "Use a trust word for each person. Tell it to them before sending the link."
 msgstr ""
 "Feu servir una paraula de confiança per a cada persona. Digueu-la-hi abans "
 "d’enviar l’enllaç."
 
-#: includes/settings.php:152
+#: includes/settings.php:163
 msgid "Delete people and acceptance records when Envelat Gestió is deleted."
 msgstr "Esborra persones i proves d’acceptació quan s’elimini Envelat Gestió."
 

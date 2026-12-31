@@ -8,7 +8,7 @@
   });
   document.querySelectorAll('.envelat-contact form').forEach(function (form) {
     var update = function () {
-      var kind = (form.querySelector('input[type="radio"]:checked') || {}).value || 'info';
+      var kind = (form.querySelector('input[name="envelat_c[kind]"]:checked, input[type="hidden"][name="envelat_c[kind]"]') || {}).value || 'info';
       var activity = form.querySelector('[data-f="activity"]').value;
       form.querySelectorAll('[data-for]').forEach(function (block) {
         block.hidden = block.dataset.for.split(' ').indexOf(kind) < 0;

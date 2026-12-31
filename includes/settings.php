@@ -54,10 +54,13 @@ function envelat_gestio_apply_settings( array $settings, array $input ): array {
 	if ( isset( $input['brand_logo'] ) ) {
 		$settings['brand_logo'] = absint( $input['brand_logo'] );
 	}
-	foreach ( array( 'day_phones', 'day_checklist', 'day_incident_kinds', 'day_roles', 'promo_material', 'promo_channels', 'payment_info', 'contact_max_end', 'contact_min_days', 'contact_no_party', 'contact_politics', 'departments' ) as $key ) {
+	foreach ( array( 'day_phones', 'day_checklist', 'day_incident_kinds', 'day_roles', 'promo_material', 'promo_channels', 'payment_info', 'contact_max_end', 'contact_min_days', 'contact_no_party', 'contact_politics', 'contact_activities', 'contact_questions', 'departments' ) as $key ) {
 		if ( isset( $input[ $key ] ) ) {
 			$settings[ $key ] = sanitize_textarea_field( $input[ $key ] );
 		}
+	}
+	if ( isset( $input['contact_kinds'] ) ) {
+		$settings['contact_kinds'] = array_values( array_intersect( array_keys( envelat_contact_kinds() ), (array) $input['contact_kinds'] ) );
 	}
 	if ( isset( $input['dept_heads'] ) ) {
 		$settings['dept_heads'] = array_filter( array_map( 'absint', (array) $input['dept_heads'] ) );
@@ -102,7 +105,15 @@ function envelat_gestio_settings_sections(): void {
 	envelat_check( 'day_no_whatsapp', __( 'Do not offer WhatsApp on the event day screen.', 'envelat-gestio' ) );
 	envelat_check( 'day_no_telegram', __( 'Do not offer Telegram on the event day screen.', 'envelat-gestio' ) );
 
-	echo '<h2 data-tab="' . esc_attr__( 'Organisers and data', 'envelat-gestio' ) . '">' . esc_html__( 'Web form', 'envelat-gestio' ) . '</h2><p>' . esc_html__( 'Add it to any page with [envelat_contact]. Messages go to the contact email of the organisation.', 'envelat-gestio' ) . '</p>';
+	echo '<h2 data-tab="' . esc_attr__( 'Organisers and data', 'envelat-gestio' ) . '">' . esc_html__( 'Web form', 'envelat-gestio' ) . '</h2><p>' . esc_html__( 'Add it to any page with [envelat_contact]. Messages go to the contact email of the organisation.', 'envelat-gestio' ) . ' ' . esc_html__( 'For a short form that only collects proposals: [envelat_contact form="express"].', 'envelat-gestio' ) . '</p>';
+	echo '<fieldset><legend><strong>' . esc_html__( 'What people can write about', 'envelat-gestio' ) . '</strong></legend><input type="hidden" name="envelat[contact_kinds][]" value="">';
+	foreach ( envelat_contact_kinds() as $key => $label ) {
+		printf( '<p><label><input type="checkbox" name="envelat[contact_kinds][]" value="%s"%s> %s</label></p>', esc_attr( $key ), checked( isset( envelat_contact_offered()[ $key ] ), true, false ), esc_html( $label ) );
+	}
+	echo '</fieldset>';
+	foreach ( array( 'contact_activities' => __( 'Your kinds of activity, one per line (empty: the usual ones)', 'envelat-gestio' ), 'contact_questions' => __( 'Your own questions for proposals, one per line; end with * if it is required (up to 8)', 'envelat-gestio' ) ) as $key => $label ) {
+		printf( '<p><label for="envelat-%1$s">%2$s</label><br><textarea id="envelat-%1$s" name="envelat[%1$s]" rows="4" class="large-text">%3$s</textarea></p>', esc_attr( $key ), esc_html( $label ), esc_textarea( (string) envelat_setting( $key ) ) );
+	}
 	$rules = envelat_contact_rules();
 	printf( '<p><label>%s <input type="time" name="envelat[contact_max_end]" value="%s"></label> <label>%s <input type="number" min="0" class="small-text" name="envelat[contact_min_days]" value="%d"></label></p>', esc_html__( 'Activities must end by', 'envelat-gestio' ), esc_attr( $rules['max_end'] ), esc_html__( 'Days of notice asked for', 'envelat-gestio' ), (int) $rules['min_days'] );
 	foreach ( array( 'contact_no_party' => array( __( 'Answer to private parties (they cannot be sent)', 'envelat-gestio' ), $rules['no_party'] ), 'contact_politics' => array( __( 'Note for events of political parties (they arrive marked to be assessed)', 'envelat-gestio' ), $rules['politics'] ) ) as $key => list( $label, $value ) ) {

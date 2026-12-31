@@ -17,13 +17,42 @@ function envelat_contact_kinds(): array {
 	);
 }
 
+/** @return string[] les línies escrites als ajustos, sense les buides. */
+function envelat_contact_lines( string $setting, int $max ): array {
+	return array_slice( array_values( array_filter( array_map( 'trim', preg_split( '/\R/', (string) envelat_setting( $setting ) ) ) ) ), 0, $max );
+}
+
+/** Els tipus de missatge que l'entitat ha triat d'oferir; si no n'ha triat cap, tots. */
+function envelat_contact_offered(): array {
+	$all    = envelat_contact_kinds();
+	$chosen = array_intersect_key( $all, array_flip( (array) envelat_setting( 'contact_kinds' ) ) );
+	return $chosen ?: $all;
+}
+
+/** Les classes d'activitat. L'entitat en pot escriure les seves; les festes i els partits tenen norma pròpia i hi són sempre. */
 function envelat_contact_activities(): array {
+	$fixed = array(
+		'party'     => __( 'Private party (wedding, birthday, friends)', 'envelat-gestio' ),
+		'political' => __( 'Event of a political party', 'envelat-gestio' ),
+	);
+	$own   = array();
+	foreach ( envelat_contact_lines( 'contact_activities', 20 ) as $i => $line ) {
+		$own[ "c$i" ] = $line;
+	}
+	if ( $own ) {
+		return $own + $fixed;
+	}
 	return array(
 		'culture'     => __( 'Cultural, social or community activity', 'envelat-gestio' ),
 		'audiovisual' => __( 'Filming or photography', 'envelat-gestio' ),
-		'party'       => __( 'Private party (wedding, birthday, friends)', 'envelat-gestio' ),
-		'political'   => __( 'Event of a political party', 'envelat-gestio' ),
-		'other'       => __( 'Something else', 'envelat-gestio' ),
+	) + $fixed + array( 'other' => __( 'Something else', 'envelat-gestio' ) );
+}
+
+/** Les preguntes pròpies, una per línia; amb un asterisc al final, obligatòries. @return array<int,array{label:string,required:bool}> */
+function envelat_contact_questions(): array {
+	return array_map(
+		static fn( $line ) => array( 'label' => rtrim( $line, " *" ), 'required' => str_ends_with( $line, '*' ) ),
+		envelat_contact_lines( 'contact_questions', 8 )
 	);
 }
 
@@ -62,7 +91,7 @@ function envelat_contact_stamp_ok( string $stamp ): bool {
 /** @return array{ok:bool,errors:string[],kind:string} */
 function envelat_contact_handle( array $input ): array {
 	$text  = static fn( string $key ) => sanitize_text_field( (string) ( $input[ $key ] ?? '' ) );
-	$kind  = isset( envelat_contact_kinds()[ $text( 'kind' ) ] ) ? $text( 'kind' ) : '';
+	$kind  = isset( envelat_contact_offered()[ $text( 'kind' ) ] ) ? $text( 'kind' ) : '';
 	$fail  = static fn( array $errors ) => array( 'ok' => false, 'errors' => $errors, 'kind' => $kind );
 	$limit = 'envelat_contact_' . md5( (string) ( $_SERVER['REMOTE_ADDR'] ?? '' ) . wp_salt() ); // phpcs:ignore WordPress.Security
 	if ( '' !== $text( 'website' ) || ! envelat_contact_stamp_ok( $text( 'stamp' ) ) ) {
@@ -113,9 +142,23 @@ function envelat_contact_handle( array $input ): array {
 			$errors[] = sprintf( __( 'Activities must end by %s.', 'envelat-gestio' ), $rules['max_end'] );
 		}
 	}
+	$answers = array();
+	if ( $proposal ) {
+		foreach ( envelat_contact_questions() as $i => $question ) {
+			$answer = sanitize_textarea_field( (string) ( $input['q'][ $i ] ?? '' ) );
+			if ( '' !== trim( $answer ) ) {
+				$answers[] = $question['label'] . "\n" . $answer;
+			} elseif ( $question['required'] ) {
+				/* translators: %s: la pregunta. */
+				$errors[] = sprintf( __( 'Answer this question: %s', 'envelat-gestio' ), $question['label'] );
+			}
+		}
+	}
 	if ( $errors ) {
 		return $fail( $errors );
 	}
+	// Les respostes van amb la descripció: al correu i a la proposta.
+	$message = implode( "\n\n", array_merge( array( $message ), $answers ) );
 	set_transient( $limit, (int) get_transient( $limit ) + 1, HOUR_IN_SECONDS );
 
 	$lines = array(
@@ -148,6 +191,7 @@ function envelat_contact_handle( array $input ): array {
 		$room = absint( $input['room'] ?? 0 );
 		$meta = array(
 			'phase'       => 'proposta',
+			'origin'      => 'community',
 			'proposer'    => $text( 'org' ) ?: $name,
 			'contact'     => implode( ' · ', array_filter( array( $name, $phone, $email ) ) ),
 			'org_email'   => $email,
@@ -214,7 +258,10 @@ function envelat_contact_route(): void {
 add_action( 'template_redirect', 'envelat_contact_route' );
 
 /* [envelat_contact] */
-function envelat_contact_form(): string {
+function envelat_contact_form( $atts = array() ): string {
+	// [envelat_contact form="express"]: només per proposar una activitat.
+	$express = 'express' === ( $atts['form'] ?? '' );
+	$offered = $express ? array( 'space' => envelat_contact_kinds()['space'] ) : envelat_contact_offered();
 	// El segell antirobots caduca: una còpia vella de la memòria cau deixaria el formulari sense funcionar.
 	defined( 'DONOTCACHEPAGE' ) || define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions -- nom que entenen les extensions de memòria cau.
 	$result = envelat_contact_result();
@@ -222,7 +269,7 @@ function envelat_contact_form(): string {
 	// phpcs:ignore WordPress.Security -- només per tornar a mostrar el que s'havia escrit.
 	$old   = $result && ! $result['ok'] ? (array) wp_unslash( $_POST['envelat_c'] ?? array() ) : array();
 	$val   = static fn( string $key ) => esc_attr( (string) ( $old[ $key ] ?? '' ) );
-	$kind  = isset( envelat_contact_kinds()[ $old['kind'] ?? '' ] ) ? $old['kind'] : 'info';
+	$kind  = isset( $offered[ $old['kind'] ?? '' ] ) ? $old['kind'] : (string) array_key_first( $offered );
 	$brand = envelat_brand();
 	wp_enqueue_style( 'envelat-contact', plugins_url( 'assets/contact.css', ENVELAT_GESTIO_FILE ), array(), (string) filemtime( ENVELAT_GESTIO_DIR . 'assets/contact.css' ) );
 	wp_enqueue_script( 'envelat-contact', plugins_url( 'assets/contact.js', ENVELAT_GESTIO_FILE ), array(), (string) filemtime( ENVELAT_GESTIO_DIR . 'assets/contact.js' ), true );
@@ -245,11 +292,15 @@ function envelat_contact_form(): string {
 	}
 	$out .= '<form method="post" action="' . esc_url( (string) get_permalink() ) . '#envelat-contact" id="envelat-contact"><input type="hidden" name="envelat_contact" value="1"><input type="hidden" name="envelat_c[stamp]" value="' . esc_attr( envelat_contact_stamp( time() ) ) . '">';
 	$out .= '<p class="hp" aria-hidden="true"><label>Website<input type="text" name="envelat_c[website]" tabindex="-1" autocomplete="off"></label></p>';
-	$out .= '<fieldset class="kinds"><legend>' . esc_html__( 'How can we help you?', 'envelat-gestio' ) . '</legend>';
-	foreach ( envelat_contact_kinds() as $key => $label ) {
-		$out .= '<label><input type="radio" name="envelat_c[kind]" value="' . esc_attr( $key ) . '"' . checked( $kind, $key, false ) . '><span>' . esc_html( $label ) . '</span></label>';
+	if ( 1 === count( $offered ) ) {
+		$out .= '<input type="hidden" name="envelat_c[kind]" value="' . esc_attr( $kind ) . '">';
+	} else {
+		$out .= '<fieldset class="kinds"><legend>' . esc_html__( 'How can we help you?', 'envelat-gestio' ) . '</legend>';
+		foreach ( $offered as $key => $label ) {
+			$out .= '<label><input type="radio" name="envelat_c[kind]" value="' . esc_attr( $key ) . '"' . checked( $kind, $key, false ) . '><span>' . esc_html( $label ) . '</span></label>';
+		}
+		$out .= '</fieldset>';
 	}
-	$out .= '</fieldset>';
 
 	$out .= '<div data-for="space">' . $select( 'activity', __( 'Kind of activity', 'envelat-gestio' ), envelat_contact_activities(), (string) ( $old['activity'] ?? '' ) )
 		. '<p class="note stop" data-when="party">' . esc_html( $rules['no_party'] ) . '</p>'
@@ -260,6 +311,14 @@ function envelat_contact_form(): string {
 		. '<div class="row">' . $field( 'date', 'date', __( 'Date', 'envelat-gestio' ), 'min="' . esc_attr( current_datetime()->modify( '+1 day' )->format( 'Y-m-d' ) ) . '" data-min-days="' . (int) $rules['min_days'] . '"' ) . $field( 'time', 'from', __( 'From', 'envelat-gestio' ) ) . $field( 'time', 'to', __( 'To', 'envelat-gestio' ), 'max="' . esc_attr( $rules['max_end'] ) . '"' ) . $field( 'number', 'attendees', __( 'Expected attendees', 'envelat-gestio' ), 'min="1"' ) . '</div>'
 		/* translators: 1: hora, 2: dies. */
 		. '<p class="hint">' . esc_html( sprintf( __( 'Everything must end by %1$s. Please ask at least %2$d days ahead.', 'envelat-gestio' ), $rules['max_end'], $rules['min_days'] ) ) . '</p></div>';
+	$questions = envelat_contact_questions();
+	if ( $questions ) {
+		$out .= '<div data-for="space join">';
+		foreach ( $questions as $i => $question ) {
+			$out .= '<label>' . esc_html( $question['label'] . ( $question['required'] ? ' *' : '' ) ) . '<textarea name="envelat_c[q][' . (int) $i . ']" rows="2">' . esc_textarea( (string) ( $old['q'][ $i ] ?? '' ) ) . '</textarea></label>';
+		}
+		$out .= '</div>';
+	}
 	$urgent = $brand['phone']
 		/* translators: %s: enllaç «truqueu-nos». */
 		? sprintf( esc_html__( 'If it is urgent, %s.', 'envelat-gestio' ), envelat_protected_link( 'tel', $brand['phone'], __( 'call us', 'envelat-gestio' ) ) )
