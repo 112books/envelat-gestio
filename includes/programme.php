@@ -49,8 +49,11 @@ function envelat_programme_order(): void {
 			'edit.php?post_type=envelat_org'    => null,
 			'edit.php?post_type=envelat_person' => null,
 			'envelat-team'                      => null,
-			'envelat-tasks'                     => null,
-			'day'                               => $item( __( 'Event day on the phone', 'envelat-gestio' ), envelat_day_url() ),
+		),
+		__( 'Management', 'envelat-gestio' )      => array(
+			'envelat-tasks' => null,
+			'day'           => $item( __( 'Event day on the phone', 'envelat-gestio' ), envelat_day_url() ),
+			'settings'      => $item( __( 'Settings', 'envelat-gestio' ), 'edit.php?post_type=envelat_event&page=envelat-settings', 'manage_options' ),
 		),
 	);
 	$new = array();
@@ -70,12 +73,8 @@ function envelat_programme_order(): void {
 			array_push( $new, ...$here );
 		}
 	}
-	// El que hi afegeixin altres extensions, i els ajustos al final.
-	$new = array_merge( $new, array_values( $found ) );
-	if ( current_user_can( 'manage_options' ) ) {
-		$new[] = $item( '<span class="envelat-menu-last">' . esc_html__( 'Settings', 'envelat-gestio' ) . '</span>', 'edit.php?post_type=envelat_event&page=envelat-settings', 'manage_options' );
-	}
-	$submenu[ ENVELAT_MENU ] = $new;
+	// El que hi afegeixin altres extensions es queda al final.
+	$submenu[ ENVELAT_MENU ] = array_merge( $new, array_values( $found ) );
 }
 add_action( 'admin_menu', 'envelat_programme_order', 999 );
 
@@ -325,6 +324,6 @@ add_action( 'admin_print_footer_scripts', 'envelat_programme_day_tab' );
 
 /* Els títols de les àrees no són enllaços, i les llistes de tipus i famílies pengen de la seva. */
 function envelat_programme_menu_style(): void {
-	echo '<style>#adminmenu a[href*="#envelat-area-"]{pointer-events:none;cursor:default;margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.14)}#adminmenu .envelat-menu-area{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffb066}#adminmenu .envelat-menu-child{display:block;padding-left:12px;opacity:.8}#adminmenu .envelat-menu-last{display:block;margin-top:6px;padding-top:8px;border-top:1px solid rgba(255,255,255,.14)}</style>';
+	echo '<style>#adminmenu a[href*="#envelat-area-"]{pointer-events:none;cursor:default;margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.14)}#adminmenu .envelat-menu-area{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffb066}#adminmenu .envelat-menu-child{display:block;padding-left:12px;opacity:.8}</style>';
 }
 add_action( 'admin_head', 'envelat_programme_menu_style' );

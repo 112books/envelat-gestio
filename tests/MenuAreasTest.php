@@ -22,6 +22,8 @@ class MenuAreasTest extends Envelat_TestCase {
 		$this->assertLessThan( $at( 'edit.php?post_type=envelat_item' ), $at( 'Resources' ) );
 		$this->assertLessThan( $at( 'People and team' ), $at( 'edit.php?post_type=envelat_document' ) );
 		$this->assertLessThan( $at( 'edit.php?post_type=envelat_person' ), $at( 'People and team' ) );
+		$this->assertLessThan( $at( 'Event day on the phone' ), $at( 'Management' ) );
+		$this->assertLessThan( $at( 'Settings' ), $at( 'Management' ) );
 		// El que no és de cap àrea coneguda no es perd.
 		$this->assertNotFalse( $at( 'nb-graella' ) );
 	}

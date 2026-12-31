@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 16:22+0100\n"
+"POT-Creation-Date: 2026-12-31 16:30+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -416,7 +416,7 @@ msgid_plural "%d files have something to sort out."
 msgstr[0] "%d expedient té coses per resoldre."
 msgstr[1] "%d expedients tenen coses per resoldre."
 
-#: includes/dashboard.php:24 includes/programme.php:53
+#: includes/dashboard.php:24 includes/programme.php:55
 msgid "Event day on the phone"
 msgstr "Dia de l’esdeveniment al mòbil"
 
@@ -1097,7 +1097,7 @@ msgid "Programmed by"
 msgstr "Qui ho programa"
 
 #: includes/dossier-admin.php:49 includes/dossier-admin.php:160
-#: includes/programme.php:218
+#: includes/programme.php:217
 msgid "Phase"
 msgstr "Fase"
 
@@ -1969,7 +1969,7 @@ msgstr "Imprimeix"
 msgid "Asked for"
 msgstr "Demanat"
 
-#: includes/loans.php:16 includes/programme.php:260 includes/wording.php:40
+#: includes/loans.php:16 includes/programme.php:259 includes/wording.php:40
 msgid "Approved"
 msgstr "Aprovades"
 
@@ -2519,7 +2519,7 @@ msgstr "A qui trucar en cas d’urgència"
 msgid "Phase:"
 msgstr "Fase:"
 
-#: includes/organiser.php:187 includes/programme.php:261
+#: includes/organiser.php:187 includes/programme.php:260
 #: includes/wording.php:40
 msgid "Pending"
 msgstr "Pendent"
@@ -3235,27 +3235,31 @@ msgstr "Tipus de servei"
 msgid "People and team"
 msgstr "Persones i equip"
 
-#: includes/programme.php:76
+#: includes/programme.php:53
+msgid "Management"
+msgstr "Gestió"
+
+#: includes/programme.php:56
 msgid "Settings"
 msgstr "Ajustos"
 
-#: includes/programme.php:167
+#: includes/programme.php:166
 msgid "Scheduled: it is on the website."
 msgstr "Programada: ja és al web."
 
-#: includes/programme.php:167
+#: includes/programme.php:166
 msgid "View"
 msgstr "Mira-la"
 
-#: includes/programme.php:167
+#: includes/programme.php:166
 msgid "Edit the public event"
 msgstr "Edita l’esdeveniment públic"
 
-#: includes/programme.php:168
+#: includes/programme.php:167
 msgid "Update the website"
 msgstr "Actualitza al web"
 
-#: includes/programme.php:168
+#: includes/programme.php:167
 msgid ""
 "The website will take the title, description, dates and rooms of the "
 "proposal. Have you saved your changes?"
@@ -3263,52 +3267,52 @@ msgstr ""
 "El web agafarà el títol, la descripció, les dates i les sales de la "
 "proposta. Heu desat els canvis?"
 
-#: includes/programme.php:169
+#: includes/programme.php:168
 msgid "Changes to the proposal do not reach the website on their own."
 msgstr "Els canvis de la proposta no passen sols al web."
 
-#: includes/programme.php:172
+#: includes/programme.php:171
 msgid "Internal: the public cannot see it."
 msgstr "Intern: el públic no el veu."
 
-#: includes/programme.php:174
+#: includes/programme.php:173
 msgid "To publish it, it must be accepted, dated and saved."
 msgstr "Per publicar-la cal que estigui acceptada, amb data i desada."
 
-#: includes/programme.php:176
+#: includes/programme.php:175
 msgid "The person responsible for the proposal publishes it."
 msgstr "La publica la persona responsable de la proposta."
 
-#: includes/programme.php:178
+#: includes/programme.php:177
 msgid "Publish on the website"
 msgstr "Publica al web"
 
-#: includes/programme.php:178
+#: includes/programme.php:177
 msgid ""
 "It will appear on the public website right now. Have you saved your changes?"
 msgstr "Sortirà ara mateix al web públic. Heu desat els canvis?"
 
-#: includes/programme.php:184
+#: includes/programme.php:183
 msgid "Public website"
 msgstr "Web públic"
 
-#: includes/programme.php:192
+#: includes/programme.php:191
 msgid "It could not be published."
 msgstr "No s’ha pogut publicar."
 
-#: includes/programme.php:201
+#: includes/programme.php:200
 msgid "On the website"
 msgstr "Al web"
 
-#: includes/programme.php:207
+#: includes/programme.php:206
 msgid "Scheduled"
 msgstr "Programada"
 
-#: includes/programme.php:218
+#: includes/programme.php:217
 msgid "All phases"
 msgstr "Totes les fases"
 
-#: includes/programme.php:262 includes/wording.php:40
+#: includes/programme.php:261 includes/wording.php:40
 msgid "Discarded"
 msgstr "Descartades"
 
