@@ -28,6 +28,50 @@ function envelat_register_services(): void {
 }
 add_action( 'init', 'envelat_register_services' );
 
+/** Els tipus de servei: una llista que cada entitat fa seva. Els que no tenen cap servei no surten enlloc. */
+function envelat_register_service_types(): void {
+	register_taxonomy(
+		'envelat_service_type',
+		'envelat_service',
+		array(
+			'labels'            => array(
+				'name'          => __( 'Service types', 'envelat-gestio' ),
+				'singular_name' => __( 'Service type', 'envelat-gestio' ),
+				'add_new_item'  => __( 'Add a service type', 'envelat-gestio' ),
+				'edit_item'     => __( 'Edit service type', 'envelat-gestio' ),
+				'search_items'  => __( 'Search service types', 'envelat-gestio' ),
+				'all_items'     => __( 'All service types', 'envelat-gestio' ),
+				'not_found'     => __( 'No service types yet.', 'envelat-gestio' ),
+			),
+			'public'            => false,
+			'show_ui'           => true,
+			'show_in_rest'      => false,
+			// Amb caselles, com les categories.
+			'hierarchical'      => true,
+			'capabilities'      => array_fill_keys( array( 'manage_terms', 'edit_terms', 'delete_terms', 'assign_terms' ), ENVELAT_DOSSIER_CAP ),
+		)
+	);
+}
+add_action( 'init', 'envelat_register_service_types' );
+
+/** Els habituals, una sola vegada: el que s'esborri no torna. */
+function envelat_service_types_seed(): void {
+	if ( get_option( 'envelat_service_types_seeded' ) || ! taxonomy_exists( 'envelat_service_type' ) ) {
+		return;
+	}
+	update_option( 'envelat_service_types_seeded', 1, false );
+	foreach ( array( __( 'Technicians', 'envelat-gestio' ), __( 'Maintenance', 'envelat-gestio' ), __( 'Sound and light', 'envelat-gestio' ), __( 'Audiovisual', 'envelat-gestio' ), __( 'Catering and bar', 'envelat-gestio' ), __( 'Entertainment', 'envelat-gestio' ), __( 'Publicity', 'envelat-gestio' ), __( 'Art', 'envelat-gestio' ), __( 'Decoration', 'envelat-gestio' ), __( 'Set-up', 'envelat-gestio' ) ) as $name ) {
+		wp_insert_term( $name, 'envelat_service_type' );
+	}
+}
+add_action( 'admin_init', 'envelat_service_types_seed' );
+
+/** El primer tipus d'un servei, o ''. */
+function envelat_service_type( int $id ): string {
+	$terms = get_the_terms( $id, 'envelat_service_type' );
+	return is_array( $terms ) && $terms ? html_entity_decode( $terms[0]->name, ENT_QUOTES, 'UTF-8' ) : '';
+}
+
 function envelat_service_units(): array {
 	return array(
 		'event' => __( 'per event', 'envelat-gestio' ),
@@ -129,13 +173,15 @@ function envelat_service_origin_query( string $origin ): array {
 }
 
 function envelat_service_columns( array $columns ): array {
-	return array( 'cb' => $columns['cb'] ?? '', 'title' => $columns['title'] ?? '', 'envelat_origin' => __( 'Provided by', 'envelat-gestio' ), 'envelat_provider' => __( 'Usual provider', 'envelat-gestio' ), 'envelat_price' => __( 'Price', 'envelat-gestio' ) );
+	return array( 'cb' => $columns['cb'] ?? '', 'title' => $columns['title'] ?? '', 'envelat_type' => __( 'Type', 'envelat-gestio' ), 'envelat_origin' => __( 'Provided by', 'envelat-gestio' ), 'envelat_provider' => __( 'Usual provider', 'envelat-gestio' ), 'envelat_price' => __( 'Price', 'envelat-gestio' ) );
 }
 add_filter( 'manage_envelat_service_posts_columns', 'envelat_service_columns' );
 
 function envelat_service_column( string $column, int $id ): void {
 	$data = envelat_service( $id );
-	if ( 'envelat_origin' === $column ) {
+	if ( 'envelat_type' === $column ) {
+		echo esc_html( envelat_service_type( $id ) ?: '—' );
+	} elseif ( 'envelat_origin' === $column ) {
 		echo esc_html( envelat_service_origins()[ $data['external'] ? 'external' : 'own' ] );
 	} elseif ( 'envelat_provider' === $column ) {
 		echo esc_html( envelat_suppliers()[ $data['provider'] ] ?? '—' );
@@ -158,8 +204,36 @@ function envelat_service_filter( string $type ): void {
 		echo '<option value="' . esc_attr( $key ) . '"' . selected( $chosen, $key, false ) . '>' . esc_html( $label ) . '</option>';
 	}
 	echo '</select>';
+	$types = get_terms( array( 'taxonomy' => 'envelat_service_type', 'hide_empty' => true ) );
+	if ( is_array( $types ) && $types ) {
+		// phpcs:ignore WordPress.Security.NonceVerification -- només tria què es llista.
+		$type = sanitize_title( wp_unslash( $_GET['envelat_service_type'] ?? '' ) );
+		echo ' <label class="screen-reader-text" for="envelat-service-type">' . esc_html__( 'Type', 'envelat-gestio' ) . '</label><select id="envelat-service-type" name="envelat_service_type"><option value="">' . esc_html__( 'All service types', 'envelat-gestio' ) . '</option>';
+		foreach ( $types as $term ) {
+			echo '<option value="' . esc_attr( $term->slug ) . '"' . selected( $type, $term->slug, false ) . '>' . esc_html( $term->name ) . '</option>';
+		}
+		echo '</select>';
+	}
 }
 add_action( 'restrict_manage_posts', 'envelat_service_filter' );
+
+/** La columna «Tipus» es pot ordenar; els que no en tenen van al final. */
+function envelat_service_sortable( array $columns ): array {
+	return $columns + array( 'envelat_type' => 'envelat_type' );
+}
+add_filter( 'manage_edit-envelat_service_sortable_columns', 'envelat_service_sortable' );
+
+function envelat_service_sort( array $clauses, WP_Query $query ): array {
+	if ( ! is_admin() || ! $query->is_main_query() || 'envelat_service' !== $query->get( 'post_type' ) || 'envelat_type' !== $query->get( 'orderby' ) ) {
+		return $clauses;
+	}
+	global $wpdb;
+	$order = 'desc' === strtolower( (string) $query->get( 'order' ) ) ? 'DESC' : 'ASC';
+	$name  = "(SELECT MIN(t.name) FROM {$wpdb->term_relationships} r JOIN {$wpdb->term_taxonomy} x ON x.term_taxonomy_id = r.term_taxonomy_id AND x.taxonomy = 'envelat_service_type' JOIN {$wpdb->terms} t ON t.term_id = x.term_id WHERE r.object_id = {$wpdb->posts}.ID)";
+	$clauses['orderby'] = "$name IS NULL, $name $order, {$wpdb->posts}.post_title ASC";
+	return $clauses;
+}
+add_filter( 'posts_clauses', 'envelat_service_sort', 10, 2 );
 
 function envelat_service_list_query( WP_Query $query ): void {
 	if ( ! is_admin() || ! $query->is_main_query() || 'envelat_service' !== $query->get( 'post_type' ) ) {
@@ -338,11 +412,13 @@ function envelat_budget_print_html( int $dossier ): string {
 }
 
 function envelat_budget_box( WP_Post $post ): void {
-	$services = array( 'own' => array(), 'external' => array() );
+	$services = array();
 	foreach ( get_posts( array( 'post_type' => 'envelat_service', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC' ) ) as $service ) {
 		$data                       = envelat_service( $service->ID );
-		$services[ $data['external'] ? 'external' : 'own' ][ $service->ID ] = $data['name'] . ( $data['price'] ? ' · ' . envelat_money( $data['price'] ) . ' € ' . envelat_service_units()[ $data['unit'] ] : '' );
+		$services[ envelat_service_type( $service->ID ) ][ $data['external'] ? 'external' : 'own' ][ $service->ID ] = $data['name'] . ( $data['price'] ? ' · ' . envelat_money( $data['price'] ) . ' € ' . envelat_service_units()[ $data['unit'] ] : '' );
 	}
+	// Els que no tenen tipus, al final.
+	uksort( $services, static fn( $x, $y ) => array( '' === $x, $x ) <=> array( '' === $y, $y ) );
 	$suppliers = array( 0 => '—' ) + envelat_suppliers();
 	$budget    = envelat_budget( $post->ID );
 	echo '<p>' . esc_html__( 'Choose from the catalogue or write a line by hand. Leave the price empty to take the one in the catalogue. Included lines are listed but not added up.', 'envelat-gestio' ) . '</p><input type="hidden" name="envelat_d[budget][0][text]" value="">';
@@ -352,10 +428,13 @@ function envelat_budget_box( WP_Post $post ): void {
 		/* translators: %d: número de línia. */
 		echo '<fieldset style="margin-bottom:.4em"><legend class="screen-reader-text">' . esc_html( sprintf( __( 'Budget line %d', 'envelat-gestio' ), $n ) ) . '</legend>';
 		echo '<label style="display:inline-block;margin:0 1em .8em 0">' . esc_html__( 'Service', 'envelat-gestio' ) . '<br><select name="' . esc_attr( "envelat_d[budget][$n][service]" ) . '"><option value="0">—</option>';
-		foreach ( array( 'own' => __( 'Our own', 'envelat-gestio' ), 'external' => __( 'External suppliers', 'envelat-gestio' ) ) as $group => $label ) {
-			if ( $services[ $group ] ) {
-				echo '<optgroup label="' . esc_attr( $label ) . '">';
-				foreach ( $services[ $group ] as $id => $name ) {
+		foreach ( $services as $type => $by_origin ) {
+			foreach ( array( 'own' => __( 'Our own', 'envelat-gestio' ), 'external' => __( 'External suppliers', 'envelat-gestio' ) ) as $group => $label ) {
+				if ( empty( $by_origin[ $group ] ) ) {
+					continue;
+				}
+				echo '<optgroup label="' . esc_attr( $type ? "$type · $label" : $label ) . '">';
+				foreach ( $by_origin[ $group ] as $id => $name ) {
 					echo '<option value="' . (int) $id . '"' . selected( (int) $line['service'], $id, false ) . '>' . esc_html( $name ) . '</option>';
 				}
 				echo '</optgroup>';
