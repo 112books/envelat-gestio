@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Envelat Gestió
  * Description:       People, acceptance records and a personal page for the organisations that manage their events with Envelat.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Requires Plugins:  envelat
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ENVELAT_GESTIO_VERSION', '1.1.0' );
+define( 'ENVELAT_GESTIO_VERSION', '1.1.1' );
 define( 'ENVELAT_GESTIO_FILE', __FILE__ );
 define( 'ENVELAT_GESTIO_DIR', plugin_dir_path( __FILE__ ) );
 
