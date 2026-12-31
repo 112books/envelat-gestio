@@ -4,7 +4,7 @@ Tags: events, people, consent, privacy, venue
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,10 @@ QR code generator by Kazuhiko Arase, MIT licence (includes/vendor/qrcode.php). "
 3. Fill in the contact email and phone in Events > Settings: they are required to send links.
 
 == Changelog ==
+
+= 1.2.0 =
+* A welcome page for Programming.
+* The promotion screen shows one card per event.
 
 = 1.1.1 =
 * The Programming menu is grouped by areas.
