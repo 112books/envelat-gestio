@@ -163,7 +163,7 @@ function envelat_org_select( int $dossier ): void {
 	if ( $chosen && 'envelat_org' === get_post_type( $chosen ) ) {
 		echo ' <a href="' . esc_url( (string) get_edit_post_link( $chosen ) ) . '">' . esc_html__( 'Open its sheet', 'envelat-gestio' ) . '</a>';
 	}
-	echo '</p>';
+	echo '</p><p class="description">' . esc_html__( 'The group or company behind the proposal. Choose it and the empty fields are filled in from its sheet. If it is not on the list, create it in Programming, Organisations.', 'envelat-gestio' ) . '</p>';
 }
 
 /** Una taula de files editables, amb dues de buides per afegir-ne. */
@@ -203,7 +203,7 @@ function envelat_org_rows( string $name, array $columns, array $rows ): void {
 function envelat_org_box( WP_Post $post ): void {
 	wp_nonce_field( 'envelat_org', 'envelat_org_nonce' );
 	$data = envelat_org( $post->ID );
-	echo '<h3>' . esc_html__( 'Contacts', 'envelat-gestio' ) . '</h3>';
+	echo '<h3>' . esc_html__( 'Contacts', 'envelat-gestio' ) . '</h3><p class="description">' . esc_html__( 'Who to talk to and what they do in the organisation. The first one is used to fill in proposals.', 'envelat-gestio' ) . '</p>';
 	envelat_org_rows( 'contacts', array( 'name' => array( __( 'Name', 'envelat-gestio' ), 'text' ), 'role' => array( __( 'Position', 'envelat-gestio' ), 'text' ), 'email' => array( __( 'Email', 'envelat-gestio' ), 'email' ), 'phone' => array( __( 'Phone', 'envelat-gestio' ), 'tel' ) ), $data['contacts'] );
 	echo '<h3>' . esc_html__( 'Usual team', 'envelat-gestio' ) . '</h3><p class="description">' . esc_html__( 'The people who usually come. Add them to a proposal with one tick.', 'envelat-gestio' ) . '</p>';
 	envelat_org_rows( 'team', array( 'role' => array( __( 'Role', 'envelat-gestio' ), envelat_roles() ), 'name' => array( __( 'Name', 'envelat-gestio' ), 'text' ), 'phone' => array( __( 'Phone', 'envelat-gestio' ), 'tel' ) ), $data['team'] );
@@ -211,7 +211,7 @@ function envelat_org_box( WP_Post $post ): void {
 	foreach ( envelat_org_fiscal_fields() as $key => $label ) {
 		envelat_field( $label, "envelat_o[fiscal][$key]", (string) $data['fiscal'][ $key ], 'billing_email' === $key ? 'email' : 'text', 'class="regular-text"' );
 	}
-	echo '</p><h3>' . esc_html__( 'Invoices', 'envelat-gestio' ) . '</h3><p class="description">' . esc_html__( 'A note of each one, not the accounting. Keep the files where you keep them now.', 'envelat-gestio' ) . '</p>';
+	echo '</p><p class="description">' . esc_html__( 'What you need to invoice them.', 'envelat-gestio' ) . '</p><h3>' . esc_html__( 'Invoices', 'envelat-gestio' ) . '</h3><p class="description">' . esc_html__( 'A note of each one, not the accounting. Keep the files where you keep them now.', 'envelat-gestio' ) . '</p>';
 	envelat_org_rows( 'invoices', array( 'number' => array( __( 'Number', 'envelat-gestio' ), 'text' ), 'date' => array( __( 'Date', 'envelat-gestio' ), 'date' ), 'amount' => array( __( 'Amount', 'envelat-gestio' ), 'text' ), 'concept' => array( __( 'Concept', 'envelat-gestio' ), 'text' ), 'paid' => array( __( 'Paid', 'envelat-gestio' ), 'checkbox' ) ), $data['invoices'] );
 	echo '<p><label>' . esc_html__( 'Notes', 'envelat-gestio' ) . '<br><textarea name="envelat_o[notes]" rows="3" class="large-text">' . esc_textarea( $data['notes'] ) . '</textarea></label></p>';
 	$dossiers = envelat_org_dossiers( $post->ID );

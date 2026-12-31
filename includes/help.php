@@ -8,13 +8,16 @@ defined( 'ABSPATH' ) || exit;
 function envelat_gestio_screen_texts( array $texts ): array {
 	$person = __( 'People are the contacts you need to make each event happen: suppliers, clients, collaborators and team. Here you keep how to reach them and whether they have accepted how their data is handled (GDPR).', 'envelat-gestio' );
 	$file   = __( 'An event file follows each event from the proposal to the closing: who proposes it, dates, rooms, decision and tasks. It is internal; the public never sees it.', 'envelat-gestio' );
+	$org = __( 'An organisation is a group, association, company or collective that organises activities with you, for example the neighbourhood giants group. Its sheet keeps what you would otherwise type again for each proposal: who to talk to and their position, the people who usually come with them, tax details and a note of their invoices. Choose it in a proposal and its details are filled in for you. It is not the same as People: a person is one individual you work with (a supplier, someone of your team), an organisation is a whole group with several contacts.', 'envelat-gestio' );
 	return $texts + array(
+		'edit-envelat_org'     => $org,
+		'envelat_org'          => $org,
 		'edit-envelat_person'  => $person,
 		'envelat_person'       => $person,
 		'edit-envelat_dossier' => $file,
 		'envelat_dossier'      => $file,
 		'edit-envelat_service' => __( 'What the organisation can offer to whoever organises an event: services and material, with price, conditions and, for material, how many units there are.', 'envelat-gestio' ),
-		'envelat_service'      => __( 'A service or a piece of material of the catalogue. Its price is copied into each budget when you add it.', 'envelat-gestio' ),
+		'envelat_service'      => __( 'A service or a piece of material of the catalogue. Its price is copied into each budget when you add it. Say whether it is your own (your team or equipment) or an external supplier: an external one has an indicative price, its contact details, and is not included in the use of the space unless you tick it.', 'envelat-gestio' ),
 		'envelat-occupancy'    => __( 'Which room is taken and when, month by month, counting setting up and taking down. Check it before saying yes to a proposal.', 'envelat-gestio' ),
 		'envelat-team'         => __( 'The people who look after the event day. Each gets access to the phone screen with the timetable, contacts, counters and incidents.', 'envelat-gestio' ),
 		'envelat-import-nau'   => __( 'Copies the files of the previous management tool into event files. The originals are not changed.', 'envelat-gestio' ),
