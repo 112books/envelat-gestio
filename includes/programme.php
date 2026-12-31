@@ -26,34 +26,56 @@ function envelat_programme_order(): void {
 	// El WordPress repeteix el menú pare com a primer apartat: no porta enlloc.
 	unset( $found[ ENVELAT_MENU ] );
 	$item  = static fn( string $label, string $url, string $cap = ENVELAT_DOSSIER_CAP ) => array( $label, $cap, $url, $label );
-	$order = array(
-		'edit.php?post_type=envelat_dossier'     => null,
-		'envelat-calendar'                       => null,
-		'post-new.php?post_type=envelat_dossier' => $item( __( 'New proposal', 'envelat-gestio' ), 'post-new.php?post_type=envelat_dossier' ),
-		'envelat-occupancy'                      => null,
-		'envelat-promotion'                      => null,
-		'edit.php?post_type=envelat_document'    => null,
-		'spaces'                                 => $item( __( 'Rooms', 'envelat-gestio' ), 'edit-tags.php?taxonomy=envelat_space&amp;post_type=envelat_event', 'manage_categories' ),
-		'edit.php?post_type=envelat_service'     => null,
-		'edit.php?post_type=envelat_item'        => null,
-		'item-families'                          => $item( __( 'Equipment families', 'envelat-gestio' ), 'edit-tags.php?taxonomy=envelat_item_family&amp;post_type=envelat_item' ),
-		'envelat-loans'                          => null,
-		'service-types'                          => $item( __( 'Service types', 'envelat-gestio' ), 'edit-tags.php?taxonomy=envelat_service_type&amp;post_type=envelat_service' ),
-		'edit.php?post_type=envelat_org'         => null,
-		'edit.php?post_type=envelat_person'      => null,
-		'envelat-team'                           => null,
-		'day'                                    => $item( __( 'Event day on the phone', 'envelat-gestio' ), envelat_day_url() ),
-		'settings'                               => $item( __( 'Settings', 'envelat-gestio' ), 'edit.php?post_type=envelat_event&page=envelat-settings', 'manage_options' ),
+	$child = static fn( string $label ) => '<span class="envelat-menu-child">' . $label . '</span>';
+	// Per àrees: cada una amb el seu títol, en l'ordre en què es fan servir.
+	$areas = array(
+		__( 'Activities', 'envelat-gestio' )      => array(
+			'post-new.php?post_type=envelat_dossier' => $item( __( 'New proposal', 'envelat-gestio' ), 'post-new.php?post_type=envelat_dossier' ),
+			'edit.php?post_type=envelat_dossier'     => null,
+			'envelat-calendar'                       => null,
+			'envelat-occupancy'                      => null,
+			'spaces'                                 => $item( __( 'Rooms', 'envelat-gestio' ), 'edit-tags.php?taxonomy=envelat_space&amp;post_type=envelat_event', 'manage_categories' ),
+			'envelat-promotion'                      => null,
+		),
+		__( 'Resources', 'envelat-gestio' )       => array(
+			'edit.php?post_type=envelat_service'  => null,
+			'service-types'                       => $item( $child( __( 'Service types', 'envelat-gestio' ) ), 'edit-tags.php?taxonomy=envelat_service_type&amp;post_type=envelat_service' ),
+			'edit.php?post_type=envelat_item'     => null,
+			'item-families'                       => $item( $child( __( 'Equipment families', 'envelat-gestio' ) ), 'edit-tags.php?taxonomy=envelat_item_family&amp;post_type=envelat_item' ),
+			'envelat-loans'                       => null,
+			'edit.php?post_type=envelat_document' => null,
+		),
+		__( 'People and team', 'envelat-gestio' ) => array(
+			'edit.php?post_type=envelat_org'    => null,
+			'edit.php?post_type=envelat_person' => null,
+			'envelat-team'                      => null,
+			'envelat-tasks'                     => null,
+			'day'                               => $item( __( 'Event day on the phone', 'envelat-gestio' ), envelat_day_url() ),
+		),
 	);
 	$new = array();
-	foreach ( $order as $key => $entry ) {
-		$entry = $entry ?? ( $found[ $key ] ?? null );
-		if ( $entry && current_user_can( $entry[1] ) ) {
-			$new[] = $entry;
+	$n   = 0;
+	foreach ( $areas as $title => $entries ) {
+		$here = array();
+		foreach ( $entries as $key => $entry ) {
+			$entry = $entry ?? ( $found[ $key ] ?? null );
+			if ( $entry && current_user_can( $entry[1] ) ) {
+				$here[] = $entry;
+			}
+			unset( $found[ $key ] );
 		}
-		unset( $found[ $key ] );
+		// Un títol sense res a sota no surt.
+		if ( $here ) {
+			$new[] = $item( '<span class="envelat-menu-area">' . esc_html( $title ) . '</span>', '#envelat-area-' . ++$n );
+			array_push( $new, ...$here );
+		}
 	}
-	$submenu[ ENVELAT_MENU ] = array_merge( $new, array_values( $found ) );
+	// El que hi afegeixin altres extensions, i els ajustos al final.
+	$new = array_merge( $new, array_values( $found ) );
+	if ( current_user_can( 'manage_options' ) ) {
+		$new[] = $item( '<span class="envelat-menu-last">' . esc_html__( 'Settings', 'envelat-gestio' ) . '</span>', 'edit.php?post_type=envelat_event&page=envelat-settings', 'manage_options' );
+	}
+	$submenu[ ENVELAT_MENU ] = $new;
 }
 add_action( 'admin_menu', 'envelat_programme_order', 999 );
 
@@ -300,3 +322,9 @@ function envelat_programme_day_tab(): void {
 	echo '<script>document.querySelectorAll("#adminmenu a[href*=\'envelat_day=1\']").forEach(function(a){a.target="_blank";a.rel="noopener";});</script>';
 }
 add_action( 'admin_print_footer_scripts', 'envelat_programme_day_tab' );
+
+/* Els títols de les àrees no són enllaços, i les llistes de tipus i famílies pengen de la seva. */
+function envelat_programme_menu_style(): void {
+	echo '<style>#adminmenu a[href*="#envelat-area-"]{pointer-events:none;cursor:default;margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.14)}#adminmenu .envelat-menu-area{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffb066}#adminmenu .envelat-menu-child{display:block;padding-left:12px;opacity:.8}#adminmenu .envelat-menu-last{display:block;margin-top:6px;padding-top:8px;border-top:1px solid rgba(255,255,255,.14)}</style>';
+}
+add_action( 'admin_head', 'envelat_programme_menu_style' );
