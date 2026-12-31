@@ -49,7 +49,9 @@ function envelat_dossier_box( WP_Post $post ): void {
 	envelat_dossier_select( 'envelat_d[phase]', envelat_phases(), envelat_dossier_get( $id, 'phase' ), __( 'Phase', 'envelat-gestio' ) );
 	envelat_dossier_select( 'envelat_d[responsible]', $users, envelat_dossier_get( $id, 'responsible' ), __( 'Responsible', 'envelat-gestio' ) );
 	echo '</p>';
-	echo '<h3>' . esc_html__( 'Proposal', 'envelat-gestio' ) . '</h3><p>';
+	echo '<h3>' . esc_html__( 'Proposal', 'envelat-gestio' ) . '</h3>';
+	envelat_org_select( $id );
+	echo '<p>';
 	envelat_dossier_field( $id, 'proposer', __( 'Who proposes it', 'envelat-gestio' ) );
 	envelat_dossier_field( $id, 'expected', __( 'Expected attendees', 'envelat-gestio' ), 'number' );
 	echo '</p>';

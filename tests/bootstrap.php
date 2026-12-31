@@ -20,6 +20,7 @@ envelat_register_consent();
 envelat_register_dossiers();
 envelat_register_services();
 envelat_register_documents();
+envelat_register_orgs();
 envelat_day_role();
 
 abstract class Envelat_TestCase extends PHPUnit\Framework\TestCase {

@@ -172,6 +172,7 @@ function envelat_dossier_save( int $id, array $input ): void {
 	if ( isset( $input['load'] ) ) {
 		envelat_chairs_task( $id );
 	}
+	envelat_org_apply( $id, $input );
 	envelat_promo_save( $id, $input );
 }
 
