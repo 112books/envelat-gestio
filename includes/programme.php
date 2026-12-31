@@ -35,6 +35,8 @@ function envelat_programme_order(): void {
 		'edit.php?post_type=envelat_document'    => null,
 		'spaces'                                 => $item( __( 'Rooms', 'envelat-gestio' ), 'edit-tags.php?taxonomy=envelat_space&amp;post_type=envelat_event', 'manage_categories' ),
 		'edit.php?post_type=envelat_service'     => null,
+		'edit.php?post_type=envelat_item'        => null,
+		'item-families'                          => $item( __( 'Equipment families', 'envelat-gestio' ), 'edit-tags.php?taxonomy=envelat_item_family&amp;post_type=envelat_item' ),
 		'service-types'                          => $item( __( 'Service types', 'envelat-gestio' ), 'edit-tags.php?taxonomy=envelat_service_type&amp;post_type=envelat_service' ),
 		'edit.php?post_type=envelat_org'         => null,
 		'edit.php?post_type=envelat_person'      => null,
@@ -268,6 +270,9 @@ function envelat_programme_current(): string {
 	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 	if ( $screen && 'envelat_space' === $screen->taxonomy ) {
 		return 'edit-tags.php?taxonomy=envelat_space&amp;post_type=envelat_event';
+	}
+	if ( $screen && 'envelat_item_family' === $screen->taxonomy ) {
+		return 'edit-tags.php?taxonomy=envelat_item_family&amp;post_type=envelat_item';
 	}
 	if ( $screen && 'envelat_service_type' === $screen->taxonomy ) {
 		return 'edit-tags.php?taxonomy=envelat_service_type&amp;post_type=envelat_service';

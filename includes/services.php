@@ -10,11 +10,11 @@ function envelat_register_services(): void {
 		'envelat_service',
 		array(
 			'labels'       => array(
-				'name'          => __( 'Services and material', 'envelat-gestio' ),
+				'name'          => __( 'Services', 'envelat-gestio' ),
 				'singular_name' => __( 'Service', 'envelat-gestio' ),
-				'add_new_item'  => __( 'Add a service or material', 'envelat-gestio' ),
+				'add_new_item'  => __( 'Add a service', 'envelat-gestio' ),
 				'edit_item'     => __( 'Service', 'envelat-gestio' ),
-				'all_items'     => __( 'Services and material', 'envelat-gestio' ),
+				'all_items'     => __( 'Services', 'envelat-gestio' ),
 				'not_found'     => __( 'Nothing in the catalogue yet.', 'envelat-gestio' ),
 			),
 			'public'       => false,
@@ -97,6 +97,10 @@ function envelat_money( int $cents ): string {
 }
 
 function envelat_service( int $id ): array {
+	if ( 'envelat_item' === get_post_type( $id ) ) {
+		$item = envelat_item( $id );
+		return array( 'name' => $item['name'], 'price' => $item['price'], 'unit' => 'unit', 'included' => $item['included'], 'external' => false, 'stock' => envelat_item_available( $id ), 'tracked' => true, 'provider' => 0, 'conditions' => $item['instructions'], 'contact' => '', 'phone' => '', 'email' => '', 'web' => '', 'speciality' => '' );
+	}
 	$get = static fn( $key ) => (string) get_post_meta( $id, "envelat_s_$key", true );
 	return array(
 		'name'       => html_entity_decode( get_post_field( 'post_title', $id ), ENT_QUOTES, 'UTF-8' ),
@@ -105,6 +109,7 @@ function envelat_service( int $id ): array {
 		'included'   => (bool) $get( 'included' ),
 		'external'   => (bool) $get( 'external' ),
 		'stock'      => (int) $get( 'stock' ),
+		'tracked'    => (bool) (int) $get( 'stock' ),
 		'provider'   => (int) $get( 'provider' ),
 		'conditions' => $get( 'conditions' ),
 		'contact'    => $get( 'contact' ),
@@ -310,7 +315,7 @@ function envelat_budget_clean( array $rows ): array {
 	$out = array();
 	foreach ( $rows as $row ) {
 		$id      = absint( $row['service'] ?? 0 );
-		$service = $id && 'envelat_service' === get_post_type( $id ) ? envelat_service( $id ) : null;
+		$service = $id && in_array( get_post_type( $id ), array( 'envelat_service', 'envelat_item' ), true ) ? envelat_service( $id ) : null;
 		$text    = sanitize_text_field( $row['text'] ?? '' ) ?: ( $service['name'] ?? '' );
 		if ( '' === $text ) {
 			continue;
@@ -386,7 +391,7 @@ function envelat_material_clashes( int $dossier ): array {
 	$out = array();
 	foreach ( $used as $service => $qty ) {
 		$data = envelat_service( $service );
-		if ( $data['stock'] && $qty > $data['stock'] ) {
+		if ( $data['tracked'] && $qty > $data['stock'] ) {
 			/* translators: 1: material, 2: quantitat demanada, 3: existències. */
 			$out[] = sprintf( __( '%1$s: %2$s asked for at the same time and there are %3$d', 'envelat-gestio' ), $data['name'], number_format_i18n( $qty ), $data['stock'] );
 		}
@@ -452,6 +457,12 @@ function envelat_budget_box( WP_Post $post ): void {
 		$data                       = envelat_service( $service->ID );
 		$services[ envelat_service_type( $service->ID ) ][ $data['external'] ? 'external' : 'own' ][ $service->ID ] = $data['name'] . ( $data['price'] ? ' · ' . envelat_money( $data['price'] ) . ' € ' . envelat_service_units()[ $data['unit'] ] : '' );
 	}
+	$equipment = array();
+	foreach ( get_posts( array( 'post_type' => 'envelat_item', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC' ) ) as $item ) {
+		$family                             = envelat_item_family( $item->ID );
+		/* translators: %d: units that work. */
+		$equipment[ $family ][ $item->ID ] = envelat_item( $item->ID )['name'] . ' · ' . sprintf( __( '%d available', 'envelat-gestio' ), envelat_item_available( $item->ID ) );
+	}
 	// Els que no tenen tipus, al final.
 	uksort( $services, static fn( $x, $y ) => array( '' === $x, $x ) <=> array( '' === $y, $y ) );
 	$suppliers = array( 0 => '—' ) + envelat_suppliers();
@@ -474,6 +485,13 @@ function envelat_budget_box( WP_Post $post ): void {
 				}
 				echo '</optgroup>';
 			}
+		}
+		foreach ( $equipment as $family => $items ) {
+			echo '<optgroup label="' . esc_attr( __( 'Equipment', 'envelat-gestio' ) . ( $family ? " · $family" : '' ) ) . '">';
+			foreach ( $items as $id => $name ) {
+				echo '<option value="' . (int) $id . '"' . selected( (int) $line['service'], $id, false ) . '>' . esc_html( $name ) . '</option>';
+			}
+			echo '</optgroup>';
 		}
 		echo '</select></label>';
 		printf( '<label style="display:inline-block;margin:0 1em .8em 0">%s<br><input type="text" name="envelat_d[budget][%d][text]" value="%s"></label>', esc_html__( 'Concept', 'envelat-gestio' ), (int) $n, esc_attr( $line['text'] ) );

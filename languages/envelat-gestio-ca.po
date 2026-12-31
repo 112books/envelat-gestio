@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 12:15+0100\n"
+"POT-Creation-Date: 2026-12-31 14:36+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -233,9 +233,9 @@ msgstr "Les activitats han d’acabar com a màxim a les %s."
 msgid "Answer this question: %s"
 msgstr "Responeu aquesta pregunta: %s"
 
-#: includes/contact.php:165 includes/contact.php:328 includes/invite.php:178
-#: includes/invite.php:189 includes/org.php:207 includes/org.php:209
-#: includes/people-admin.php:109 includes/portal.php:213
+#: includes/contact.php:165 includes/contact.php:328 includes/inventory.php:214
+#: includes/invite.php:178 includes/invite.php:189 includes/org.php:207
+#: includes/org.php:209 includes/people-admin.php:109 includes/portal.php:213
 #: includes/profile.php:92 includes/team.php:265
 msgid "Name"
 msgstr "Nom"
@@ -243,14 +243,14 @@ msgstr "Nom"
 #: includes/contact.php:166 includes/contact.php:328 includes/invite.php:178
 #: includes/invite.php:189 includes/org.php:207 includes/people-admin.php:112
 #: includes/people.php:147 includes/portal.php:214 includes/profile.php:97
-#: includes/services.php:531
+#: includes/services.php:549
 msgid "Email"
 msgstr "Correu"
 
 #: includes/contact.php:167 includes/contact.php:328 includes/invite.php:178
 #: includes/invite.php:189 includes/org.php:207 includes/org.php:209
 #: includes/people-admin.php:111 includes/people.php:148
-#: includes/portal.php:215 includes/profile.php:94 includes/services.php:531
+#: includes/portal.php:215 includes/profile.php:94 includes/services.php:549
 #: includes/team.php:266
 msgid "Phone"
 msgstr "Telèfon"
@@ -272,8 +272,8 @@ msgstr "Entitat"
 msgid "Room"
 msgstr "Sala"
 
-#: includes/contact.php:174 includes/contact.php:311 includes/org.php:215
-#: includes/promotion.php:260 includes/team.php:243
+#: includes/contact.php:174 includes/contact.php:311 includes/inventory.php:298
+#: includes/org.php:215 includes/promotion.php:260 includes/team.php:243
 msgid "Date"
 msgstr "Data"
 
@@ -415,7 +415,7 @@ msgid_plural "%d files have something to sort out."
 msgstr[0] "%d expedient té coses per resoldre."
 msgstr[1] "%d expedients tenen coses per resoldre."
 
-#: includes/dashboard.php:24 includes/programme.php:42
+#: includes/dashboard.php:24 includes/programme.php:44
 msgid "Event day on the phone"
 msgstr "Dia de l’esdeveniment al mòbil"
 
@@ -521,7 +521,7 @@ msgstr "WhatsApp a %s"
 msgid "Has tasks"
 msgstr "Té tasques"
 
-#: includes/day.php:299 includes/services.php:486
+#: includes/day.php:299 includes/services.php:504
 msgid "Provider"
 msgstr "Proveïdor"
 
@@ -784,9 +784,10 @@ msgid "No tasks pending. They are written in each accepted proposal."
 msgstr "No hi ha tasques pendents. S’escriuen a cada proposta acceptada."
 
 #: includes/departments.php:156 includes/import-nau.php:102
-#: includes/invite.php:113 includes/invite.php:202 includes/organiser.php:359
-#: includes/organiser.php:386 includes/people-admin.php:207
-#: includes/profile.php:31 includes/services.php:504
+#: includes/inventory.php:206 includes/invite.php:113 includes/invite.php:202
+#: includes/organiser.php:359 includes/organiser.php:386
+#: includes/people-admin.php:207 includes/profile.php:31
+#: includes/services.php:522
 msgid "You are not allowed to do this."
 msgstr "No teniu permís per fer això."
 
@@ -820,7 +821,7 @@ msgid "House rules"
 msgstr "Normativa general"
 
 #: includes/documents.php:12 includes/services.php:14 includes/services.php:16
-#: includes/services.php:465
+#: includes/services.php:476
 msgid "Service"
 msgstr "Servei"
 
@@ -903,8 +904,8 @@ msgstr "Serveis del pressupost"
 msgid "Budget total"
 msgstr "Total del pressupost"
 
-#: includes/documents.php:56 includes/services.php:412
-#: includes/services.php:489
+#: includes/documents.php:56 includes/services.php:417
+#: includes/services.php:507
 msgid "Deposit"
 msgstr "Fiança"
 
@@ -1095,7 +1096,7 @@ msgid "Programmed by"
 msgstr "Qui ho programa"
 
 #: includes/dossier-admin.php:49 includes/dossier-admin.php:160
-#: includes/programme.php:193
+#: includes/programme.php:195
 msgid "Phase"
 msgstr "Fase"
 
@@ -1187,8 +1188,8 @@ msgstr "Tasca %d"
 msgid "By"
 msgstr "Abans del"
 
-#: includes/dossier-admin.php:132 includes/services.php:422
-#: includes/services.php:424 includes/services.php:546
+#: includes/dossier-admin.php:132 includes/services.php:427
+#: includes/services.php:429 includes/services.php:564
 msgid "Budget"
 msgstr "Pressupost"
 
@@ -1255,7 +1256,7 @@ msgstr "En valoració"
 msgid "For the general assembly"
 msgstr "A l’assemblea"
 
-#: includes/dossier.php:17 includes/help.php:56
+#: includes/dossier.php:17 includes/help.php:60
 msgid "Accepted"
 msgstr "Acceptat"
 
@@ -1390,7 +1391,22 @@ msgstr ""
 "persona és algú concret amb qui treballeu (un proveïdor, algú de l’equip); "
 "una organització és tot un grup, amb diversos contactes."
 
-#: includes/help.php:19
+#: includes/help.php:12
+msgid ""
+"Equipment is the things you have: chairs, projectors, a sound desk. Each "
+"sheet says how many there are, where, whether they work and whether they can "
+"be lent. It is not the same as Services, which are work that someone does (a "
+"technician, cleaning). Both can go into a budget."
+msgstr "El material són les coses que teniu: cadires, projectors, una taula de so. Cada fitxa diu quants n’hi ha, on són, si funcionen i si es poden deixar. No és el mateix que els Serveis, que són feina que fa algú (un tècnic, la neteja). Tots dos poden anar en un pressupost."
+
+#: includes/help.php:16
+msgid ""
+"Families group the equipment: furniture, sound, lighting and so on. Add, "
+"rename or delete them as you like. A family with nothing in it does not show "
+"in the filters."
+msgstr "Les famílies agrupen el material: mobiliari, so, llum i la resta. Les podeu afegir, canviar de nom o esborrar. Una família sense res no surt als filtres."
+
+#: includes/help.php:23
 msgid ""
 "What the organisation can offer to whoever organises an event: services and "
 "material, with price, conditions and, for material, how many units there are."
@@ -1398,7 +1414,7 @@ msgstr ""
 "El que l’entitat pot oferir a qui organitza un esdeveniment: serveis i "
 "material, amb preu, condicions i, per al material, quantes unitats n’hi ha."
 
-#: includes/help.php:20
+#: includes/help.php:24
 msgid ""
 "A service or a piece of material of the catalogue. Its price is copied into "
 "each budget when you add it. Say whether it is your own (your team or "
@@ -1411,7 +1427,7 @@ msgstr ""
 "extern: l’extern té un preu orientatiu i les seves dades de contacte, i no "
 "va inclòs en l’ús de l’espai si no ho marqueu."
 
-#: includes/help.php:21
+#: includes/help.php:25
 msgid ""
 "The types group your services and material: sound and light, catering, set-"
 "up and so on. Add, rename or delete them as you like. A type with no "
@@ -1422,7 +1438,7 @@ msgstr ""
 "sense cap servei no apareix enlloc més. El tipus es marca a la fitxa de cada "
 "servei."
 
-#: includes/help.php:22
+#: includes/help.php:26
 msgid ""
 "Which room is taken and when, month by month, counting setting up and taking "
 "down. Check it before saying yes to a proposal."
@@ -1430,7 +1446,7 @@ msgstr ""
 "Quina sala està ocupada i quan, mes a mes, comptant muntatge i desmuntatge. "
 "Mireu-ho abans de dir que sí a una proposta."
 
-#: includes/help.php:23
+#: includes/help.php:27
 msgid ""
 "The people who look after the event day. Each gets access to the phone "
 "screen with the timetable, contacts, counters and incidents."
@@ -1438,7 +1454,7 @@ msgstr ""
 "Les persones que cuiden el dia de l’esdeveniment. Cadascuna té accés a la "
 "pantalla del mòbil amb horaris, contactes, comptadors i incidències."
 
-#: includes/help.php:24
+#: includes/help.php:28
 msgid ""
 "Copies the files of the previous management tool into event files. The "
 "originals are not changed."
@@ -1446,27 +1462,27 @@ msgstr ""
 "Copia els expedients de l’eina de gestió anterior. Els originals no es "
 "toquen."
 
-#: includes/help.php:37
+#: includes/help.php:41
 #, php-format
 msgid "Accepted on %s"
 msgstr "Acceptat el %s"
 
-#: includes/help.php:41
+#: includes/help.php:45
 #, php-format
 msgid "Consent withdrawn on %s"
 msgstr "Consentiment retirat el %s"
 
-#: includes/help.php:44
+#: includes/help.php:48
 #, php-format
 msgid "Must accept again (texts or conditions have changed since %s)"
 msgstr ""
 "Ha de tornar a acceptar (els textos o les condicions han canviat des del %s)"
 
-#: includes/help.php:44
+#: includes/help.php:48
 msgid "Not accepted yet"
 msgstr "Encara no ha acceptat"
 
-#: includes/help.php:51
+#: includes/help.php:55
 msgid ""
 "To ask for it, save the person with an email address and use \"Email the "
 "link\" in the list: they review their data and accept from their own phone "
@@ -1476,27 +1492,27 @@ msgstr ""
 "«Envia l’enllaç per correu» a la llista: revisa les seves dades i accepta "
 "des del seu mòbil o ordinador."
 
-#: includes/help.php:56
+#: includes/help.php:60
 msgid "Consent withdrawn"
 msgstr "Consentiment retirat"
 
-#: includes/help.php:57
+#: includes/help.php:61
 msgid "confirmed with an email code"
 msgstr "confirmat amb un codi per correu"
 
-#: includes/help.php:57
+#: includes/help.php:61
 msgid "without an email code"
 msgstr "sense codi per correu"
 
-#: includes/help.php:58
+#: includes/help.php:62
 msgid "contact about future projects: yes"
 msgstr "contacte per a futurs projectes: sí"
 
-#: includes/help.php:58
+#: includes/help.php:62
 msgid "contact about future projects: no"
 msgstr "contacte per a futurs projectes: no"
 
-#: includes/help.php:65 includes/people-admin.php:113
+#: includes/help.php:69 includes/people-admin.php:113
 msgid "Data protection (GDPR)"
 msgstr "Protecció de dades (RGPD)"
 
@@ -1516,6 +1532,252 @@ msgstr ""
 #: includes/import-nau.php:96
 msgid "Import (up to 100 at a time)"
 msgstr "Importa (fins a 100 cada vegada)"
+
+#: includes/inventory.php:14 includes/inventory.php:15
+#: includes/inventory.php:18 includes/services.php:490
+msgid "Equipment"
+msgstr "Material"
+
+#: includes/inventory.php:16
+msgid "Add equipment"
+msgstr "Afegeix material"
+
+#: includes/inventory.php:17 includes/inventory.php:303
+msgid "Equipment sheet"
+msgstr "Fitxa de material"
+
+#: includes/inventory.php:19
+msgid "No equipment yet."
+msgstr "Encara no hi ha cap material."
+
+#: includes/inventory.php:35 includes/programme.php:39
+msgid "Equipment families"
+msgstr "Famílies de material"
+
+#: includes/inventory.php:36 includes/inventory.php:214
+#: includes/inventory.php:243
+msgid "Family"
+msgstr "Família"
+
+#: includes/inventory.php:37
+msgid "Add a family"
+msgstr "Afegeix una família"
+
+#: includes/inventory.php:38
+msgid "Edit family"
+msgstr "Edita la família"
+
+#: includes/inventory.php:39 includes/inventory.php:243
+msgid "All families"
+msgstr "Totes les famílies"
+
+#: includes/inventory.php:40
+msgid "No families yet."
+msgstr "Encara no hi ha cap família."
+
+#: includes/inventory.php:58
+msgid "Furniture"
+msgstr "Mobiliari"
+
+#: includes/inventory.php:58 includes/team.php:19
+msgid "Sound"
+msgstr "So"
+
+#: includes/inventory.php:58 includes/team.php:20
+msgid "Lighting"
+msgstr "Il·luminació"
+
+#: includes/inventory.php:58
+msgid "Computers and projectors"
+msgstr "Informàtica i projectors"
+
+#: includes/inventory.php:58
+msgid "Bar and climate"
+msgstr "Bar i clima"
+
+#: includes/inventory.php:66
+msgid "Works"
+msgstr "Funciona"
+
+#: includes/inventory.php:67
+msgid "In the workshop"
+msgstr "Al taller"
+
+#: includes/inventory.php:68
+msgid "Broken"
+msgstr "Avariat"
+
+#: includes/inventory.php:69
+msgid "Written off"
+msgstr "De baixa"
+
+#: includes/inventory.php:75
+msgid "No problem"
+msgstr "Sense problema"
+
+#: includes/inventory.php:76
+msgid "Needs approval"
+msgstr "Amb autorització"
+
+#: includes/inventory.php:77
+msgid "Not lent"
+msgstr "No es deixa"
+
+#: includes/inventory.php:196
+msgid "Move it to Equipment? Budgets already made do not change."
+msgstr "Passar-ho a Material? Els pressupostos ja fets no canvien."
+
+#: includes/inventory.php:196
+msgid "It is equipment: move it"
+msgstr "És material: passa’l"
+
+#: includes/inventory.php:214
+msgid "Available"
+msgstr "Disponible"
+
+#: includes/inventory.php:214 includes/inventory.php:274
+msgid "Where it is"
+msgstr "On és"
+
+#: includes/inventory.php:214
+msgid "Lending"
+msgstr "Préstec"
+
+#: includes/inventory.php:224
+#, php-format
+msgid "%1$d of %2$d"
+msgstr "%1$d de %2$d"
+
+#: includes/inventory.php:260
+msgid "How many there are"
+msgstr "Quants n’hi ha"
+
+#: includes/inventory.php:260
+msgid ""
+"By lot: things that are all alike and counted together, such as 80 chairs. "
+"By unit: each one with its serial number and state, such as three projectors."
+msgstr "Per lot: coses iguals que es compten juntes, com 80 cadires. Per unitat: cadascuna amb el número de sèrie i l’estat, com tres projectors."
+
+#: includes/inventory.php:262
+msgid "By lot"
+msgstr "Per lot"
+
+#: includes/inventory.php:262
+msgid "By unit"
+msgstr "Per unitat"
+
+#: includes/inventory.php:266
+msgid "How many"
+msgstr "Quants"
+
+#: includes/inventory.php:267
+msgid "Of these, not working"
+msgstr "D’aquests, que no funcionen"
+
+#: includes/inventory.php:269
+msgid "Serial number or label"
+msgstr "Número de sèrie o etiqueta"
+
+#: includes/inventory.php:269 includes/promotion.php:198
+#: includes/promotion.php:204
+msgid "State"
+msgstr "Estat"
+
+#: includes/inventory.php:269
+msgid "Note"
+msgstr "Nota"
+
+#: includes/inventory.php:272
+msgid "Where and who"
+msgstr "On és i qui se’n cuida"
+
+#: includes/inventory.php:272
+msgid "Where to find it and who looks after it."
+msgstr "On trobar-ho i qui n’és responsable."
+
+#: includes/inventory.php:279
+msgid "In charge of it"
+msgstr "Responsable"
+
+#: includes/inventory.php:280
+msgid "Can it be lent to the team?"
+msgstr "Es pot deixar a l’equip?"
+
+#: includes/inventory.php:281
+msgid "Longest loan, in days"
+msgstr "Préstec màxim, en dies"
+
+#: includes/inventory.php:282
+msgid "Instructions for use (shown on the budget)"
+msgstr "Instruccions d’ús (surten al pressupost)"
+
+#: includes/inventory.php:284
+msgid "Price in an event"
+msgstr "Preu en un esdeveniment"
+
+#: includes/inventory.php:284
+msgid ""
+"What is charged when it goes into a budget. Tick \"included\" if it comes "
+"with the space."
+msgstr "El que es cobra quan va en un pressupost. Marqueu «inclòs» si va amb l’espai."
+
+#: includes/inventory.php:286 includes/services.php:215
+#: includes/services.php:406 includes/services.php:499
+#: includes/services.php:533
+msgid "Price"
+msgstr "Preu"
+
+#: includes/inventory.php:287 includes/services.php:557
+msgid "Included in the use of the space (not charged apart)"
+msgstr "Inclòs en l’ús de l’espai (no es cobra a part)"
+
+#: includes/inventory.php:289
+msgid "Purchase and warranty"
+msgstr "Compra i garantia"
+
+#: includes/inventory.php:289
+msgid ""
+"To know when it was bought and until when it is covered. Keep the invoice "
+"where you keep it now."
+msgstr "Per saber quan es va comprar i fins quan té garantia. Guardeu la factura on la guardeu ara."
+
+#: includes/inventory.php:291
+msgid "Bought on"
+msgstr "Comprat el"
+
+#: includes/inventory.php:292
+msgid "Bought from"
+msgstr "Comprat a"
+
+#: includes/inventory.php:293
+msgid "Cost"
+msgstr "Cost"
+
+#: includes/inventory.php:294
+msgid "Warranty until"
+msgstr "Garantia fins al"
+
+#: includes/inventory.php:297
+msgid "Repairs"
+msgstr "Reparacions"
+
+#: includes/inventory.php:297
+msgid ""
+"Each repair, with what it cost and who did it. While it is in the workshop, "
+"mark the unit so it does not count."
+msgstr "Cada reparació, amb el cost i qui l’ha fet. Mentre és al taller, marqueu la unitat perquè no compti."
+
+#: includes/inventory.php:298
+msgid "What was done"
+msgstr "Què s’ha fet"
+
+#: includes/inventory.php:298 includes/org.php:215 includes/services.php:406
+msgid "Amount"
+msgstr "Import"
+
+#: includes/inventory.php:298
+msgid "Who did it"
+msgstr "Qui ho ha fet"
 
 #: includes/invite.php:53 includes/invite.php:72
 msgid "QR code of the event day screen"
@@ -1647,7 +1909,7 @@ msgstr ""
 msgid "Print"
 msgstr "Imprimeix"
 
-#: includes/material.php:17 includes/people.php:151 includes/services.php:531
+#: includes/material.php:17 includes/people.php:151 includes/services.php:549
 msgid "Website"
 msgstr "Web"
 
@@ -1805,7 +2067,7 @@ msgstr "Amplada"
 msgid "Height"
 msgstr "Alçada"
 
-#: includes/material.php:176 includes/services.php:516
+#: includes/material.php:176 includes/services.php:534
 msgid "Unit"
 msgstr "Unitat"
 
@@ -2069,11 +2331,7 @@ msgstr ""
 msgid "Number"
 msgstr "Número"
 
-#: includes/org.php:215 includes/services.php:401
-msgid "Amount"
-msgstr "Import"
-
-#: includes/org.php:215 includes/services.php:401 includes/services.php:479
+#: includes/org.php:215 includes/services.php:406 includes/services.php:497
 msgid "Concept"
 msgstr "Concepte"
 
@@ -2113,7 +2371,7 @@ msgstr "A qui trucar en cas d’urgència"
 msgid "Phase:"
 msgstr "Fase:"
 
-#: includes/organiser.php:187 includes/programme.php:236
+#: includes/organiser.php:187 includes/programme.php:238
 #: includes/wording.php:40
 msgid "Pending"
 msgstr "Pendent"
@@ -2199,7 +2457,7 @@ msgstr "Puja"
 msgid "Signature"
 msgstr "Signatura"
 
-#: includes/organiser.php:241 includes/services.php:446
+#: includes/organiser.php:241 includes/services.php:451
 msgid "Print or save as PDF"
 msgstr "Imprimeix o desa en PDF"
 
@@ -2484,7 +2742,7 @@ msgstr "Edita la persona"
 msgid "No people found."
 msgstr "No s'ha trobat cap persona."
 
-#: includes/people.php:150 includes/services.php:531
+#: includes/people.php:150 includes/services.php:549
 msgid "Speciality"
 msgstr "Especialització"
 
@@ -2813,31 +3071,31 @@ msgstr "Contrasenya actual, només per canviar el correu"
 msgid "Save my profile"
 msgstr "Desa el meu perfil"
 
-#: includes/programme.php:38 includes/services.php:38
+#: includes/programme.php:40 includes/services.php:38
 msgid "Service types"
 msgstr "Tipus de servei"
 
-#: includes/programme.php:43
+#: includes/programme.php:45
 msgid "Settings"
 msgstr "Ajustos"
 
-#: includes/programme.php:142
+#: includes/programme.php:144
 msgid "Scheduled: it is on the website."
 msgstr "Programada: ja és al web."
 
-#: includes/programme.php:142
+#: includes/programme.php:144
 msgid "View"
 msgstr "Mira-la"
 
-#: includes/programme.php:142
+#: includes/programme.php:144
 msgid "Edit the public event"
 msgstr "Edita l’esdeveniment públic"
 
-#: includes/programme.php:143
+#: includes/programme.php:145
 msgid "Update the website"
 msgstr "Actualitza al web"
 
-#: includes/programme.php:143
+#: includes/programme.php:145
 msgid ""
 "The website will take the title, description, dates and rooms of the "
 "proposal. Have you saved your changes?"
@@ -2845,56 +3103,56 @@ msgstr ""
 "El web agafarà el títol, la descripció, les dates i les sales de la "
 "proposta. Heu desat els canvis?"
 
-#: includes/programme.php:144
+#: includes/programme.php:146
 msgid "Changes to the proposal do not reach the website on their own."
 msgstr "Els canvis de la proposta no passen sols al web."
 
-#: includes/programme.php:147
+#: includes/programme.php:149
 msgid "Internal: the public cannot see it."
 msgstr "Intern: el públic no el veu."
 
-#: includes/programme.php:149
+#: includes/programme.php:151
 msgid "To publish it, it must be accepted, dated and saved."
 msgstr "Per publicar-la cal que estigui acceptada, amb data i desada."
 
-#: includes/programme.php:151
+#: includes/programme.php:153
 msgid "The person responsible for the proposal publishes it."
 msgstr "La publica la persona responsable de la proposta."
 
-#: includes/programme.php:153
+#: includes/programme.php:155
 msgid "Publish on the website"
 msgstr "Publica al web"
 
-#: includes/programme.php:153
+#: includes/programme.php:155
 msgid ""
 "It will appear on the public website right now. Have you saved your changes?"
 msgstr "Sortirà ara mateix al web públic. Heu desat els canvis?"
 
-#: includes/programme.php:159
+#: includes/programme.php:161
 msgid "Public website"
 msgstr "Web públic"
 
-#: includes/programme.php:167
+#: includes/programme.php:169
 msgid "It could not be published."
 msgstr "No s’ha pogut publicar."
 
-#: includes/programme.php:176
+#: includes/programme.php:178
 msgid "On the website"
 msgstr "Al web"
 
-#: includes/programme.php:182
+#: includes/programme.php:184
 msgid "Scheduled"
 msgstr "Programada"
 
-#: includes/programme.php:193
+#: includes/programme.php:195
 msgid "All phases"
 msgstr "Totes les fases"
 
-#: includes/programme.php:235 includes/wording.php:40
+#: includes/programme.php:237 includes/wording.php:40
 msgid "Approved"
 msgstr "Aprovades"
 
-#: includes/programme.php:237 includes/wording.php:40
+#: includes/programme.php:239 includes/wording.php:40
 msgid "Discarded"
 msgstr "Descartades"
 
@@ -3012,10 +3270,6 @@ msgstr "Material"
 msgid "What, and its size or format"
 msgstr "Què, i mida o format"
 
-#: includes/promotion.php:198 includes/promotion.php:204
-msgid "State"
-msgstr "Estat"
-
 #: includes/promotion.php:198 includes/promotion.php:208
 msgid "Sent by the organiser"
 msgstr "L’envia l’organitzador"
@@ -3069,12 +3323,12 @@ msgid "Late"
 msgstr "Fora de termini"
 
 #: includes/services.php:13 includes/services.php:17
-msgid "Services and material"
-msgstr "Serveis i material"
+msgid "Services"
+msgstr "Serveis"
 
 #: includes/services.php:15
-msgid "Add a service or material"
-msgstr "Afegeix un servei o material"
+msgid "Add a service"
+msgstr "Afegeix un servei"
 
 #: includes/services.php:18
 msgid "Nothing in the catalogue yet."
@@ -3096,7 +3350,7 @@ msgstr "Edita el tipus de servei"
 msgid "Search service types"
 msgstr "Cerca tipus de servei"
 
-#: includes/services.php:43 includes/services.php:245
+#: includes/services.php:43 includes/services.php:250
 msgid "All service types"
 msgstr "Tots els tipus"
 
@@ -3160,136 +3414,136 @@ msgstr "per dia"
 msgid "per unit"
 msgstr "per unitat"
 
-#: includes/services.php:149
+#: includes/services.php:154
 msgid "Get in touch with the suppliers"
 msgstr "Contacteu amb els proveïdors"
 
-#: includes/services.php:183 includes/services.php:467
+#: includes/services.php:188 includes/services.php:478
 msgid "Our own"
 msgstr "Propi"
 
-#: includes/services.php:184
+#: includes/services.php:189
 msgid "External"
 msgstr "Extern"
 
-#: includes/services.php:210 includes/services.php:245
+#: includes/services.php:215 includes/services.php:250
 msgid "Type"
 msgstr "Tipus"
 
-#: includes/services.php:210 includes/services.php:236
-#: includes/services.php:519
+#: includes/services.php:215 includes/services.php:241
+#: includes/services.php:537
 msgid "Provided by"
 msgstr "Qui ho dona"
 
-#: includes/services.php:210 includes/services.php:517
+#: includes/services.php:215 includes/services.php:535
 msgid "Usual provider"
 msgstr "Proveïdor habitual"
 
-#: includes/services.php:210 includes/services.php:401
-#: includes/services.php:481 includes/services.php:515
-msgid "Price"
-msgstr "Preu"
-
-#: includes/services.php:225
+#: includes/services.php:230
 #, php-format
 msgid "%s (indicative)"
 msgstr "%s (orientatiu)"
 
-#: includes/services.php:236
+#: includes/services.php:241
 msgid "Our own and external"
 msgstr "Propis i externs"
 
-#: includes/services.php:289
+#: includes/services.php:294
 msgid "Extra heating or cooling"
 msgstr "Climatització extra"
 
-#: includes/services.php:289 includes/team.php:22
+#: includes/services.php:294 includes/team.php:22
 msgid "Cleaning"
 msgstr "Neteja"
 
-#: includes/services.php:289
+#: includes/services.php:294
 msgid "Sound technician"
 msgstr "Tècnic de so"
 
-#: includes/services.php:289
+#: includes/services.php:294
 msgid "Extra lighting"
 msgstr "Il·luminació extra"
 
-#: includes/services.php:289
+#: includes/services.php:294
 msgid "Projector and screen"
 msgstr "Projector i pantalla"
 
-#: includes/services.php:289
+#: includes/services.php:294
 msgid "Security and access control"
 msgstr "Seguretat i control d’accés"
 
-#: includes/services.php:289
+#: includes/services.php:294
 msgid "Catering"
 msgstr "Càtering"
 
-#: includes/services.php:289
+#: includes/services.php:294
 msgid "Bar service"
 msgstr "Servei de bar"
 
-#: includes/services.php:289
+#: includes/services.php:294
 msgid "Photography"
 msgstr "Fotografia"
 
-#: includes/services.php:289
+#: includes/services.php:294
 msgid "Video"
 msgstr "Vídeo"
 
-#: includes/services.php:289
+#: includes/services.php:294
 msgid "Graphic design"
 msgstr "Disseny gràfic"
 
-#: includes/services.php:289
+#: includes/services.php:294
 msgid "Leaflet and poster distribution"
 msgstr "Repartiment de fulls i cartells"
 
-#: includes/services.php:391
+#: includes/services.php:396
 #, php-format
 msgid "%1$s: %2$s asked for at the same time and there are %3$d"
 msgstr "%1$s: se’n demanen %2$s alhora i n’hi ha %3$d"
 
-#: includes/services.php:401 includes/services.php:480
+#: includes/services.php:406 includes/services.php:498
 msgid "Quantity"
 msgstr "Quantitat"
 
-#: includes/services.php:403 includes/services.php:484
+#: includes/services.php:408 includes/services.php:502
 msgid "Included"
 msgstr "Inclòs"
 
-#: includes/services.php:408
+#: includes/services.php:413
 msgid "Subtotal"
 msgstr "Subtotal"
 
-#: includes/services.php:408
+#: includes/services.php:413
 #, php-format
 msgid "VAT %d%%"
 msgstr "IVA %d%%"
 
-#: includes/services.php:410
+#: includes/services.php:415
 msgid "Total"
 msgstr "Total"
 
-#: includes/services.php:440
+#: includes/services.php:445
 msgid "indicative price"
 msgstr "preu orientatiu"
 
-#: includes/services.php:444 includes/services.php:467
+#: includes/services.php:449 includes/services.php:478
 msgid "External suppliers"
 msgstr "Proveïdors externs"
 
-#: includes/services.php:444
+#: includes/services.php:449
 msgid "Their prices are indicative: confirm them with each supplier."
 msgstr "Els seus preus són orientatius: confirmeu-los amb cada proveïdor."
 
-#: includes/services.php:445
+#: includes/services.php:450
 msgid "Conditions"
 msgstr "Condicions"
 
-#: includes/services.php:459
+#: includes/services.php:464
+#, php-format
+msgid "%d available"
+msgstr "%d disponibles"
+
+#: includes/services.php:470
 msgid ""
 "Choose from the catalogue or write a line by hand. Leave the price empty to "
 "take the one in the catalogue. Included lines are listed but not added up."
@@ -3297,38 +3551,38 @@ msgstr ""
 "Trieu del catàleg o escriviu una línia a mà. Deixeu el preu buit per agafar "
 "el del catàleg. Les línies incloses es llisten però no sumen."
 
-#: includes/services.php:464
+#: includes/services.php:475
 #, php-format
 msgid "Budget line %d"
 msgstr "Línia %d del pressupost"
 
-#: includes/services.php:489
+#: includes/services.php:507
 msgid "VAT % to add (0 if prices already include it)"
 msgstr "IVA % a afegir (0 si els preus ja l’inclouen)"
 
-#: includes/services.php:493
+#: includes/services.php:511
 #, php-format
 msgid "Our own: %1$s € · External suppliers: %2$s € (before VAT)"
 msgstr "Propis: %1$s € · Proveïdors externs: %2$s € (abans d’IVA)"
 
-#: includes/services.php:497
+#: includes/services.php:515
 #, php-format
 msgid "Total: %s €"
 msgstr "Total: %s €"
 
-#: includes/services.php:497
+#: includes/services.php:515
 msgid "Version to send (print or PDF)"
 msgstr "Versió per enviar (imprimir o PDF)"
 
-#: includes/services.php:520
+#: includes/services.php:538
 msgid "Our own: the team or our equipment"
 msgstr "Propi: l’equip o el material de la casa"
 
-#: includes/services.php:520
+#: includes/services.php:538
 msgid "An external supplier"
 msgstr "Un proveïdor extern"
 
-#: includes/services.php:523
+#: includes/services.php:541
 msgid ""
 "The price of an external supplier is indicative. These details are shown on "
 "the budget sent to the organiser."
@@ -3336,40 +3590,39 @@ msgstr ""
 "El preu d’un proveïdor extern és orientatiu. Aquestes dades surten al "
 "pressupost que s’envia a qui organitza."
 
-#: includes/services.php:528
+#: includes/services.php:546
 msgid "Change these details on the supplier sheet"
 msgstr "Canvia aquestes dades a la fitxa del proveïdor"
 
-#: includes/services.php:530
+#: includes/services.php:548
 msgid ""
 "Better: create the supplier in Programming, People, and choose it above as "
 "usual provider. Its details are then written only once. Otherwise, write "
 "them here."
-msgstr "Millor: creeu el proveïdor a Programació, Persones, i trieu-lo a dalt com a proveïdor habitual. Així les dades només s’escriuen una vegada. Si no, escriviu-les aquí."
+msgstr ""
+"Millor: creeu el proveïdor a Programació, Persones, i trieu-lo a dalt com a "
+"proveïdor habitual. Així les dades només s’escriuen una vegada. Si no, "
+"escriviu-les aquí."
 
-#: includes/services.php:531
+#: includes/services.php:549
 msgid "Contact person"
 msgstr "Persona de contacte"
 
-#: includes/services.php:539
-msgid "Included in the use of the space (not charged apart)"
-msgstr "Inclòs en l’ús de l’espai (no es cobra a part)"
-
-#: includes/services.php:540
+#: includes/services.php:558
 msgid "Units you have (only for material: warns when two events ask for more)"
 msgstr ""
 "Unitats que teniu (només per a material: avisa quan dos esdeveniments en "
 "demanen més)"
 
-#: includes/services.php:541
+#: includes/services.php:559
 msgid "Conditions or technical details (shown on the budget)"
 msgstr "Condicions o detalls tècnics (surten al pressupost)"
 
-#: includes/services.php:545
+#: includes/services.php:563
 msgid "Price and conditions"
 msgstr "Preu i condicions"
 
-#: includes/services.php:562
+#: includes/services.php:580
 msgid "Add the usual services"
 msgstr "Afegeix els serveis habituals"
 
@@ -3598,14 +3851,6 @@ msgstr "Tancament"
 #: includes/team.php:18
 msgid "Access control"
 msgstr "Control d’accés"
-
-#: includes/team.php:19
-msgid "Sound"
-msgstr "So"
-
-#: includes/team.php:20
-msgid "Lighting"
-msgstr "Il·luminació"
 
 #: includes/team.php:207 includes/team.php:244
 msgid "Doors open"

@@ -167,7 +167,7 @@ function envelat_org_select( int $dossier ): void {
 }
 
 /** Una taula de files editables, amb dues de buides per afegir-ne. */
-function envelat_org_rows( string $name, array $columns, array $rows ): void {
+function envelat_org_rows( string $name, array $columns, array $rows, string $prefix = 'envelat_o' ): void {
 	echo '<table class="widefat striped envelat-rows"><thead><tr>';
 	foreach ( $columns as list( $label ) ) {
 		echo '<th scope="col">' . esc_html( $label ) . '</th>';
@@ -176,7 +176,7 @@ function envelat_org_rows( string $name, array $columns, array $rows ): void {
 	foreach ( array_merge( $rows, array( array(), array() ) ) as $i => $row ) {
 		echo '<tr>';
 		foreach ( $columns as $key => list( $label, $type ) ) {
-			$field = esc_attr( "envelat_o[$name][$i][$key]" );
+			$field = esc_attr( "{$prefix}[$name][$i][$key]" );
 			$value = $row[ $key ] ?? '';
 			echo '<td data-label="' . esc_attr( $label ) . '">';
 			if ( is_array( $type ) ) {

@@ -8,7 +8,7 @@ defined( 'ABSPATH' ) || exit;
 
 /** @return string[] els continguts que mai surten al web. */
 function envelat_internal_types(): array {
-	return array( 'envelat_dossier', 'envelat_service', 'envelat_document', 'envelat_person', 'envelat_org' );
+	return array( 'envelat_dossier', 'envelat_service', 'envelat_document', 'envelat_person', 'envelat_org', 'envelat_item' );
 }
 
 /** «Publica» és desar, «Publicada» és desada. Els textos propis (publicar al web) no es toquen. */
@@ -65,7 +65,7 @@ function envelat_dossier_state_query( WP_Query $query ): void {
 add_action( 'pre_get_posts', 'envelat_dossier_state_query' );
 
 add_filter( 'views_edit-envelat_dossier', 'envelat_dossier_views' );
-foreach ( array( 'envelat_service', 'envelat_document', 'envelat_person', 'envelat_org' ) as $envelat_type ) {
+foreach ( array( 'envelat_service', 'envelat_document', 'envelat_person', 'envelat_org', 'envelat_item' ) as $envelat_type ) {
 	add_filter( "views_edit-$envelat_type", 'envelat_internal_views' );
 }
 

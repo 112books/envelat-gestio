@@ -9,7 +9,11 @@ function envelat_gestio_screen_texts( array $texts ): array {
 	$person = __( 'People are the contacts you need to make each event happen: suppliers, clients, collaborators and team. Here you keep how to reach them and whether they have accepted how their data is handled (GDPR).', 'envelat-gestio' );
 	$file   = __( 'An event file follows each event from the proposal to the closing: who proposes it, dates, rooms, decision and tasks. It is internal; the public never sees it.', 'envelat-gestio' );
 	$org = __( 'An organisation is a group, association, company or collective that organises activities with you, for example the neighbourhood giants group. Its sheet keeps what you would otherwise type again for each proposal: who to talk to and their position, the people who usually come with them, tax details and a note of their invoices. Choose it in a proposal and its details are filled in for you. It is not the same as People: a person is one individual you work with (a supplier, someone of your team), an organisation is a whole group with several contacts.', 'envelat-gestio' );
+	$item = __( 'Equipment is the things you have: chairs, projectors, a sound desk. Each sheet says how many there are, where, whether they work and whether they can be lent. It is not the same as Services, which are work that someone does (a technician, cleaning). Both can go into a budget.', 'envelat-gestio' );
 	return $texts + array(
+		'edit-envelat_item'        => $item,
+		'envelat_item'             => $item,
+		'edit-envelat_item_family' => __( 'Families group the equipment: furniture, sound, lighting and so on. Add, rename or delete them as you like. A family with nothing in it does not show in the filters.', 'envelat-gestio' ),
 		'edit-envelat_org'     => $org,
 		'envelat_org'          => $org,
 		'edit-envelat_person'  => $person,
