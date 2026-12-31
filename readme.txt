@@ -4,7 +4,7 @@ Tags: events, people, consent, privacy, venue
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,14 @@ QR code generator by Kazuhiko Arase, MIT licence (includes/vendor/qrcode.php). "
 3. Fill in the contact email and phone in Events > Settings: they are required to send links.
 
 == Changelog ==
+
+= 1.1.0 =
+* Promotion material: tick standard or custom sizes and email the request.
+* Organisations with contacts, usual team, tax details and invoices.
+* Services told apart as your own or external suppliers, with types and one sheet per supplier.
+* Equipment inventory with packs and loans to the team.
+* Configurable proposal form, with an express version.
+* Proposals are counted as pending, approved and discarded.
 
 = 1.0.0 =
 * First version as a separate add-on (previously part of the Envelat 1.1 development branch).
