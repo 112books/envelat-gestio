@@ -57,6 +57,7 @@ class PromotionTest extends Envelat_TestCase {
 		$page = ob_get_clean();
 		$this->assertStringContainsString( 'Butlletí', $page );
 		$this->assertStringContainsString( 'Cartell gran', $page );
-		$this->assertStringNotContainsString( 'Premsa', $page );
+		// El que ja està fet també hi surt, amb el seu estat.
+		$this->assertStringContainsString( 'Premsa', $page );
 	}
 }

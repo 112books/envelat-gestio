@@ -227,41 +227,112 @@ function envelat_promo_boxes(): void {
 }
 add_action( 'add_meta_boxes', 'envelat_promo_boxes' );
 
-/** El que s'ha de publicar o rebre en els pròxims 30 dies, de totes les propostes vives. */
+/** Els serveis de difusió que van al pressupost d'una proposta: el que s'ha contractat. @return string[] */
+function envelat_promo_contracted( int $id ): array {
+	$out = array();
+	foreach ( envelat_budget( $id )['lines'] as $line ) {
+		if ( $line['service'] && envelat_service_type( $line['service'] ) === __( 'Publicity', 'envelat-gestio' ) ) {
+			$out[] = $line['text'];
+		}
+	}
+	return $out;
+}
+
+/** Canvia l'estat del material i quins canals ja s'han publicat, sense obrir la proposta. */
+function envelat_promo_quick( int $id, array $states, array $done ): void {
+	if ( ! current_user_can( ENVELAT_DOSSIER_CAP ) || 'envelat_dossier' !== get_post_type( $id ) ) {
+		return;
+	}
+	$material = envelat_dossier_get( $id, 'material' );
+	foreach ( $material as $i => &$row ) {
+		if ( isset( $states[ $i ], envelat_promo_states()[ $states[ $i ] ] ) ) {
+			$row['state'] = $states[ $i ];
+		}
+	}
+	unset( $row );
+	$channels = envelat_dossier_get( $id, 'channels' );
+	foreach ( $channels as $i => &$row ) {
+		$row['done'] = in_array( $i, array_map( 'intval', $done ), true );
+	}
+	unset( $row );
+	envelat_promo_save( $id, array( 'material' => $material, 'channels' => $channels ) );
+}
+
+function envelat_promo_quick_handle(): void {
+	$id = absint( $_POST['id'] ?? 0 );
+	check_admin_referer( "envelat_promo_$id" );
+	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- només s'accepten estats coneguts i números.
+	envelat_promo_quick( $id, array_map( 'sanitize_key', (array) wp_unslash( $_POST['state'] ?? array() ) ), array_map( 'absint', (array) ( $_POST['done'] ?? array() ) ) );
+	wp_safe_redirect( admin_url( "admin.php?page=envelat-promotion#acte-$id" ) );
+	exit;
+}
+add_action( 'admin_post_envelat_promo_quick', 'envelat_promo_quick_handle' );
+
+/** Els actes que venen, cada un amb tota la seva difusió i com va. */
 function envelat_promo_page(): void {
 	if ( ! current_user_can( ENVELAT_DOSSIER_CAP ) ) {
 		return;
 	}
-	$today = current_datetime()->format( 'Y-m-d' );
-	$limit = current_datetime()->modify( '+30 days' )->format( 'Y-m-d' );
-	$rows  = array();
+	$today  = current_datetime()->format( 'Y-m-d' );
+	$events = array();
 	foreach ( get_posts( array( 'post_type' => 'envelat_dossier', 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids' ) ) as $id ) {
 		$start = substr( envelat_dossier_get( $id, 'start' ), 0, 10 );
 		if ( in_array( envelat_dossier_get( $id, 'phase' ), envelat_dead_phases(), true ) || ( $start && $start < $today ) ) {
 			continue;
 		}
-		foreach ( envelat_dossier_get( $id, 'channels' ) as $row ) {
-			if ( ! $row['done'] && $row['date'] && $row['date'] <= $limit ) {
-				$rows[] = array( $row['date'], __( 'Publish', 'envelat-gestio' ), $row['name'], $id );
-			}
-		}
-		foreach ( envelat_promo_waiting( $id ) as $row ) {
-			if ( $row['due'] && $row['due'] <= $limit ) {
-				$rows[] = array( $row['due'], __( 'Receive', 'envelat-gestio' ), $row['name'], $id );
-			}
+		$event = array( 'id' => $id, 'start' => $start, 'material' => envelat_dossier_get( $id, 'material' ), 'channels' => envelat_dossier_get( $id, 'channels' ), 'contracted' => envelat_promo_contracted( $id ) );
+		// Surt si té difusió, o si ja està acceptat i encara no se n'ha preparat cap.
+		if ( $event['material'] || $event['channels'] || $event['contracted'] || in_array( envelat_dossier_get( $id, 'phase' ), envelat_approved_phases(), true ) ) {
+			$events[] = $event;
 		}
 	}
-	sort( $rows );
-	echo '<div class="wrap"><h1>' . esc_html__( 'Promotion: the next 30 days', 'envelat-gestio' ) . '</h1>';
-	if ( ! $rows ) {
-		echo '<div class="envelat-empty"><h2>' . esc_html__( 'Nothing pending', 'envelat-gestio' ) . '</h2><p>' . esc_html__( 'No material to publish or receive in the next 30 days. Add the channels and dates inside each proposal and they will show up here.', 'envelat-gestio' ) . '</p></div></div>';
+	usort( $events, static fn( $a, $b ) => strcmp( $a['start'] ?: '9999', $b['start'] ?: '9999' ) );
+	echo '<div class="wrap"><h1>' . esc_html__( 'Promotion', 'envelat-gestio' ) . '</h1>';
+	if ( ! $events ) {
+		echo '<div class="envelat-empty"><h2>' . esc_html__( 'Nothing pending', 'envelat-gestio' ) . '</h2><p>' . esc_html__( 'Upcoming events appear here as soon as they are accepted, with their material and channels.', 'envelat-gestio' ) . '</p></div></div>';
 		return;
 	}
-	echo '<table class="widefat striped" style="max-width:70em"><thead><tr><th>' . esc_html__( 'Date', 'envelat-gestio' ) . '</th><th>' . esc_html__( 'Action', 'envelat-gestio' ) . '</th><th>' . esc_html__( 'What', 'envelat-gestio' ) . '</th><th>' . esc_html__( 'Proposal', 'envelat-gestio' ) . '</th></tr></thead><tbody>';
-	foreach ( $rows as list( $date, $action, $what, $id ) ) {
-		echo '<tr><td>' . esc_html( envelat_date( 'D j M', "$date 12:00" ) ) . ( $date < $today ? ' <strong style="color:#b32d2e">' . esc_html__( 'Late', 'envelat-gestio' ) . '</strong>' : '' ) . '</td><td>' . esc_html( $action ) . '</td><td>' . esc_html( $what ) . '</td><td><a href="' . esc_url( (string) get_edit_post_link( $id ) ) . '">' . esc_html( html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ) ) . '</a></td></tr>';
+	$late = static fn( string $date ) => $date && $date < current_datetime()->format( 'Y-m-d' ) ? ' <strong style="color:#b32d2e">' . esc_html__( 'Late', 'envelat-gestio' ) . '</strong>' : '';
+	$when = static fn( string $date ) => $date ? envelat_date( 'D j M', "$date 12:00" ) : '—';
+	foreach ( $events as $event ) {
+		$id       = $event['id'];
+		$material = array_filter( $event['material'], static fn( $row ) => 'none' !== $row['state'] );
+		$got      = count( array_filter( $material, static fn( $row ) => in_array( $row['state'], array( 'received', 'checked' ), true ) ) );
+		$out      = count( array_filter( $event['channels'], static fn( $row ) => $row['done'] ) );
+		echo '<section class="envelat-promo-card" id="acte-' . (int) $id . '"><header><h2><a href="' . esc_url( (string) get_edit_post_link( $id ) ) . '">' . esc_html( get_the_title( $id ) ) . '</a></h2><span>' . esc_html( $when( $event['start'] ) ) . '</span>';
+		if ( $material ) {
+			/* translators: 1: material received, 2: material needed. */
+			echo '<span class="envmem-state ' . ( $got < count( $material ) ? 'is-missing' : '' ) . '">' . esc_html( sprintf( __( '%1$d of %2$d received', 'envelat-gestio' ), $got, count( $material ) ) ) . '</span>';
+		}
+		if ( $event['channels'] ) {
+			/* translators: 1: channels published, 2: channels planned. */
+			echo '<span class="envmem-state ' . ( $out < count( $event['channels'] ) ? 'is-missing' : '' ) . '">' . esc_html( sprintf( __( '%1$d of %2$d published', 'envelat-gestio' ), $out, count( $event['channels'] ) ) ) . '</span>';
+		}
+		echo '</header>';
+		if ( $event['contracted'] ) {
+			echo '<p><strong>' . esc_html__( 'Contracted:', 'envelat-gestio' ) . '</strong> ' . esc_html( implode( ' · ', $event['contracted'] ) ) . '</p>';
+		}
+		if ( ! $event['material'] && ! $event['channels'] ) {
+			echo '<p>' . esc_html__( 'Nothing prepared yet. Open the proposal and choose the material and channels.', 'envelat-gestio' ) . '</p></section>';
+			continue;
+		}
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="envelat_promo_quick"><input type="hidden" name="id" value="' . (int) $id . '">';
+		wp_nonce_field( "envelat_promo_$id" );
+		echo '<div class="envelat-promo-cols"><div><h3>' . esc_html__( 'Material', 'envelat-gestio' ) . '</h3><ul>';
+		foreach ( $event['material'] as $i => $row ) {
+			echo '<li><span><strong>' . esc_html( $row['name'] ) . '</strong>' . ( $row['format'] ? '<small>' . esc_html( $row['format'] ) . '</small>' : '' ) . '<small>' . esc_html( $when( $row['due'] ) ) . ( in_array( $row['state'], array( 'pending', 'asked' ), true ) ? $late( $row['due'] ) : '' ) . '</small></span><select name="state[' . (int) $i . ']" aria-label="' . esc_attr( $row['name'] ) . '">'; // phpcs:ignore WordPress.Security.EscapeOutput -- ja escapat.
+			foreach ( envelat_promo_states() as $key => $label ) {
+				echo '<option value="' . esc_attr( $key ) . '"' . selected( $row['state'], $key, false ) . '>' . esc_html( $label ) . '</option>';
+			}
+			echo '</select></li>';
+		}
+		echo '</ul></div><div><h3>' . esc_html__( 'Channels', 'envelat-gestio' ) . '</h3><ul>';
+		foreach ( $event['channels'] as $i => $row ) {
+			echo '<li><label><input type="checkbox" name="done[]" value="' . (int) $i . '"' . checked( $row['done'], true, false ) . '> <span><strong>' . esc_html( $row['name'] ) . '</strong><small>' . esc_html( $when( $row['date'] ) ) . ( $row['done'] ? '' : $late( $row['date'] ) ) . '</small></span></label></li>'; // phpcs:ignore WordPress.Security.EscapeOutput -- ja escapat.
+		}
+		echo '</ul></div></div><p><button type="submit" class="button button-primary">' . esc_html__( 'Save changes', 'envelat-gestio' ) . '</button></p></form></section>';
 	}
-	echo '</tbody></table></div>';
+	echo '</div>';
 }
 
 function envelat_promo_menu(): void {

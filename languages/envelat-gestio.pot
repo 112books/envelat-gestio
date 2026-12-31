@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat-gestio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 16:30+0100\n"
+"POT-Creation-Date: 2026-12-31 17:52+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -258,7 +258,7 @@ msgid "Room"
 msgstr ""
 
 #: includes/contact.php:174 includes/contact.php:311 includes/inventory.php:352
-#: includes/org.php:215 includes/promotion.php:260 includes/team.php:243
+#: includes/org.php:215 includes/team.php:243
 msgid "Date"
 msgstr ""
 
@@ -1009,7 +1009,7 @@ msgstr ""
 
 #: includes/dossier-admin.php:52 includes/dossier-admin.php:115
 #: includes/dossier-admin.php:131 includes/dossier.php:14
-#: includes/dossier.php:46 includes/dossier.php:48 includes/promotion.php:260
+#: includes/dossier.php:46 includes/dossier.php:48
 msgid "Proposal"
 msgstr ""
 
@@ -1102,7 +1102,8 @@ msgstr ""
 
 #: includes/dossier-admin.php:135 includes/dossier.php:19
 #: includes/material.php:137 includes/promotion.php:226
-#: includes/promotion.php:268 includes/settings.php:126 includes/team.php:21
+#: includes/promotion.php:290 includes/promotion.php:339
+#: includes/settings.php:126 includes/team.php:21
 msgid "Promotion"
 msgstr ""
 
@@ -1127,7 +1128,7 @@ msgid "Free all month."
 msgstr ""
 
 #: includes/dossier-admin.php:214 includes/material.php:173
-#: includes/promotion.php:202 includes/promotion.php:260
+#: includes/promotion.php:202
 msgid "What"
 msgstr ""
 
@@ -1157,7 +1158,7 @@ msgstr ""
 msgid "For the general assembly"
 msgstr ""
 
-#: includes/dossier.php:17 includes/help.php:61
+#: includes/dossier.php:17 includes/help.php:62
 msgid "Accepted"
 msgstr ""
 
@@ -1288,6 +1289,14 @@ msgstr ""
 
 #: includes/help.php:16
 msgid ""
+"One card per upcoming event, with everything about its promotion: the "
+"material to ask for and whether it has arrived, the channels and whether it "
+"is published, and the promotion services in its budget (those of the type "
+"Publicity). Change a state here and save: it is the same as in the proposal."
+msgstr ""
+
+#: includes/help.php:17
+msgid ""
 "A loan is a piece of equipment that someone of the team takes away for some "
 "days: a projector for an activity outside, for instance. Ask for it here; if "
 "the item needs approval, the person in charge approves it; note when it "
@@ -1295,20 +1304,20 @@ msgid ""
 "it is checked. Only the team can borrow."
 msgstr ""
 
-#: includes/help.php:17
+#: includes/help.php:18
 msgid ""
 "Families group the equipment: furniture, sound, lighting and so on. Add, "
 "rename or delete them as you like. A family with nothing in it does not show "
 "in the filters."
 msgstr ""
 
-#: includes/help.php:24
+#: includes/help.php:25
 msgid ""
 "What the organisation can offer to whoever organises an event: services and "
 "material, with price, conditions and, for material, how many units there are."
 msgstr ""
 
-#: includes/help.php:25
+#: includes/help.php:26
 msgid ""
 "A service or a piece of material of the catalogue. Its price is copied into "
 "each budget when you add it. Say whether it is your own (your team or "
@@ -1317,78 +1326,78 @@ msgid ""
 "tick it."
 msgstr ""
 
-#: includes/help.php:26
+#: includes/help.php:27
 msgid ""
 "The types group your services and material: sound and light, catering, set-"
 "up and so on. Add, rename or delete them as you like. A type with no "
 "services does not show anywhere else. Tick the type on each service sheet."
 msgstr ""
 
-#: includes/help.php:27
+#: includes/help.php:28
 msgid ""
 "Which room is taken and when, month by month, counting setting up and taking "
 "down. Check it before saying yes to a proposal."
 msgstr ""
 
-#: includes/help.php:28
+#: includes/help.php:29
 msgid ""
 "The people who look after the event day. Each gets access to the phone "
 "screen with the timetable, contacts, counters and incidents."
 msgstr ""
 
-#: includes/help.php:29
+#: includes/help.php:30
 msgid ""
 "Copies the files of the previous management tool into event files. The "
 "originals are not changed."
 msgstr ""
 
-#: includes/help.php:42
+#: includes/help.php:43
 #, php-format
 msgid "Accepted on %s"
 msgstr ""
 
-#: includes/help.php:46
+#: includes/help.php:47
 #, php-format
 msgid "Consent withdrawn on %s"
 msgstr ""
 
-#: includes/help.php:49
+#: includes/help.php:50
 #, php-format
 msgid "Must accept again (texts or conditions have changed since %s)"
 msgstr ""
 
-#: includes/help.php:49
+#: includes/help.php:50
 msgid "Not accepted yet"
 msgstr ""
 
-#: includes/help.php:56
+#: includes/help.php:57
 msgid ""
 "To ask for it, save the person with an email address and use \"Email the "
 "link\" in the list: they review their data and accept from their own phone "
 "or computer."
 msgstr ""
 
-#: includes/help.php:61
+#: includes/help.php:62
 msgid "Consent withdrawn"
 msgstr ""
 
-#: includes/help.php:62
+#: includes/help.php:63
 msgid "confirmed with an email code"
 msgstr ""
 
-#: includes/help.php:62
+#: includes/help.php:63
 msgid "without an email code"
 msgstr ""
 
-#: includes/help.php:63
+#: includes/help.php:64
 msgid "contact about future projects: yes"
 msgstr ""
 
-#: includes/help.php:63
+#: includes/help.php:64
 msgid "contact about future projects: no"
 msgstr ""
 
-#: includes/help.php:70 includes/people-admin.php:113
+#: includes/help.php:71 includes/people-admin.php:113
 msgid "Data protection (GDPR)"
 msgstr ""
 
@@ -1850,7 +1859,7 @@ msgstr ""
 msgid "Dates"
 msgstr ""
 
-#: includes/loans.php:220 includes/promotion.php:262
+#: includes/loans.php:220 includes/promotion.php:295
 msgid "Late"
 msgstr ""
 
@@ -3174,7 +3183,7 @@ msgid ""
 "from the event"
 msgstr ""
 
-#: includes/promotion.php:195
+#: includes/promotion.php:195 includes/promotion.php:321
 msgid "Material"
 msgstr ""
 
@@ -3190,7 +3199,7 @@ msgstr ""
 msgid "Size or format"
 msgstr ""
 
-#: includes/promotion.php:213
+#: includes/promotion.php:213 includes/promotion.php:329
 msgid "Channels"
 msgstr ""
 
@@ -3202,30 +3211,41 @@ msgstr ""
 msgid "When to publish"
 msgstr ""
 
-#: includes/promotion.php:245
-msgid "Publish"
+#: includes/promotion.php:234 includes/services.php:63
+msgid "Publicity"
 msgstr ""
 
-#: includes/promotion.php:250
-msgid "Receive"
-msgstr ""
-
-#: includes/promotion.php:255
-msgid "Promotion: the next 30 days"
-msgstr ""
-
-#: includes/promotion.php:257
+#: includes/promotion.php:292
 msgid "Nothing pending"
 msgstr ""
 
-#: includes/promotion.php:257
+#: includes/promotion.php:292
 msgid ""
-"No material to publish or receive in the next 30 days. Add the channels and "
-"dates inside each proposal and they will show up here."
+"Upcoming events appear here as soon as they are accepted, with their "
+"material and channels."
 msgstr ""
 
-#: includes/promotion.php:260
-msgid "Action"
+#: includes/promotion.php:305
+#, php-format
+msgid "%1$d of %2$d received"
+msgstr ""
+
+#: includes/promotion.php:309
+#, php-format
+msgid "%1$d of %2$d published"
+msgstr ""
+
+#: includes/promotion.php:313
+msgid "Contracted:"
+msgstr ""
+
+#: includes/promotion.php:316
+msgid ""
+"Nothing prepared yet. Open the proposal and choose the material and channels."
+msgstr ""
+
+#: includes/promotion.php:333
+msgid "Save changes"
 msgstr ""
 
 #: includes/services.php:13 includes/services.php:17
@@ -3286,10 +3306,6 @@ msgstr ""
 
 #: includes/services.php:63
 msgid "Entertainment"
-msgstr ""
-
-#: includes/services.php:63
-msgid "Publicity"
 msgstr ""
 
 #: includes/services.php:63

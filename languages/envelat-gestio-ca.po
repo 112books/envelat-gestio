@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 16:30+0100\n"
+"POT-Creation-Date: 2026-12-31 17:52+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -273,7 +273,7 @@ msgid "Room"
 msgstr "Sala"
 
 #: includes/contact.php:174 includes/contact.php:311 includes/inventory.php:352
-#: includes/org.php:215 includes/promotion.php:260 includes/team.php:243
+#: includes/org.php:215 includes/team.php:243
 msgid "Date"
 msgstr "Data"
 
@@ -1107,7 +1107,7 @@ msgstr "Responsable"
 
 #: includes/dossier-admin.php:52 includes/dossier-admin.php:115
 #: includes/dossier-admin.php:131 includes/dossier.php:14
-#: includes/dossier.php:46 includes/dossier.php:48 includes/promotion.php:260
+#: includes/dossier.php:46 includes/dossier.php:48
 msgid "Proposal"
 msgstr "Proposta"
 
@@ -1200,7 +1200,8 @@ msgstr "Dies i equip"
 
 #: includes/dossier-admin.php:135 includes/dossier.php:19
 #: includes/material.php:137 includes/promotion.php:226
-#: includes/promotion.php:268 includes/settings.php:126 includes/team.php:21
+#: includes/promotion.php:290 includes/promotion.php:339
+#: includes/settings.php:126 includes/team.php:21
 msgid "Promotion"
 msgstr "Difusió"
 
@@ -1225,7 +1226,7 @@ msgid "Free all month."
 msgstr "Lliure tot el mes."
 
 #: includes/dossier-admin.php:214 includes/material.php:173
-#: includes/promotion.php:202 includes/promotion.php:260
+#: includes/promotion.php:202
 msgid "What"
 msgstr "Què"
 
@@ -1257,7 +1258,7 @@ msgstr "En valoració"
 msgid "For the general assembly"
 msgstr "A l’assemblea"
 
-#: includes/dossier.php:17 includes/help.php:61
+#: includes/dossier.php:17 includes/help.php:62
 msgid "Accepted"
 msgstr "Acceptat"
 
@@ -1406,6 +1407,14 @@ msgstr ""
 
 #: includes/help.php:16
 msgid ""
+"One card per upcoming event, with everything about its promotion: the "
+"material to ask for and whether it has arrived, the channels and whether it "
+"is published, and the promotion services in its budget (those of the type "
+"Publicity). Change a state here and save: it is the same as in the proposal."
+msgstr "Una targeta per cada acte que ve, amb tota la seva difusió: el material que cal demanar i si ha arribat, els canals i si ja està publicat, i els serveis de difusió del pressupost (els del tipus «Difusió»). Canvieu un estat aquí i deseu: és el mateix que a la proposta."
+
+#: includes/help.php:17
+msgid ""
 "A loan is a piece of equipment that someone of the team takes away for some "
 "days: a projector for an activity outside, for instance. Ask for it here; if "
 "the item needs approval, the person in charge approves it; note when it "
@@ -1418,7 +1427,7 @@ msgstr ""
 "surt i quan torna. El que torna malmès deixa de comptar fins que es revisa. "
 "Només l’equip en pot demanar."
 
-#: includes/help.php:17
+#: includes/help.php:18
 msgid ""
 "Families group the equipment: furniture, sound, lighting and so on. Add, "
 "rename or delete them as you like. A family with nothing in it does not show "
@@ -1427,7 +1436,7 @@ msgstr ""
 "Les famílies agrupen el material: mobiliari, so, llum i la resta. Les podeu "
 "afegir, canviar de nom o esborrar. Una família sense res no surt als filtres."
 
-#: includes/help.php:24
+#: includes/help.php:25
 msgid ""
 "What the organisation can offer to whoever organises an event: services and "
 "material, with price, conditions and, for material, how many units there are."
@@ -1435,7 +1444,7 @@ msgstr ""
 "El que l’entitat pot oferir a qui organitza un esdeveniment: serveis i "
 "material, amb preu, condicions i, per al material, quantes unitats n’hi ha."
 
-#: includes/help.php:25
+#: includes/help.php:26
 msgid ""
 "A service or a piece of material of the catalogue. Its price is copied into "
 "each budget when you add it. Say whether it is your own (your team or "
@@ -1448,7 +1457,7 @@ msgstr ""
 "extern: l’extern té un preu orientatiu i les seves dades de contacte, i no "
 "va inclòs en l’ús de l’espai si no ho marqueu."
 
-#: includes/help.php:26
+#: includes/help.php:27
 msgid ""
 "The types group your services and material: sound and light, catering, set-"
 "up and so on. Add, rename or delete them as you like. A type with no "
@@ -1459,7 +1468,7 @@ msgstr ""
 "sense cap servei no apareix enlloc més. El tipus es marca a la fitxa de cada "
 "servei."
 
-#: includes/help.php:27
+#: includes/help.php:28
 msgid ""
 "Which room is taken and when, month by month, counting setting up and taking "
 "down. Check it before saying yes to a proposal."
@@ -1467,7 +1476,7 @@ msgstr ""
 "Quina sala està ocupada i quan, mes a mes, comptant muntatge i desmuntatge. "
 "Mireu-ho abans de dir que sí a una proposta."
 
-#: includes/help.php:28
+#: includes/help.php:29
 msgid ""
 "The people who look after the event day. Each gets access to the phone "
 "screen with the timetable, contacts, counters and incidents."
@@ -1475,7 +1484,7 @@ msgstr ""
 "Les persones que cuiden el dia de l’esdeveniment. Cadascuna té accés a la "
 "pantalla del mòbil amb horaris, contactes, comptadors i incidències."
 
-#: includes/help.php:29
+#: includes/help.php:30
 msgid ""
 "Copies the files of the previous management tool into event files. The "
 "originals are not changed."
@@ -1483,27 +1492,27 @@ msgstr ""
 "Copia els expedients de l’eina de gestió anterior. Els originals no es "
 "toquen."
 
-#: includes/help.php:42
+#: includes/help.php:43
 #, php-format
 msgid "Accepted on %s"
 msgstr "Acceptat el %s"
 
-#: includes/help.php:46
+#: includes/help.php:47
 #, php-format
 msgid "Consent withdrawn on %s"
 msgstr "Consentiment retirat el %s"
 
-#: includes/help.php:49
+#: includes/help.php:50
 #, php-format
 msgid "Must accept again (texts or conditions have changed since %s)"
 msgstr ""
 "Ha de tornar a acceptar (els textos o les condicions han canviat des del %s)"
 
-#: includes/help.php:49
+#: includes/help.php:50
 msgid "Not accepted yet"
 msgstr "Encara no ha acceptat"
 
-#: includes/help.php:56
+#: includes/help.php:57
 msgid ""
 "To ask for it, save the person with an email address and use \"Email the "
 "link\" in the list: they review their data and accept from their own phone "
@@ -1513,27 +1522,27 @@ msgstr ""
 "«Envia l’enllaç per correu» a la llista: revisa les seves dades i accepta "
 "des del seu mòbil o ordinador."
 
-#: includes/help.php:61
+#: includes/help.php:62
 msgid "Consent withdrawn"
 msgstr "Consentiment retirat"
 
-#: includes/help.php:62
+#: includes/help.php:63
 msgid "confirmed with an email code"
 msgstr "confirmat amb un codi per correu"
 
-#: includes/help.php:62
+#: includes/help.php:63
 msgid "without an email code"
 msgstr "sense codi per correu"
 
-#: includes/help.php:63
+#: includes/help.php:64
 msgid "contact about future projects: yes"
 msgstr "contacte per a futurs projectes: sí"
 
-#: includes/help.php:63
+#: includes/help.php:64
 msgid "contact about future projects: no"
 msgstr "contacte per a futurs projectes: no"
 
-#: includes/help.php:70 includes/people-admin.php:113
+#: includes/help.php:71 includes/people-admin.php:113
 msgid "Data protection (GDPR)"
 msgstr "Protecció de dades (RGPD)"
 
@@ -2021,7 +2030,7 @@ msgstr "Què ha passat"
 msgid "Dates"
 msgstr "Dates"
 
-#: includes/loans.php:220 includes/promotion.php:262
+#: includes/loans.php:220 includes/promotion.php:295
 msgid "Late"
 msgstr "Fora de termini"
 
@@ -3418,7 +3427,7 @@ msgstr ""
 "En desar, afegeix el material i els canals habituals, amb dates comptades "
 "des del dia de l’esdeveniment"
 
-#: includes/promotion.php:195
+#: includes/promotion.php:195 includes/promotion.php:321
 msgid "Material"
 msgstr "Material"
 
@@ -3434,7 +3443,7 @@ msgstr "L’envia l’organitzador"
 msgid "Size or format"
 msgstr "Mida o format"
 
-#: includes/promotion.php:213
+#: includes/promotion.php:213 includes/promotion.php:329
 msgid "Channels"
 msgstr "Canals"
 
@@ -3446,33 +3455,42 @@ msgstr "On"
 msgid "When to publish"
 msgstr "Quan es publica"
 
-#: includes/promotion.php:245
-msgid "Publish"
-msgstr "Publicar"
+#: includes/promotion.php:234 includes/services.php:63
+msgid "Publicity"
+msgstr "Difusió"
 
-#: includes/promotion.php:250
-msgid "Receive"
-msgstr "Rebre"
-
-#: includes/promotion.php:255
-msgid "Promotion: the next 30 days"
-msgstr "Promoció: els pròxims 30 dies"
-
-#: includes/promotion.php:257
+#: includes/promotion.php:292
 msgid "Nothing pending"
 msgstr "Res pendent"
 
-#: includes/promotion.php:257
+#: includes/promotion.php:292
 msgid ""
-"No material to publish or receive in the next 30 days. Add the channels and "
-"dates inside each proposal and they will show up here."
-msgstr ""
-"En els pròxims 30 dies no hi ha cap material per publicar ni per rebre. "
-"Afegiu els canals i les dates dins de cada proposta i sortiran aquí."
+"Upcoming events appear here as soon as they are accepted, with their "
+"material and channels."
+msgstr "Els actes que venen surten aquí tan bon punt s’accepten, amb el seu material i els seus canals."
 
-#: includes/promotion.php:260
-msgid "Action"
-msgstr "Acció"
+#: includes/promotion.php:305
+#, php-format
+msgid "%1$d of %2$d received"
+msgstr "%1$d de %2$d rebuts"
+
+#: includes/promotion.php:309
+#, php-format
+msgid "%1$d of %2$d published"
+msgstr "%1$d de %2$d publicats"
+
+#: includes/promotion.php:313
+msgid "Contracted:"
+msgstr "Contractat:"
+
+#: includes/promotion.php:316
+msgid ""
+"Nothing prepared yet. Open the proposal and choose the material and channels."
+msgstr "Encara no hi ha res preparat. Obriu la proposta i trieu el material i els canals."
+
+#: includes/promotion.php:333
+msgid "Save changes"
+msgstr "Desa els canvis"
 
 #: includes/services.php:13 includes/services.php:17
 msgid "Services"
@@ -3533,10 +3551,6 @@ msgstr "Restauració / Bar"
 #: includes/services.php:63
 msgid "Entertainment"
 msgstr "Animació"
-
-#: includes/services.php:63
-msgid "Publicity"
-msgstr "Difusió"
 
 #: includes/services.php:63
 msgid "Art"
