@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 09:48+0100\n"
+"POT-Creation-Date: 2026-12-31 09:59+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -765,7 +765,7 @@ msgstr "Dia"
 msgid "Time"
 msgstr "Hora"
 
-#: includes/departments.php:144
+#: includes/departments.php:144 includes/wording.php:17
 msgid "Save"
 msgstr "Desa"
 
@@ -1947,6 +1947,7 @@ msgid "Phase:"
 msgstr "Fase:"
 
 #: includes/organiser.php:187 includes/programme.php:234
+#: includes/wording.php:39
 msgid "Pending"
 msgstr "Pendent"
 
@@ -2710,11 +2711,11 @@ msgstr "Programada"
 msgid "All phases"
 msgstr "Totes les fases"
 
-#: includes/programme.php:233
+#: includes/programme.php:233 includes/wording.php:39
 msgid "Approved"
 msgstr "Aprovades"
 
-#: includes/programme.php:235
+#: includes/programme.php:235 includes/wording.php:39
 msgid "Discarded"
 msgstr "Descartades"
 
@@ -3493,3 +3494,15 @@ msgstr ""
 #, php-format
 msgid "Website: %s visits to the event page in the last 90 days."
 msgstr "Web: %s visites a la pàgina de l’esdeveniment els últims 90 dies."
+
+#: includes/wording.php:18
+msgid "Saved"
+msgstr "Desada"
+
+#: includes/wording.php:19
+msgid "Saved on:"
+msgstr "Desada el:"
+
+#: includes/wording.php:20
+msgid "Save <b>now</b>"
+msgstr "Desa <b>ara</b>"

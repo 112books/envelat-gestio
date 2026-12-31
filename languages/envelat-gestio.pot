@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat-gestio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 09:48+0100\n"
+"POT-Creation-Date: 2026-12-31 09:59+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -723,7 +723,7 @@ msgstr ""
 msgid "Time"
 msgstr ""
 
-#: includes/departments.php:144
+#: includes/departments.php:144 includes/wording.php:17
 msgid "Save"
 msgstr ""
 
@@ -1808,6 +1808,7 @@ msgid "Phase:"
 msgstr ""
 
 #: includes/organiser.php:187 includes/programme.php:234
+#: includes/wording.php:39
 msgid "Pending"
 msgstr ""
 
@@ -2529,11 +2530,11 @@ msgstr ""
 msgid "All phases"
 msgstr ""
 
-#: includes/programme.php:233
+#: includes/programme.php:233 includes/wording.php:39
 msgid "Approved"
 msgstr ""
 
-#: includes/programme.php:235
+#: includes/programme.php:235 includes/wording.php:39
 msgid "Discarded"
 msgstr ""
 
@@ -3246,4 +3247,16 @@ msgstr ""
 #: includes/visits.php:46
 #, php-format
 msgid "Website: %s visits to the event page in the last 90 days."
+msgstr ""
+
+#: includes/wording.php:18
+msgid "Saved"
+msgstr ""
+
+#: includes/wording.php:19
+msgid "Saved on:"
+msgstr ""
+
+#: includes/wording.php:20
+msgid "Save <b>now</b>"
 msgstr ""
