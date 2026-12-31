@@ -115,6 +115,40 @@ function envelat_service( int $id ): array {
 	);
 }
 
+/**
+ * Com s'arriba a qui dona un servei: la fitxa del proveïdor habitual és la que mana; el que no hi
+ * és es pren del que s'hagi escrit al servei.
+ *
+ * @return array{contact:string,phone:string,email:string,web:string,speciality:string,person:int}
+ */
+function envelat_service_contact( int $id ): array {
+	$data   = envelat_service( $id );
+	$person = $data['provider'] ? envelat_person( $data['provider'] ) : array();
+	$out    = array( 'person' => $person ? $data['provider'] : 0 );
+	foreach ( array( 'contact' => 'name', 'phone' => 'phone', 'email' => 'email', 'web' => 'web', 'speciality' => 'speciality' ) as $key => $from ) {
+		$out[ $key ] = (string) ( ( $person[ $from ] ?? '' ) ?: $data[ $key ] );
+	}
+	return $out;
+}
+
+/** Els proveïdors d'un pressupost, amb els enllaços per trucar-los i escriure'ls. */
+function envelat_budget_suppliers( int $dossier ): string {
+	$out = array();
+	foreach ( envelat_budget( $dossier )['lines'] as $line ) {
+		$contact = $line['service'] ? envelat_service_contact( $line['service'] ) : array( 'contact' => '', 'phone' => '', 'email' => '', 'web' => '' );
+		$person  = $line['provider'] ? envelat_person( $line['provider'] ) : array();
+		// El proveïdor triat en aquesta línia passa al davant del del catàleg.
+		if ( $person ) {
+			$contact = array( 'contact' => $person['name'], 'phone' => $person['phone'], 'email' => $person['email'], 'web' => $person['web'] );
+		}
+		$links = array_filter( array( envelat_phone_links( $contact['phone'] ), envelat_email_link( $contact['email'] ), envelat_web_link( $contact['web'] ) ) );
+		if ( $links ) {
+			$out[] = '<li><strong>' . esc_html( $line['text'] ) . '</strong>' . ( $contact['contact'] ? ' · ' . esc_html( $contact['contact'] ) : '' ) . ' · ' . implode( ' · ', $links ) . '</li>';
+		}
+	}
+	return $out ? '<h4>' . esc_html__( 'Get in touch with the suppliers', 'envelat-gestio' ) . '</h4><ul>' . implode( '', $out ) . '</ul>' : '';
+}
+
 /** Desa només els camps que arriben. */
 function envelat_service_save( int $id, array $input ): void {
 	if ( ! current_user_can( ENVELAT_DOSSIER_CAP ) || 'envelat_service' !== get_post_type( $id ) ) {
@@ -402,8 +436,9 @@ function envelat_budget_print_html( int $dossier ): string {
 		if ( ! $data || ! $data['external'] ) {
 			continue;
 		}
-		$item = '<strong>' . esc_html( $line['text'] ) . '</strong> (' . esc_html__( 'indicative price', 'envelat-gestio' ) . '): ' . esc_html( implode( ' · ', array_filter( array( $data['speciality'], $data['contact'], $data['phone'], $data['email'] ) ) ) );
-		$item .= $data['web'] ? ' · <a href="' . esc_url( $data['web'] ) . '">' . esc_html( preg_replace( '#^https?://#', '', $data['web'] ) ) . '</a>' : '';
+		$who   = envelat_service_contact( $line['service'] );
+		$item  = '<strong>' . esc_html( $line['text'] ) . '</strong> (' . esc_html__( 'indicative price', 'envelat-gestio' ) . '): ' . esc_html( implode( ' · ', array_filter( array( $who['speciality'], $who['contact'], $who['phone'], $who['email'] ) ) ) );
+		$item .= $who['web'] ? ' · <a href="' . esc_url( $who['web'] ) . '">' . esc_html( preg_replace( '#^https?://#', '', $who['web'] ) ) . '</a>' : '';
 		$suppliers[ $line['service'] ] = "<li>$item</li>";
 	}
 	$out .= $suppliers ? '<h2>' . esc_html__( 'External suppliers', 'envelat-gestio' ) . '</h2><p>' . esc_html__( 'Their prices are indicative: confirm them with each supplier.', 'envelat-gestio' ) . '</p><ul>' . implode( '', $suppliers ) . '</ul>' : '';
@@ -456,6 +491,7 @@ function envelat_budget_box( WP_Post $post ): void {
 		$split = envelat_budget_by_origin( $post->ID );
 		/* translators: 1: amount of own services, 2: amount of external ones. */
 		echo '<p>' . esc_html( sprintf( __( 'Our own: %1$s € · External suppliers: %2$s € (before VAT)', 'envelat-gestio' ), envelat_money( $split['own'] ), envelat_money( $split['external'] ) ) ) . '</p>';
+		echo envelat_budget_suppliers( $post->ID ); // phpcs:ignore WordPress.Security.EscapeOutput -- ja escapat.
 		$url = wp_nonce_url( admin_url( "admin-post.php?action=envelat_budget&dossier=$post->ID" ), "envelat_budget_$post->ID" );
 		/* translators: %s: import total. */
 		echo '<p><strong>' . esc_html( sprintf( __( 'Total: %s €', 'envelat-gestio' ), envelat_money( $budget['total'] ) ) ) . '</strong> <a class="button" href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html__( 'Version to send (print or PDF)', 'envelat-gestio' ) . '</a></p>';
@@ -484,12 +520,21 @@ function envelat_service_box( WP_Post $post ): void {
 	foreach ( array( '0' => __( 'Our own: the team or our equipment', 'envelat-gestio' ), '1' => __( 'An external supplier', 'envelat-gestio' ) ) as $value => $label ) {
 		printf( '<p><label><input type="radio" name="envelat_s[external]" value="%s"%s> %s</label></p>', esc_attr( (string) $value ), checked( $data['external'], (bool) $value, false ), esc_html( $label ) );
 	}
-	echo '</fieldset><div id="envelat-external"><p class="description">' . esc_html__( 'The price of an external supplier is indicative. These details are shown on the budget sent to the organiser.', 'envelat-gestio' ) . '</p><p>';
-	$labels = array( 'speciality' => array( __( 'Speciality', 'envelat-gestio' ), 'text' ), 'contact' => array( __( 'Contact person', 'envelat-gestio' ), 'text' ), 'phone' => array( __( 'Phone', 'envelat-gestio' ), 'tel' ), 'email' => array( __( 'Email', 'envelat-gestio' ), 'email' ), 'web' => array( __( 'Website', 'envelat-gestio' ), 'url' ) );
-	foreach ( $labels as $key => list( $label, $type ) ) {
-		envelat_field( $label, "envelat_s[$key]", (string) $data[ $key ], $type, 'class="regular-text"' );
+	echo '</fieldset><div id="envelat-external"><p class="description">' . esc_html__( 'The price of an external supplier is indicative. These details are shown on the budget sent to the organiser.', 'envelat-gestio' ) . '</p>';
+	$who = envelat_service_contact( $post->ID );
+	if ( $who['person'] ) {
+		$links = array_filter( array( envelat_phone_links( $who['phone'] ), envelat_email_link( $who['email'] ), envelat_web_link( $who['web'] ) ) );
+		echo '<p><strong>' . esc_html( implode( ' · ', array_filter( array( $who['contact'], $who['speciality'] ) ) ) ) . '</strong><br>' . implode( ' · ', $links ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput -- ja escapat.
+		echo '<p><a href="' . esc_url( (string) get_edit_post_link( $who['person'] ) ) . '">' . esc_html__( 'Change these details on the supplier sheet', 'envelat-gestio' ) . '</a></p>';
+	} else {
+		echo '<p class="description">' . esc_html__( 'Better: create the supplier in Programming, People, and choose it above as usual provider. Its details are then written only once. Otherwise, write them here.', 'envelat-gestio' ) . '</p><p>';
+		$labels = array( 'speciality' => array( __( 'Speciality', 'envelat-gestio' ), 'text' ), 'contact' => array( __( 'Contact person', 'envelat-gestio' ), 'text' ), 'phone' => array( __( 'Phone', 'envelat-gestio' ), 'tel' ), 'email' => array( __( 'Email', 'envelat-gestio' ), 'email' ), 'web' => array( __( 'Website', 'envelat-gestio' ), 'url' ) );
+		foreach ( $labels as $key => list( $label, $type ) ) {
+			envelat_field( $label, "envelat_s[$key]", (string) $data[ $key ], $type, 'class="regular-text"' );
+		}
+		echo '</p>';
 	}
-	echo '</p></div>';
+	echo '</div>';
 	wp_enqueue_script( 'envelat-service', plugins_url( 'assets/service.js', ENVELAT_GESTIO_FILE ), array(), (string) filemtime( ENVELAT_GESTIO_DIR . 'assets/service.js' ), true );
 	printf( '<p><label><input type="hidden" name="envelat_s[included]" value="0"><input type="checkbox" name="envelat_s[included]" value="1"%s> %s</label></p>', checked( $data['included'], true, false ), esc_html__( 'Included in the use of the space (not charged apart)', 'envelat-gestio' ) );
 	echo '<p><label>' . esc_html__( 'Units you have (only for material: warns when two events ask for more)', 'envelat-gestio' ) . ' <input type="number" min="0" name="envelat_s[stock]" value="' . esc_attr( $data['stock'] ? (string) $data['stock'] : '' ) . '" class="small-text"></label></p>';

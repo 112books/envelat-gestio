@@ -108,6 +108,8 @@ function envelat_person_columns( array $columns ): array {
 		'cb'             => $columns['cb'] ?? '',
 		'title'          => __( 'Name', 'envelat-gestio' ),
 		'envelat_kind'   => __( 'Kind', 'envelat-gestio' ),
+		'envelat_phone'  => __( 'Phone', 'envelat-gestio' ),
+		'envelat_email'  => __( 'Email', 'envelat-gestio' ),
 		'envelat_status' => __( 'Data protection (GDPR)', 'envelat-gestio' ),
 	);
 }
@@ -116,6 +118,13 @@ add_filter( 'manage_envelat_person_posts_columns', 'envelat_person_columns' );
 function envelat_person_column( string $column, int $id ): void {
 	if ( 'envelat_kind' === $column ) {
 		echo esc_html( envelat_person_kinds()[ envelat_person( $id )['kind'] ?? '' ] ?? '' );
+	}
+	// Els enllaços ja van escapats.
+	if ( 'envelat_phone' === $column ) {
+		echo envelat_phone_links( (string) ( envelat_person( $id )['phone'] ?? '' ) ) ?: '—'; // phpcs:ignore WordPress.Security.EscapeOutput
+	}
+	if ( 'envelat_email' === $column ) {
+		echo envelat_email_link( (string) ( envelat_person( $id )['email'] ?? '' ) ) ?: '—'; // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 	if ( 'envelat_status' !== $column ) {
 		return;
@@ -131,6 +140,30 @@ function envelat_person_column( string $column, int $id ): void {
 	}
 }
 add_action( 'manage_envelat_person_posts_custom_column', 'envelat_person_column', 10, 2 );
+
+/* Veure només els proveïdors, o qualsevol altra classe. */
+function envelat_person_filter( string $type ): void {
+	if ( 'envelat_person' !== $type ) {
+		return;
+	}
+	// phpcs:ignore WordPress.Security.NonceVerification -- només tria què es llista.
+	$chosen = sanitize_key( $_GET['envelat_kind'] ?? '' );
+	echo '<label class="screen-reader-text" for="envelat-kind">' . esc_html__( 'Kind', 'envelat-gestio' ) . '</label><select id="envelat-kind" name="envelat_kind"><option value="">' . esc_html__( 'All kinds', 'envelat-gestio' ) . '</option>';
+	foreach ( envelat_person_kinds() as $key => $label ) {
+		echo '<option value="' . esc_attr( $key ) . '"' . selected( $chosen, $key, false ) . '>' . esc_html( $label ) . '</option>';
+	}
+	echo '</select>';
+}
+add_action( 'restrict_manage_posts', 'envelat_person_filter' );
+
+function envelat_person_query( WP_Query $query ): void {
+	// phpcs:ignore WordPress.Security.NonceVerification -- només tria què es llista.
+	$kind = sanitize_key( $_GET['envelat_kind'] ?? '' );
+	if ( is_admin() && $query->is_main_query() && 'envelat_person' === $query->get( 'post_type' ) && isset( envelat_person_kinds()[ $kind ] ) ) {
+		$query->set( 'meta_query', array( array( 'key' => 'envelat_kind', 'value' => $kind ) ) );
+	}
+}
+add_action( 'pre_get_posts', 'envelat_person_query' );
 
 function envelat_person_row_actions( array $actions, WP_Post $post ): array {
 	if ( 'envelat_person' !== $post->post_type || ! current_user_can( ENVELAT_PEOPLE_CAP ) ) {

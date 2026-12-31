@@ -19,7 +19,7 @@ class PeopleTest extends Envelat_TestCase {
 
 	public function test_saves_sanitised_fields(): void {
 		$id = envelat_person_save( $this->input() );
-		$this->assertSame( array( 'name' => 'Anna Prova', 'email' => 'anna@example.org', 'phone' => '+34 600 000 000', 'telegram' => '@anna', 'kind' => 'supplier' ), envelat_person( $id ) );
+		$this->assertSame( array( 'name' => 'Anna Prova', 'email' => 'anna@example.org', 'phone' => '+34 600 000 000', 'telegram' => '@anna', 'kind' => 'supplier', 'speciality' => '', 'web' => '' ), envelat_person( $id ) );
 		envelat_person_save( array( 'name' => 'Anna Nova', 'kind' => 'bogus' ) + $this->input(), $id );
 		$this->assertSame( 'Anna Nova', envelat_person( $id )['name'] );
 		$this->assertSame( 'partner', envelat_person( $id )['kind'] );

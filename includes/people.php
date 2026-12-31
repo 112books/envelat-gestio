@@ -75,6 +75,13 @@ function envelat_person_fields( int $id, array $input ): void {
 		'telegram' => sanitize_text_field( $input['telegram'] ?? '' ),
 		'kind'     => array_key_exists( $kind, envelat_person_kinds() ) ? $kind : 'partner',
 	);
+	// Només es toquen si arriben: hi ha formularis que no els porten.
+	if ( isset( $input['speciality'] ) ) {
+		$fields['speciality'] = sanitize_text_field( (string) $input['speciality'] );
+	}
+	if ( isset( $input['web'] ) ) {
+		$fields['web'] = esc_url_raw( trim( (string) $input['web'] ), array( 'http', 'https' ) );
+	}
 	// Si canvia el correu, l'enllaç enviat a l'anterior ja no ha de servir.
 	if ( metadata_exists( 'post', $id, 'envelat_email' ) && get_post_meta( $id, 'envelat_email', true ) !== $fields['email'] ) {
 		envelat_token_revoke( $id );
@@ -90,7 +97,7 @@ function envelat_person( int $id ): array {
 		return array();
 	}
 	$person = array( 'name' => (string) get_post_field( 'post_title', $id ) );
-	foreach ( array( 'email', 'phone', 'telegram', 'kind' ) as $key ) {
+	foreach ( array( 'email', 'phone', 'telegram', 'kind', 'speciality', 'web' ) as $key ) {
 		$person[ $key ] = (string) get_post_meta( $id, "envelat_$key", true );
 	}
 	return $person;
@@ -116,6 +123,23 @@ function envelat_person_events( int $person ): array {
 	return array_values( array_filter( $ids, static fn( $id ) => in_array( $person, envelat_event_people( $id ), true ) ) );
 }
 
+/** Trucar, escriure o obrir el web amb un clic. */
+function envelat_phone_links( string $phone ): string {
+	$digits = preg_replace( '/\D/', '', envelat_phone_format( $phone ) );
+	if ( ! $digits ) {
+		return '';
+	}
+	return '<a href="tel:+' . esc_attr( $digits ) . '">' . esc_html( envelat_phone_format( $phone ) ) . '</a> · <a href="https://wa.me/' . esc_attr( $digits ) . '" target="_blank" rel="noopener noreferrer">WhatsApp</a>';
+}
+
+function envelat_email_link( string $email ): string {
+	return $email ? '<a href="mailto:' . esc_attr( $email ) . '">' . esc_html( $email ) . '</a>' : '';
+}
+
+function envelat_web_link( string $web ): string {
+	return $web ? '<a href="' . esc_url( $web ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( preg_replace( '#^https?://#', '', $web ) ) . '</a>' : '';
+}
+
 function envelat_person_box( WP_Post $post ): void {
 	wp_nonce_field( 'envelat_person', 'envelat_person_nonce' );
 	$person = envelat_person( $post->ID );
@@ -123,6 +147,8 @@ function envelat_person_box( WP_Post $post ): void {
 		'email'    => array( __( 'Email', 'envelat-gestio' ), 'email' ),
 		'phone'    => array( __( 'Phone', 'envelat-gestio' ), 'tel' ),
 		'telegram' => array( 'Telegram', 'text' ),
+		'speciality' => array( __( 'Speciality', 'envelat-gestio' ), 'text' ),
+		'web'        => array( __( 'Website', 'envelat-gestio' ), 'url' ),
 	);
 	echo '<p>';
 	foreach ( $fields as $key => list( $label, $type ) ) {
