@@ -83,7 +83,8 @@ function envelat_item( int $id ): array {
 	$rows = static fn( string $key ) => array_values( (array) ( get_post_meta( $id, "envelat_i_$key", true ) ?: array() ) );
 	return array(
 		'name'         => html_entity_decode( (string) get_post_field( 'post_title', $id, 'raw' ), ENT_QUOTES, 'UTF-8' ),
-		'counting'     => 'unit' === $get( 'counting' ) ? 'unit' : 'lot',
+		'counting'     => in_array( $get( 'counting' ), array( 'unit', 'pack' ), true ) ? $get( 'counting' ) : 'lot',
+		'parts'        => $rows( 'parts' ),
 		'quantity'     => (int) $get( 'quantity' ),
 		'not_working'  => (int) $get( 'not_working' ),
 		'units'        => $rows( 'units' ),
@@ -108,7 +109,7 @@ function envelat_item_save( int $id, array $input ): void {
 		return;
 	}
 	$text = static fn( $value ) => sanitize_text_field( (string) $value );
-	foreach ( array( 'counting', 'quantity', 'not_working', 'units', 'repairs', 'place', 'bought', 'bought_from', 'cost', 'warranty', 'responsible', 'loan', 'max_days', 'instructions', 'price', 'included' ) as $key ) {
+	foreach ( array( 'counting', 'quantity', 'not_working', 'units', 'parts', 'repairs', 'place', 'bought', 'bought_from', 'cost', 'warranty', 'responsible', 'loan', 'max_days', 'instructions', 'price', 'included' ) as $key ) {
 		if ( ! isset( $input[ $key ] ) ) {
 			continue;
 		}
@@ -122,6 +123,15 @@ function envelat_item_save( int $id, array $input ): void {
 					$value[] = array( 'serial' => $serial, 'state' => isset( envelat_item_states()[ $state ] ) ? $state : 'working', 'note' => $text( $row['note'] ?? '' ) );
 				}
 			}
+		} elseif ( 'parts' === $key ) {
+			$value = array();
+			foreach ( (array) $raw as $row ) {
+				$part = absint( $row['item'] ?? 0 );
+				// Un pack només porta peces soltes: mai ell mateix ni un altre pack.
+				if ( $part && $part !== $id && 'envelat_item' === get_post_type( $part ) && 'pack' !== envelat_item( $part )['counting'] ) {
+					$value[] = array( 'item' => $part, 'qty' => max( 1, absint( $row['qty'] ?? 1 ) ) );
+				}
+			}
 		} elseif ( 'repairs' === $key ) {
 			$value = array();
 			foreach ( (array) $raw as $row ) {
@@ -132,7 +142,7 @@ function envelat_item_save( int $id, array $input ): void {
 			}
 		} else {
 			$value = match ( $key ) {
-				'counting'                                                    => 'unit' === $raw ? 'unit' : 'lot',
+				'counting'                                                    => in_array( $raw, array( 'unit', 'pack' ), true ) ? $raw : 'lot',
 				'quantity', 'not_working', 'responsible', 'max_days'          => absint( $raw ) ? (string) absint( $raw ) : '',
 				'cost', 'price'                                               => '' === trim( (string) $raw ) ? '' : (string) envelat_cents( $raw ),
 				'bought', 'warranty'                                          => envelat_clean_date( (string) $raw ),
@@ -146,15 +156,40 @@ function envelat_item_save( int $id, array $input ): void {
 	}
 }
 
+/** Quants packs sencers surten amb les peces que hi ha ($how: envelat_item_available o envelat_item_total). */
+function envelat_item_packs( array $parts, callable $how ): int {
+	$packs = array_map( static fn( $part ) => 'envelat_item' === get_post_type( $part['item'] ) ? intdiv( $how( $part['item'] ), $part['qty'] ) : 0, $parts );
+	return $packs ? min( $packs ) : 0;
+}
+
+/** @return string[] el que falta per tenir almenys un pack sencer. */
+function envelat_item_missing( int $id ): array {
+	$out = array();
+	foreach ( envelat_item( $id )['parts'] as $part ) {
+		$have = 'envelat_item' === get_post_type( $part['item'] ) ? envelat_item_available( $part['item'] ) : 0;
+		if ( $have < $part['qty'] ) {
+			/* translators: 1: piece, 2: how many are missing. */
+			$out[] = sprintf( __( '%1$s: %2$d missing', 'envelat-gestio' ), envelat_item( $part['item'] )['name'], $part['qty'] - $have );
+		}
+	}
+	return $out;
+}
+
 /** Quantes n'hi ha, sense les de baixa. */
 function envelat_item_total( int $id ): int {
 	$item = envelat_item( $id );
+	if ( 'pack' === $item['counting'] ) {
+		return envelat_item_packs( $item['parts'], 'envelat_item_total' );
+	}
 	return 'unit' === $item['counting'] ? count( array_filter( $item['units'], static fn( $unit ) => 'retired' !== $unit['state'] ) ) : $item['quantity'];
 }
 
 /** Quantes funcionen: són les que es poden comptar per a un esdeveniment. */
 function envelat_item_available( int $id ): int {
 	$item = envelat_item( $id );
+	if ( 'pack' === $item['counting'] ) {
+		return envelat_item_packs( $item['parts'], 'envelat_item_available' );
+	}
 	if ( 'unit' === $item['counting'] ) {
 		return count( array_filter( $item['units'], static fn( $unit ) => 'working' === $unit['state'] ) );
 	}
@@ -222,6 +257,9 @@ function envelat_item_column( string $column, int $id ): void {
 	} elseif ( 'envelat_stock' === $column ) {
 		/* translators: 1: working units, 2: all units. */
 		echo esc_html( sprintf( __( '%1$d of %2$d', 'envelat-gestio' ), envelat_item_available( $id ), envelat_item_total( $id ) ) );
+		foreach ( envelat_item_missing( $id ) as $missing ) {
+			echo '<br><strong>' . esc_html( $missing ) . '</strong>';
+		}
 	} elseif ( 'envelat_place' === $column ) {
 		echo esc_html( $item['place'] ?: '—' );
 	} elseif ( 'envelat_loan' === $column ) {
@@ -257,9 +295,9 @@ function envelat_item_box( WP_Post $post ): void {
 		echo '<h3>' . esc_html( $title ) . '</h3><p class="description">' . esc_html( $help ) . '</p>';
 	};
 
-	$head( __( 'How many there are', 'envelat-gestio' ), __( 'By lot: things that are all alike and counted together, such as 80 chairs. By unit: each one with its serial number and state, such as three projectors.', 'envelat-gestio' ) );
+	$head( __( 'How many there are', 'envelat-gestio' ), __( 'By lot: things that are all alike and counted together, such as 80 chairs. By unit: each one with its serial number and state, such as three projectors. Pack: pieces that go together and are asked for at once, such as a sound system with its desk, speakers and microphones; how many there are comes from its pieces.', 'envelat-gestio' ) );
 	echo '<p>';
-	foreach ( array( 'lot' => __( 'By lot', 'envelat-gestio' ), 'unit' => __( 'By unit', 'envelat-gestio' ) ) as $value => $label ) {
+	foreach ( array( 'lot' => __( 'By lot', 'envelat-gestio' ), 'unit' => __( 'By unit', 'envelat-gestio' ), 'pack' => __( 'Pack', 'envelat-gestio' ) ) as $value => $label ) {
 		printf( '<label style="margin-right:1.5em"><input type="radio" name="envelat_i[counting]" value="%s"%s> %s</label>', esc_attr( $value ), checked( $item['counting'], $value, false ), esc_html( $label ) );
 	}
 	echo '</p><div data-counting="lot"><p>';
@@ -267,7 +305,18 @@ function envelat_item_box( WP_Post $post ): void {
 	$field( __( 'Of these, not working', 'envelat-gestio' ), 'not_working', $item['not_working'] ?: '', 'number', 'min="0" class="small-text"' );
 	echo '</p></div><div data-counting="unit">';
 	envelat_org_rows( 'units', array( 'serial' => array( __( 'Serial number or label', 'envelat-gestio' ), 'text' ), 'state' => array( __( 'State', 'envelat-gestio' ), envelat_item_states() ), 'note' => array( __( 'Note', 'envelat-gestio' ), 'text' ) ), $item['units'], 'envelat_i' );
-	echo '</div>';
+	echo '</div><div data-counting="pack">';
+	$pieces = array();
+	foreach ( get_posts( array( 'post_type' => 'envelat_item', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC', 'exclude' => array( $post->ID ) ) ) as $piece ) {
+		if ( 'pack' !== envelat_item( $piece->ID )['counting'] ) {
+			$pieces[ $piece->ID ] = envelat_item( $piece->ID )['name'];
+		}
+	}
+	envelat_org_rows( 'parts', array( 'item' => array( __( 'Piece', 'envelat-gestio' ), $pieces ), 'qty' => array( __( 'How many', 'envelat-gestio' ), 'number' ) ), $item['parts'], 'envelat_i' );
+	foreach ( envelat_item_missing( $post->ID ) as $missing ) {
+		echo '<p><strong>' . esc_html( $missing ) . '</strong></p>';
+	}
+	echo '<p class="description">' . esc_html__( 'Save to add more rows.', 'envelat-gestio' ) . '</p></div>';
 
 	$head( __( 'Where and who', 'envelat-gestio' ), __( 'Where to find it and who looks after it.', 'envelat-gestio' ) );
 	echo '<p>';

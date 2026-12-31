@@ -99,7 +99,7 @@ function envelat_money( int $cents ): string {
 function envelat_service( int $id ): array {
 	if ( 'envelat_item' === get_post_type( $id ) ) {
 		$item = envelat_item( $id );
-		return array( 'name' => $item['name'], 'price' => $item['price'], 'unit' => 'unit', 'included' => $item['included'], 'external' => false, 'stock' => envelat_item_available( $id ), 'tracked' => true, 'provider' => 0, 'conditions' => $item['instructions'], 'contact' => '', 'phone' => '', 'email' => '', 'web' => '', 'speciality' => '' );
+		return array( 'name' => $item['name'], 'price' => $item['price'], 'unit' => 'unit', 'included' => $item['included'], 'external' => false, 'stock' => envelat_item_available( $id ), 'tracked' => 'pack' !== $item['counting'], 'provider' => 0, 'conditions' => $item['instructions'], 'contact' => '', 'phone' => '', 'email' => '', 'web' => '', 'speciality' => '' );
 	}
 	$get = static fn( $key ) => (string) get_post_meta( $id, "envelat_s_$key", true );
 	return array(
@@ -368,8 +368,15 @@ function envelat_material_clashes( int $dossier ): array {
 	$asked = static function ( int $id ): array {
 		$out = array();
 		foreach ( envelat_dossier_get( $id, 'budget' ) as $line ) {
-			if ( $line['service'] ) {
-				$out[ $line['service'] ] = ( $out[ $line['service'] ] ?? 0 ) + $line['qty'];
+			if ( ! $line['service'] ) {
+				continue;
+			}
+			// Un pack es compta per les seves peces.
+			$parts = 'envelat_item' === get_post_type( $line['service'] ) && 'pack' === envelat_item( $line['service'] )['counting']
+				? envelat_item( $line['service'] )['parts']
+				: array( array( 'item' => $line['service'], 'qty' => 1 ) );
+			foreach ( $parts as $part ) {
+				$out[ $part['item'] ] = ( $out[ $part['item'] ] ?? 0 ) + $line['qty'] * $part['qty'];
 			}
 		}
 		return $out;
