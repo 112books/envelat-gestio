@@ -95,6 +95,8 @@ class ContactTest extends Envelat_TestCase {
 	public function test_phone_and_email_are_not_written_for_robots(): void {
 		update_option( 'envelat_settings', array( 'contact_phone' => '+34 933 408 350' ) );
 		$html = do_shortcode( '[envelat_contact] [envelat_protected email="info@example.org"] [envelat_protected tel="+34 600 111 222"]' );
+		// El segell antirobots és aleatori i pot contenir qualsevol xifra.
+		$html = preg_replace( '/name="envelat_c\[stamp\]" value="[^"]*"/', '', $html );
 		foreach ( array( '933', '408 350', 'info@', 'example.org', '600 111', 'tel:', 'mailto:' ) as $secret ) {
 			$this->assertStringNotContainsString( $secret, $html, $secret );
 		}

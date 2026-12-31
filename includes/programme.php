@@ -58,6 +58,11 @@ function envelat_programme_order(): void {
 	);
 	$new = array();
 	$n   = 0;
+	// La portada va primer: és on porta el menú «Programació» (el WordPress fa servir el primer apartat).
+	if ( isset( $found['envelat-home'] ) ) {
+		$new[] = $found['envelat-home'];
+		unset( $found['envelat-home'] );
+	}
 	foreach ( $areas as $title => $entries ) {
 		$here = array();
 		foreach ( $entries as $key => $entry ) {
@@ -74,7 +79,8 @@ function envelat_programme_order(): void {
 		}
 	}
 	// El que hi afegeixin altres extensions es queda al final.
-	$submenu[ ENVELAT_MENU ] = array_merge( $new, array_values( $found ) );
+	$new = array_merge( $new, array_values( $found ) );
+	$submenu[ ENVELAT_MENU ] = $new;
 }
 add_action( 'admin_menu', 'envelat_programme_order', 999 );
 
@@ -321,9 +327,3 @@ function envelat_programme_day_tab(): void {
 	echo '<script>document.querySelectorAll("#adminmenu a[href*=\'envelat_day=1\']").forEach(function(a){a.target="_blank";a.rel="noopener";});</script>';
 }
 add_action( 'admin_print_footer_scripts', 'envelat_programme_day_tab' );
-
-/* Els títols de les àrees no són enllaços, i les llistes de tipus i famílies pengen de la seva. */
-function envelat_programme_menu_style(): void {
-	echo '<style>#adminmenu a[href*="#envelat-area-"]{pointer-events:none;cursor:default;margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.14)}#adminmenu .envelat-menu-area{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffb066}#adminmenu .envelat-menu-child{display:block;padding-left:12px;opacity:.8}</style>';
-}
-add_action( 'admin_head', 'envelat_programme_menu_style' );

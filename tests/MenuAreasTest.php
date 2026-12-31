@@ -14,9 +14,11 @@ class MenuAreasTest extends Envelat_TestCase {
 	}
 
 	public function test_the_menu_is_grouped_by_areas(): void {
-		$menu = $this->menu( array( 'edit.php?post_type=envelat_person', 'edit.php?post_type=envelat_item', 'envelat-calendar', 'edit.php?post_type=envelat_document', 'nb-graella', 'edit.php?post_type=envelat_dossier' ) );
+		$menu = $this->menu( array( 'edit.php?post_type=envelat_person', 'edit.php?post_type=envelat_item', 'envelat-calendar', 'edit.php?post_type=envelat_document', 'nb-graella', 'edit.php?post_type=envelat_dossier', 'envelat-home' ) );
 		$at   = static fn( string $text ) => array_search( $text, $menu, true );
-		$this->assertSame( 0, $at( 'Activities' ) );
+		// El primer és l'enllaç del menú «Programació»: una pàgina, mai un títol.
+		$this->assertSame( 'envelat-home', $menu[0] );
+		$this->assertSame( 1, $at( 'Activities' ) );
 		$this->assertLessThan( $at( 'envelat-calendar' ), $at( 'New proposal' ) );
 		$this->assertLessThan( $at( 'Resources' ), $at( 'envelat-calendar' ) );
 		$this->assertLessThan( $at( 'edit.php?post_type=envelat_item' ), $at( 'Resources' ) );

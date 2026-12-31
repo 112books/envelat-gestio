@@ -14,6 +14,7 @@ function envelat_gestio_screen_texts( array $texts ): array {
 		'edit-envelat_item'        => $item,
 		'envelat_item'             => $item,
 		'envelat-promotion'        => __( 'One card per upcoming event, with everything about its promotion: the material to ask for and whether it has arrived, the channels and whether it is published, and the promotion services in its budget (those of the type Publicity). Change a state here and save: it is the same as in the proposal.', 'envelat-gestio' ),
+		'envelat-home'             => __( 'A short tour of Programming: the path of an event and where each thing is.', 'envelat-gestio' ),
 		'envelat-loans'            => __( 'A loan is a piece of equipment that someone of the team takes away for some days: a projector for an activity outside, for instance. Ask for it here; if the item needs approval, the person in charge approves it; note when it leaves and when it comes back. What comes back damaged stops counting until it is checked. Only the team can borrow.', 'envelat-gestio' ),
 		'edit-envelat_item_family' => __( 'Families group the equipment: furniture, sound, lighting and so on. Add, rename or delete them as you like. A family with nothing in it does not show in the filters.', 'envelat-gestio' ),
 		'edit-envelat_org'     => $org,

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 17:52+0100\n"
+"POT-Creation-Date: 2026-12-31 17:58+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -86,7 +86,7 @@ msgstr ""
 "Línia plena: acceptada. Discontínua: encara sense decidir. Dies ombrejats: "
 "festius i dies assenyalats, que es trien als ajustos."
 
-#: includes/calendar.php:111
+#: includes/calendar.php:111 includes/home.php:41
 msgid "Calendar"
 msgstr "Calendari"
 
@@ -392,7 +392,8 @@ msgstr "Envia"
 msgid "(switch on JavaScript to see it)"
 msgstr "(activeu el JavaScript per veure-ho)"
 
-#: includes/dashboard.php:12 includes/dossier.php:47 includes/programme.php:33
+#: includes/dashboard.php:12 includes/dossier.php:47 includes/home.php:40
+#: includes/programme.php:33
 msgid "New proposal"
 msgstr "Nova proposta"
 
@@ -420,7 +421,7 @@ msgstr[1] "%d expedients tenen coses per resoldre."
 msgid "Event day on the phone"
 msgstr "Dia de l’esdeveniment al mòbil"
 
-#: includes/dashboard.php:27 includes/departments.php:173
+#: includes/dashboard.php:27 includes/departments.php:173 includes/home.php:34
 #: includes/programme.php:12 includes/settings.php:94 includes/telegram.php:98
 msgid "Programming"
 msgstr "Programació"
@@ -1097,7 +1098,7 @@ msgid "Programmed by"
 msgstr "Qui ho programa"
 
 #: includes/dossier-admin.php:49 includes/dossier-admin.php:160
-#: includes/programme.php:217
+#: includes/programme.php:223
 msgid "Phase"
 msgstr "Fase"
 
@@ -1258,7 +1259,7 @@ msgstr "En valoració"
 msgid "For the general assembly"
 msgstr "A l’assemblea"
 
-#: includes/dossier.php:17 includes/help.php:62
+#: includes/dossier.php:17 includes/help.php:63
 msgid "Accepted"
 msgstr "Acceptat"
 
@@ -1411,9 +1412,18 @@ msgid ""
 "material to ask for and whether it has arrived, the channels and whether it "
 "is published, and the promotion services in its budget (those of the type "
 "Publicity). Change a state here and save: it is the same as in the proposal."
-msgstr "Una targeta per cada acte que ve, amb tota la seva difusió: el material que cal demanar i si ha arribat, els canals i si ja està publicat, i els serveis de difusió del pressupost (els del tipus «Difusió»). Canvieu un estat aquí i deseu: és el mateix que a la proposta."
+msgstr ""
+"Una targeta per cada acte que ve, amb tota la seva difusió: el material que "
+"cal demanar i si ha arribat, els canals i si ja està publicat, i els serveis "
+"de difusió del pressupost (els del tipus «Difusió»). Canvieu un estat aquí i "
+"deseu: és el mateix que a la proposta."
 
 #: includes/help.php:17
+msgid ""
+"A short tour of Programming: the path of an event and where each thing is."
+msgstr "Un recorregut curt per Programació: el camí d’un esdeveniment i on és cada cosa."
+
+#: includes/help.php:18
 msgid ""
 "A loan is a piece of equipment that someone of the team takes away for some "
 "days: a projector for an activity outside, for instance. Ask for it here; if "
@@ -1427,7 +1437,7 @@ msgstr ""
 "surt i quan torna. El que torna malmès deixa de comptar fins que es revisa. "
 "Només l’equip en pot demanar."
 
-#: includes/help.php:18
+#: includes/help.php:19
 msgid ""
 "Families group the equipment: furniture, sound, lighting and so on. Add, "
 "rename or delete them as you like. A family with nothing in it does not show "
@@ -1436,7 +1446,7 @@ msgstr ""
 "Les famílies agrupen el material: mobiliari, so, llum i la resta. Les podeu "
 "afegir, canviar de nom o esborrar. Una família sense res no surt als filtres."
 
-#: includes/help.php:25
+#: includes/help.php:26
 msgid ""
 "What the organisation can offer to whoever organises an event: services and "
 "material, with price, conditions and, for material, how many units there are."
@@ -1444,7 +1454,7 @@ msgstr ""
 "El que l’entitat pot oferir a qui organitza un esdeveniment: serveis i "
 "material, amb preu, condicions i, per al material, quantes unitats n’hi ha."
 
-#: includes/help.php:26
+#: includes/help.php:27
 msgid ""
 "A service or a piece of material of the catalogue. Its price is copied into "
 "each budget when you add it. Say whether it is your own (your team or "
@@ -1457,7 +1467,7 @@ msgstr ""
 "extern: l’extern té un preu orientatiu i les seves dades de contacte, i no "
 "va inclòs en l’ús de l’espai si no ho marqueu."
 
-#: includes/help.php:27
+#: includes/help.php:28
 msgid ""
 "The types group your services and material: sound and light, catering, set-"
 "up and so on. Add, rename or delete them as you like. A type with no "
@@ -1468,7 +1478,7 @@ msgstr ""
 "sense cap servei no apareix enlloc més. El tipus es marca a la fitxa de cada "
 "servei."
 
-#: includes/help.php:28
+#: includes/help.php:29
 msgid ""
 "Which room is taken and when, month by month, counting setting up and taking "
 "down. Check it before saying yes to a proposal."
@@ -1476,7 +1486,7 @@ msgstr ""
 "Quina sala està ocupada i quan, mes a mes, comptant muntatge i desmuntatge. "
 "Mireu-ho abans de dir que sí a una proposta."
 
-#: includes/help.php:29
+#: includes/help.php:30
 msgid ""
 "The people who look after the event day. Each gets access to the phone "
 "screen with the timetable, contacts, counters and incidents."
@@ -1484,7 +1494,7 @@ msgstr ""
 "Les persones que cuiden el dia de l’esdeveniment. Cadascuna té accés a la "
 "pantalla del mòbil amb horaris, contactes, comptadors i incidències."
 
-#: includes/help.php:30
+#: includes/help.php:31
 msgid ""
 "Copies the files of the previous management tool into event files. The "
 "originals are not changed."
@@ -1492,27 +1502,27 @@ msgstr ""
 "Copia els expedients de l’eina de gestió anterior. Els originals no es "
 "toquen."
 
-#: includes/help.php:43
+#: includes/help.php:44
 #, php-format
 msgid "Accepted on %s"
 msgstr "Acceptat el %s"
 
-#: includes/help.php:47
+#: includes/help.php:48
 #, php-format
 msgid "Consent withdrawn on %s"
 msgstr "Consentiment retirat el %s"
 
-#: includes/help.php:50
+#: includes/help.php:51
 #, php-format
 msgid "Must accept again (texts or conditions have changed since %s)"
 msgstr ""
 "Ha de tornar a acceptar (els textos o les condicions han canviat des del %s)"
 
-#: includes/help.php:50
+#: includes/help.php:51
 msgid "Not accepted yet"
 msgstr "Encara no ha acceptat"
 
-#: includes/help.php:57
+#: includes/help.php:58
 msgid ""
 "To ask for it, save the person with an email address and use \"Email the "
 "link\" in the list: they review their data and accept from their own phone "
@@ -1522,29 +1532,131 @@ msgstr ""
 "«Envia l’enllaç per correu» a la llista: revisa les seves dades i accepta "
 "des del seu mòbil o ordinador."
 
-#: includes/help.php:62
+#: includes/help.php:63
 msgid "Consent withdrawn"
 msgstr "Consentiment retirat"
 
-#: includes/help.php:63
+#: includes/help.php:64
 msgid "confirmed with an email code"
 msgstr "confirmat amb un codi per correu"
 
-#: includes/help.php:63
+#: includes/help.php:64
 msgid "without an email code"
 msgstr "sense codi per correu"
 
-#: includes/help.php:64
+#: includes/help.php:65
 msgid "contact about future projects: yes"
 msgstr "contacte per a futurs projectes: sí"
 
-#: includes/help.php:64
+#: includes/help.php:65
 msgid "contact about future projects: no"
 msgstr "contacte per a futurs projectes: no"
 
-#: includes/help.php:71 includes/people-admin.php:113
+#: includes/help.php:72 includes/people-admin.php:113
 msgid "Data protection (GDPR)"
 msgstr "Protecció de dades (RGPD)"
+
+#: includes/home.php:9
+msgid "How it works"
+msgstr "Com funciona"
+
+#: includes/home.php:34
+msgid ""
+"Here you prepare everything that happens in your spaces, from the first idea "
+"to the report. Nothing here is public until you publish it."
+msgstr "Aquí es prepara tot el que passa als vostres espais, des de la primera idea fins a la memòria. Res d’aquí és públic fins que ho publiqueu."
+
+#: includes/home.php:36
+msgid "A proposal arrives"
+msgstr "Arriba una proposta"
+
+#: includes/home.php:36
+msgid "You assess it"
+msgstr "La valoreu"
+
+#: includes/home.php:36
+msgid "You accept it and give it a room"
+msgstr "L’accepteu i li doneu sala"
+
+#: includes/home.php:36
+msgid "You prepare it: team, services and material"
+msgstr "La prepareu: equip, serveis i material"
+
+#: includes/home.php:36
+msgid "You announce it"
+msgstr "En feu difusió"
+
+#: includes/home.php:36
+msgid "The day of the event"
+msgstr "El dia de l’esdeveniment"
+
+#: includes/home.php:36
+msgid "You close it and count"
+msgstr "La tanqueu i feu balanç"
+
+#: includes/home.php:40
+msgid "Start here"
+msgstr "Comenceu aquí"
+
+#: includes/home.php:40
+msgid ""
+"Write down a new proposal. What comes from the web form arrives on its own."
+msgstr "Apunteu una proposta nova. El que ve del formulari del web hi arriba sol."
+
+#: includes/home.php:41
+msgid "What is on"
+msgstr "Què hi ha"
+
+#: includes/home.php:41
+msgid ""
+"The calendar shows proposals and also what is already in the public "
+"calendars, so that two things do not take the same room."
+msgstr "El calendari mostra les propostes i també el que ja hi ha als calendaris públics, perquè dues coses no ocupin la mateixa sala."
+
+#: includes/home.php:42
+msgid "What you have"
+msgstr "Què teniu"
+
+#: includes/home.php:42
+msgid ""
+"Services are work somebody does; equipment is things. Both go into the "
+"budget of a proposal."
+msgstr "Els serveis són feina d’algú; el material són coses. Tots dos van al pressupost d’una proposta."
+
+#: includes/home.php:42 includes/inventory.php:14 includes/inventory.php:15
+#: includes/inventory.php:18 includes/loans.php:193 includes/loans.php:217
+#: includes/services.php:501
+msgid "Equipment"
+msgstr "Material"
+
+#: includes/home.php:43
+msgid "Who you work with"
+msgstr "Amb qui treballeu"
+
+#: includes/home.php:43
+msgid ""
+"Organisations are whole groups; people are individuals, such as suppliers or "
+"your team."
+msgstr "Les organitzacions són grups sencers; les persones són algú concret, com un proveïdor o algú de l’equip."
+
+#: includes/home.php:43 includes/org.php:14 includes/org.php:18
+msgid "Organisations"
+msgstr "Organitzacions"
+
+#: includes/home.php:47
+msgid "Where the public calendar is"
+msgstr "On és l’agenda pública"
+
+#: includes/home.php:47
+msgid ""
+"What the public sees is not in this menu. One-off events that do not need "
+"preparing can be added there directly, without a proposal."
+msgstr "El que veu el públic no és en aquest menú. Els actes puntuals que no cal preparar s’hi poden posar directament, sense proposta."
+
+#: includes/home.php:50
+#, php-format
+msgid "%1$s (%2$d published)"
+msgstr "%1$s (%2$d publicats)"
 
 #: includes/import-nau.php:82 includes/import-nau.php:91
 msgid "Import management files"
@@ -1562,12 +1674,6 @@ msgstr ""
 #: includes/import-nau.php:96
 msgid "Import (up to 100 at a time)"
 msgstr "Importa (fins a 100 cada vegada)"
-
-#: includes/inventory.php:14 includes/inventory.php:15
-#: includes/inventory.php:18 includes/loans.php:193 includes/loans.php:217
-#: includes/services.php:501
-msgid "Equipment"
-msgstr "Material"
 
 #: includes/inventory.php:16
 msgid "Add equipment"
@@ -1978,7 +2084,7 @@ msgstr "Imprimeix"
 msgid "Asked for"
 msgstr "Demanat"
 
-#: includes/loans.php:16 includes/programme.php:259 includes/wording.php:40
+#: includes/loans.php:16 includes/programme.php:265 includes/wording.php:40
 msgid "Approved"
 msgstr "Aprovades"
 
@@ -2387,10 +2493,6 @@ msgstr "Descàrrega"
 msgid "Loading and room setup"
 msgstr "Càrrega i preparació de la sala"
 
-#: includes/org.php:14 includes/org.php:18
-msgid "Organisations"
-msgstr "Organitzacions"
-
 #: includes/org.php:15 includes/org.php:17 includes/org.php:161
 #: includes/org.php:228
 msgid "Organising body"
@@ -2528,7 +2630,7 @@ msgstr "A qui trucar en cas d’urgència"
 msgid "Phase:"
 msgstr "Fase:"
 
-#: includes/organiser.php:187 includes/programme.php:260
+#: includes/organiser.php:187 includes/programme.php:266
 #: includes/wording.php:40
 msgid "Pending"
 msgstr "Pendent"
@@ -3252,23 +3354,23 @@ msgstr "Gestió"
 msgid "Settings"
 msgstr "Ajustos"
 
-#: includes/programme.php:166
+#: includes/programme.php:172
 msgid "Scheduled: it is on the website."
 msgstr "Programada: ja és al web."
 
-#: includes/programme.php:166
+#: includes/programme.php:172
 msgid "View"
 msgstr "Mira-la"
 
-#: includes/programme.php:166
+#: includes/programme.php:172
 msgid "Edit the public event"
 msgstr "Edita l’esdeveniment públic"
 
-#: includes/programme.php:167
+#: includes/programme.php:173
 msgid "Update the website"
 msgstr "Actualitza al web"
 
-#: includes/programme.php:167
+#: includes/programme.php:173
 msgid ""
 "The website will take the title, description, dates and rooms of the "
 "proposal. Have you saved your changes?"
@@ -3276,52 +3378,52 @@ msgstr ""
 "El web agafarà el títol, la descripció, les dates i les sales de la "
 "proposta. Heu desat els canvis?"
 
-#: includes/programme.php:168
+#: includes/programme.php:174
 msgid "Changes to the proposal do not reach the website on their own."
 msgstr "Els canvis de la proposta no passen sols al web."
 
-#: includes/programme.php:171
+#: includes/programme.php:177
 msgid "Internal: the public cannot see it."
 msgstr "Intern: el públic no el veu."
 
-#: includes/programme.php:173
+#: includes/programme.php:179
 msgid "To publish it, it must be accepted, dated and saved."
 msgstr "Per publicar-la cal que estigui acceptada, amb data i desada."
 
-#: includes/programme.php:175
+#: includes/programme.php:181
 msgid "The person responsible for the proposal publishes it."
 msgstr "La publica la persona responsable de la proposta."
 
-#: includes/programme.php:177
+#: includes/programme.php:183
 msgid "Publish on the website"
 msgstr "Publica al web"
 
-#: includes/programme.php:177
+#: includes/programme.php:183
 msgid ""
 "It will appear on the public website right now. Have you saved your changes?"
 msgstr "Sortirà ara mateix al web públic. Heu desat els canvis?"
 
-#: includes/programme.php:183
+#: includes/programme.php:189
 msgid "Public website"
 msgstr "Web públic"
 
-#: includes/programme.php:191
+#: includes/programme.php:197
 msgid "It could not be published."
 msgstr "No s’ha pogut publicar."
 
-#: includes/programme.php:200
+#: includes/programme.php:206
 msgid "On the website"
 msgstr "Al web"
 
-#: includes/programme.php:206
+#: includes/programme.php:212
 msgid "Scheduled"
 msgstr "Programada"
 
-#: includes/programme.php:217
+#: includes/programme.php:223
 msgid "All phases"
 msgstr "Totes les fases"
 
-#: includes/programme.php:261 includes/wording.php:40
+#: includes/programme.php:267 includes/wording.php:40
 msgid "Discarded"
 msgstr "Descartades"
 
@@ -3467,7 +3569,9 @@ msgstr "Res pendent"
 msgid ""
 "Upcoming events appear here as soon as they are accepted, with their "
 "material and channels."
-msgstr "Els actes que venen surten aquí tan bon punt s’accepten, amb el seu material i els seus canals."
+msgstr ""
+"Els actes que venen surten aquí tan bon punt s’accepten, amb el seu material "
+"i els seus canals."
 
 #: includes/promotion.php:305
 #, php-format
@@ -3486,7 +3590,9 @@ msgstr "Contractat:"
 #: includes/promotion.php:316
 msgid ""
 "Nothing prepared yet. Open the proposal and choose the material and channels."
-msgstr "Encara no hi ha res preparat. Obriu la proposta i trieu el material i els canals."
+msgstr ""
+"Encara no hi ha res preparat. Obriu la proposta i trieu el material i els "
+"canals."
 
 #: includes/promotion.php:333
 msgid "Save changes"
