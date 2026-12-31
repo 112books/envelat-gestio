@@ -398,6 +398,10 @@ function envelat_material_clashes( int $dossier ): array {
 	$out = array();
 	foreach ( $used as $service => $qty ) {
 		$data = envelat_service( $service );
+		// El material deixat a l'equip aquells dies tampoc hi és.
+		if ( 'envelat_item' === get_post_type( $service ) ) {
+			$qty += envelat_item_lent( $service, substr( $range[0], 0, 10 ), substr( $range[1], 0, 10 ) );
+		}
 		if ( $data['tracked'] && $qty > $data['stock'] ) {
 			/* translators: 1: material, 2: quantitat demanada, 3: existències. */
 			$out[] = sprintf( __( '%1$s: %2$s asked for at the same time and there are %3$d', 'envelat-gestio' ), $data['name'], number_format_i18n( $qty ), $data['stock'] );

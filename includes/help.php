@@ -13,6 +13,7 @@ function envelat_gestio_screen_texts( array $texts ): array {
 	return $texts + array(
 		'edit-envelat_item'        => $item,
 		'envelat_item'             => $item,
+		'envelat-loans'            => __( 'A loan is a piece of equipment that someone of the team takes away for some days: a projector for an activity outside, for instance. Ask for it here; if the item needs approval, the person in charge approves it; note when it leaves and when it comes back. What comes back damaged stops counting until it is checked. Only the team can borrow.', 'envelat-gestio' ),
 		'edit-envelat_item_family' => __( 'Families group the equipment: furniture, sound, lighting and so on. Add, rename or delete them as you like. A family with nothing in it does not show in the filters.', 'envelat-gestio' ),
 		'edit-envelat_org'     => $org,
 		'envelat_org'          => $org,

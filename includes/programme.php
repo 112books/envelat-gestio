@@ -37,6 +37,7 @@ function envelat_programme_order(): void {
 		'edit.php?post_type=envelat_service'     => null,
 		'edit.php?post_type=envelat_item'        => null,
 		'item-families'                          => $item( __( 'Equipment families', 'envelat-gestio' ), 'edit-tags.php?taxonomy=envelat_item_family&amp;post_type=envelat_item' ),
+		'envelat-loans'                          => null,
 		'service-types'                          => $item( __( 'Service types', 'envelat-gestio' ), 'edit-tags.php?taxonomy=envelat_service_type&amp;post_type=envelat_service' ),
 		'edit.php?post_type=envelat_org'         => null,
 		'edit.php?post_type=envelat_person'      => null,

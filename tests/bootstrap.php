@@ -21,6 +21,7 @@ envelat_register_dossiers();
 envelat_register_services();
 envelat_register_service_types();
 envelat_register_items();
+envelat_register_loans();
 envelat_register_documents();
 envelat_register_orgs();
 envelat_day_role();

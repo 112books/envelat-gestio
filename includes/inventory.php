@@ -256,7 +256,12 @@ function envelat_item_column( string $column, int $id ): void {
 		echo esc_html( envelat_item_family( $id ) ?: '—' );
 	} elseif ( 'envelat_stock' === $column ) {
 		/* translators: 1: working units, 2: all units. */
-		echo esc_html( sprintf( __( '%1$d of %2$d', 'envelat-gestio' ), envelat_item_available( $id ), envelat_item_total( $id ) ) );
+		echo esc_html( sprintf( __( '%1$d of %2$d', 'envelat-gestio' ), envelat_item_free( $id ), envelat_item_total( $id ) ) );
+		$out = envelat_item_available( $id ) - envelat_item_free( $id );
+		if ( $out > 0 ) {
+			/* translators: %d: units lent. */
+			echo '<br>' . esc_html( sprintf( __( '%d out on loan', 'envelat-gestio' ), $out ) );
+		}
 		foreach ( envelat_item_missing( $id ) as $missing ) {
 			echo '<br><strong>' . esc_html( $missing ) . '</strong>';
 		}

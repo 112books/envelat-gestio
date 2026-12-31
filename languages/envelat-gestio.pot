@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat-gestio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 15:12+0100\n"
+"POT-Creation-Date: 2026-12-31 15:14+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -228,14 +228,14 @@ msgstr ""
 #: includes/contact.php:166 includes/contact.php:328 includes/invite.php:178
 #: includes/invite.php:189 includes/org.php:207 includes/people-admin.php:112
 #: includes/people.php:147 includes/portal.php:214 includes/profile.php:97
-#: includes/services.php:556
+#: includes/services.php:560
 msgid "Email"
 msgstr ""
 
 #: includes/contact.php:167 includes/contact.php:328 includes/invite.php:178
 #: includes/invite.php:189 includes/org.php:207 includes/org.php:209
 #: includes/people-admin.php:111 includes/people.php:148
-#: includes/portal.php:215 includes/profile.php:94 includes/services.php:556
+#: includes/portal.php:215 includes/profile.php:94 includes/services.php:560
 #: includes/team.php:266
 msgid "Phone"
 msgstr ""
@@ -257,7 +257,7 @@ msgstr ""
 msgid "Room"
 msgstr ""
 
-#: includes/contact.php:174 includes/contact.php:311 includes/inventory.php:347
+#: includes/contact.php:174 includes/contact.php:311 includes/inventory.php:352
 #: includes/org.php:215 includes/promotion.php:260 includes/team.php:243
 msgid "Date"
 msgstr ""
@@ -326,6 +326,7 @@ msgid "Room you have in mind"
 msgstr ""
 
 #: includes/contact.php:311 includes/dossier-admin.php:214
+#: includes/loans.php:196
 msgid "From"
 msgstr ""
 
@@ -397,7 +398,7 @@ msgid_plural "%d files have something to sort out."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/dashboard.php:24 includes/programme.php:44
+#: includes/dashboard.php:24 includes/programme.php:45
 msgid "Event day on the phone"
 msgstr ""
 
@@ -486,7 +487,7 @@ msgstr ""
 msgid "Has tasks"
 msgstr ""
 
-#: includes/day.php:299 includes/services.php:511
+#: includes/day.php:299 includes/services.php:515
 msgid "Provider"
 msgstr ""
 
@@ -630,7 +631,7 @@ msgstr ""
 msgid "Emergencies"
 msgstr ""
 
-#: includes/day.php:484
+#: includes/day.php:484 includes/loans.php:181
 msgid "Saved."
 msgstr ""
 
@@ -720,7 +721,7 @@ msgid "Department"
 msgstr ""
 
 #: includes/departments.php:129 includes/departments.php:137
-#: includes/dossier-admin.php:102
+#: includes/dossier-admin.php:102 includes/loans.php:217
 msgid "Who"
 msgstr ""
 
@@ -745,7 +746,7 @@ msgstr ""
 #: includes/inventory.php:241 includes/invite.php:113 includes/invite.php:202
 #: includes/organiser.php:359 includes/organiser.php:386
 #: includes/people-admin.php:207 includes/profile.php:31
-#: includes/services.php:529
+#: includes/services.php:533
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -777,7 +778,7 @@ msgid "House rules"
 msgstr ""
 
 #: includes/documents.php:12 includes/services.php:14 includes/services.php:16
-#: includes/services.php:483
+#: includes/services.php:487
 msgid "Service"
 msgstr ""
 
@@ -860,8 +861,8 @@ msgstr ""
 msgid "Budget total"
 msgstr ""
 
-#: includes/documents.php:56 includes/services.php:424
-#: includes/services.php:514
+#: includes/documents.php:56 includes/services.php:428
+#: includes/services.php:518
 msgid "Deposit"
 msgstr ""
 
@@ -998,7 +999,7 @@ msgid "Programmed by"
 msgstr ""
 
 #: includes/dossier-admin.php:49 includes/dossier-admin.php:160
-#: includes/programme.php:195
+#: includes/programme.php:196
 msgid "Phase"
 msgstr ""
 
@@ -1090,8 +1091,8 @@ msgstr ""
 msgid "By"
 msgstr ""
 
-#: includes/dossier-admin.php:132 includes/services.php:434
-#: includes/services.php:436 includes/services.php:571
+#: includes/dossier-admin.php:132 includes/services.php:438
+#: includes/services.php:440 includes/services.php:575
 msgid "Budget"
 msgstr ""
 
@@ -1156,7 +1157,7 @@ msgstr ""
 msgid "For the general assembly"
 msgstr ""
 
-#: includes/dossier.php:17 includes/help.php:60
+#: includes/dossier.php:17 includes/help.php:61
 msgid "Accepted"
 msgstr ""
 
@@ -1287,18 +1288,27 @@ msgstr ""
 
 #: includes/help.php:16
 msgid ""
+"A loan is a piece of equipment that someone of the team takes away for some "
+"days: a projector for an activity outside, for instance. Ask for it here; if "
+"the item needs approval, the person in charge approves it; note when it "
+"leaves and when it comes back. What comes back damaged stops counting until "
+"it is checked. Only the team can borrow."
+msgstr ""
+
+#: includes/help.php:17
+msgid ""
 "Families group the equipment: furniture, sound, lighting and so on. Add, "
 "rename or delete them as you like. A family with nothing in it does not show "
 "in the filters."
 msgstr ""
 
-#: includes/help.php:23
+#: includes/help.php:24
 msgid ""
 "What the organisation can offer to whoever organises an event: services and "
 "material, with price, conditions and, for material, how many units there are."
 msgstr ""
 
-#: includes/help.php:24
+#: includes/help.php:25
 msgid ""
 "A service or a piece of material of the catalogue. Its price is copied into "
 "each budget when you add it. Say whether it is your own (your team or "
@@ -1307,78 +1317,78 @@ msgid ""
 "tick it."
 msgstr ""
 
-#: includes/help.php:25
+#: includes/help.php:26
 msgid ""
 "The types group your services and material: sound and light, catering, set-"
 "up and so on. Add, rename or delete them as you like. A type with no "
 "services does not show anywhere else. Tick the type on each service sheet."
 msgstr ""
 
-#: includes/help.php:26
+#: includes/help.php:27
 msgid ""
 "Which room is taken and when, month by month, counting setting up and taking "
 "down. Check it before saying yes to a proposal."
 msgstr ""
 
-#: includes/help.php:27
+#: includes/help.php:28
 msgid ""
 "The people who look after the event day. Each gets access to the phone "
 "screen with the timetable, contacts, counters and incidents."
 msgstr ""
 
-#: includes/help.php:28
+#: includes/help.php:29
 msgid ""
 "Copies the files of the previous management tool into event files. The "
 "originals are not changed."
 msgstr ""
 
-#: includes/help.php:41
+#: includes/help.php:42
 #, php-format
 msgid "Accepted on %s"
 msgstr ""
 
-#: includes/help.php:45
+#: includes/help.php:46
 #, php-format
 msgid "Consent withdrawn on %s"
 msgstr ""
 
-#: includes/help.php:48
+#: includes/help.php:49
 #, php-format
 msgid "Must accept again (texts or conditions have changed since %s)"
 msgstr ""
 
-#: includes/help.php:48
+#: includes/help.php:49
 msgid "Not accepted yet"
 msgstr ""
 
-#: includes/help.php:55
+#: includes/help.php:56
 msgid ""
 "To ask for it, save the person with an email address and use \"Email the "
 "link\" in the list: they review their data and accept from their own phone "
 "or computer."
 msgstr ""
 
-#: includes/help.php:60
+#: includes/help.php:61
 msgid "Consent withdrawn"
 msgstr ""
 
-#: includes/help.php:61
+#: includes/help.php:62
 msgid "confirmed with an email code"
 msgstr ""
 
-#: includes/help.php:61
+#: includes/help.php:62
 msgid "without an email code"
 msgstr ""
 
-#: includes/help.php:62
+#: includes/help.php:63
 msgid "contact about future projects: yes"
 msgstr ""
 
-#: includes/help.php:62
+#: includes/help.php:63
 msgid "contact about future projects: no"
 msgstr ""
 
-#: includes/help.php:69 includes/people-admin.php:113
+#: includes/help.php:70 includes/people-admin.php:113
 msgid "Data protection (GDPR)"
 msgstr ""
 
@@ -1398,7 +1408,8 @@ msgid "Import (up to 100 at a time)"
 msgstr ""
 
 #: includes/inventory.php:14 includes/inventory.php:15
-#: includes/inventory.php:18 includes/services.php:497
+#: includes/inventory.php:18 includes/loans.php:193 includes/loans.php:217
+#: includes/services.php:501
 msgid "Equipment"
 msgstr ""
 
@@ -1406,7 +1417,7 @@ msgstr ""
 msgid "Add equipment"
 msgstr ""
 
-#: includes/inventory.php:17 includes/inventory.php:352
+#: includes/inventory.php:17 includes/inventory.php:357
 msgid "Equipment sheet"
 msgstr ""
 
@@ -1419,7 +1430,7 @@ msgid "Equipment families"
 msgstr ""
 
 #: includes/inventory.php:36 includes/inventory.php:249
-#: includes/inventory.php:281
+#: includes/inventory.php:286
 msgid "Family"
 msgstr ""
 
@@ -1431,7 +1442,7 @@ msgstr ""
 msgid "Edit family"
 msgstr ""
 
-#: includes/inventory.php:39 includes/inventory.php:281
+#: includes/inventory.php:39 includes/inventory.php:286
 msgid "All families"
 msgstr ""
 
@@ -1504,7 +1515,7 @@ msgstr ""
 msgid "Available"
 msgstr ""
 
-#: includes/inventory.php:249 includes/inventory.php:323
+#: includes/inventory.php:249 includes/inventory.php:328
 msgid "Where it is"
 msgstr ""
 
@@ -1517,11 +1528,16 @@ msgstr ""
 msgid "%1$d of %2$d"
 msgstr ""
 
-#: includes/inventory.php:298
+#: includes/inventory.php:263
+#, php-format
+msgid "%d out on loan"
+msgstr ""
+
+#: includes/inventory.php:303
 msgid "How many there are"
 msgstr ""
 
-#: includes/inventory.php:298
+#: includes/inventory.php:303
 msgid ""
 "By lot: things that are all alike and counted together, such as 80 chairs. "
 "By unit: each one with its serial number and state, such as three "
@@ -1530,136 +1546,136 @@ msgid ""
 "comes from its pieces."
 msgstr ""
 
-#: includes/inventory.php:300
+#: includes/inventory.php:305
 msgid "By lot"
 msgstr ""
 
-#: includes/inventory.php:300
+#: includes/inventory.php:305
 msgid "By unit"
 msgstr ""
 
-#: includes/inventory.php:300
+#: includes/inventory.php:305
 msgid "Pack"
 msgstr ""
 
-#: includes/inventory.php:304 includes/inventory.php:315
+#: includes/inventory.php:309 includes/inventory.php:320 includes/loans.php:194
 msgid "How many"
 msgstr ""
 
-#: includes/inventory.php:305
+#: includes/inventory.php:310
 msgid "Of these, not working"
 msgstr ""
 
-#: includes/inventory.php:307
+#: includes/inventory.php:312
 msgid "Serial number or label"
 msgstr ""
 
-#: includes/inventory.php:307 includes/promotion.php:198
+#: includes/inventory.php:312 includes/loans.php:217 includes/promotion.php:198
 #: includes/promotion.php:204
 msgid "State"
 msgstr ""
 
-#: includes/inventory.php:307
+#: includes/inventory.php:312 includes/loans.php:198
 msgid "Note"
 msgstr ""
 
-#: includes/inventory.php:315
+#: includes/inventory.php:320
 msgid "Piece"
 msgstr ""
 
-#: includes/inventory.php:319
+#: includes/inventory.php:324
 msgid "Save to add more rows."
 msgstr ""
 
-#: includes/inventory.php:321
+#: includes/inventory.php:326
 msgid "Where and who"
 msgstr ""
 
-#: includes/inventory.php:321
+#: includes/inventory.php:326
 msgid "Where to find it and who looks after it."
 msgstr ""
 
-#: includes/inventory.php:328
+#: includes/inventory.php:333
 msgid "In charge of it"
 msgstr ""
 
-#: includes/inventory.php:329
+#: includes/inventory.php:334
 msgid "Can it be lent to the team?"
 msgstr ""
 
-#: includes/inventory.php:330
+#: includes/inventory.php:335
 msgid "Longest loan, in days"
 msgstr ""
 
-#: includes/inventory.php:331
+#: includes/inventory.php:336
 msgid "Instructions for use (shown on the budget)"
 msgstr ""
 
-#: includes/inventory.php:333
+#: includes/inventory.php:338
 msgid "Price in an event"
 msgstr ""
 
-#: includes/inventory.php:333
+#: includes/inventory.php:338
 msgid ""
 "What is charged when it goes into a budget. Tick \"included\" if it comes "
 "with the space."
 msgstr ""
 
-#: includes/inventory.php:335 includes/services.php:215
-#: includes/services.php:413 includes/services.php:506
-#: includes/services.php:540
+#: includes/inventory.php:340 includes/services.php:215
+#: includes/services.php:417 includes/services.php:510
+#: includes/services.php:544
 msgid "Price"
 msgstr ""
 
-#: includes/inventory.php:336 includes/services.php:564
+#: includes/inventory.php:341 includes/services.php:568
 msgid "Included in the use of the space (not charged apart)"
 msgstr ""
 
-#: includes/inventory.php:338
+#: includes/inventory.php:343
 msgid "Purchase and warranty"
 msgstr ""
 
-#: includes/inventory.php:338
+#: includes/inventory.php:343
 msgid ""
 "To know when it was bought and until when it is covered. Keep the invoice "
 "where you keep it now."
 msgstr ""
 
-#: includes/inventory.php:340
+#: includes/inventory.php:345
 msgid "Bought on"
 msgstr ""
 
-#: includes/inventory.php:341
+#: includes/inventory.php:346
 msgid "Bought from"
 msgstr ""
 
-#: includes/inventory.php:342
+#: includes/inventory.php:347
 msgid "Cost"
 msgstr ""
 
-#: includes/inventory.php:343
+#: includes/inventory.php:348
 msgid "Warranty until"
 msgstr ""
 
-#: includes/inventory.php:346
+#: includes/inventory.php:351
 msgid "Repairs"
 msgstr ""
 
-#: includes/inventory.php:346
+#: includes/inventory.php:351
 msgid ""
 "Each repair, with what it cost and who did it. While it is in the workshop, "
 "mark the unit so it does not count."
 msgstr ""
 
-#: includes/inventory.php:347
+#: includes/inventory.php:352
 msgid "What was done"
 msgstr ""
 
-#: includes/inventory.php:347 includes/org.php:215 includes/services.php:413
+#: includes/inventory.php:352 includes/org.php:215 includes/services.php:417
 msgid "Amount"
 msgstr ""
 
-#: includes/inventory.php:347
+#: includes/inventory.php:352
 msgid "Who did it"
 msgstr ""
 
@@ -1780,7 +1796,97 @@ msgstr ""
 msgid "Print"
 msgstr ""
 
-#: includes/material.php:17 includes/people.php:151 includes/services.php:556
+#: includes/loans.php:15 includes/promotion.php:12
+msgid "Asked for"
+msgstr ""
+
+#: includes/loans.php:16 includes/programme.php:238 includes/wording.php:40
+msgid "Approved"
+msgstr ""
+
+#: includes/loans.php:17
+msgid "Out"
+msgstr ""
+
+#: includes/loans.php:18
+msgid "Returned"
+msgstr ""
+
+#: includes/loans.php:19
+msgid "Refused"
+msgstr ""
+
+#: includes/loans.php:164 includes/loans.php:175
+msgid "Loans"
+msgstr ""
+
+#: includes/loans.php:179
+msgid ""
+"It could not be done. Check the dates, how many are free on those days and "
+"whether that item can be lent."
+msgstr ""
+
+#: includes/loans.php:184
+msgid "Ask for a loan"
+msgstr ""
+
+#: includes/loans.php:195
+msgid "Who takes it"
+msgstr ""
+
+#: includes/loans.php:197
+msgid "Until"
+msgstr ""
+
+#: includes/loans.php:199
+msgid "Ask for it"
+msgstr ""
+
+#: includes/loans.php:206
+msgid "What happened"
+msgstr ""
+
+#: includes/loans.php:217
+msgid "Dates"
+msgstr ""
+
+#: includes/loans.php:220 includes/promotion.php:262
+msgid "Late"
+msgstr ""
+
+#: includes/loans.php:222
+msgid "Approve"
+msgstr ""
+
+#: includes/loans.php:222
+msgid "Refuse"
+msgstr ""
+
+#: includes/loans.php:224
+msgid "Hand it out"
+msgstr ""
+
+#: includes/loans.php:226
+msgid "Back in good order"
+msgstr ""
+
+#: includes/loans.php:226
+msgid "Back damaged"
+msgstr ""
+
+#: includes/loans.php:231
+msgid "None."
+msgstr ""
+
+#: includes/loans.php:235
+msgid "Open"
+msgstr ""
+
+#: includes/loans.php:237
+msgid "History"
+msgstr ""
+
+#: includes/material.php:17 includes/people.php:151 includes/services.php:560
 msgid "Website"
 msgstr ""
 
@@ -1938,7 +2044,7 @@ msgstr ""
 msgid "Height"
 msgstr ""
 
-#: includes/material.php:176 includes/services.php:541
+#: includes/material.php:176 includes/services.php:545
 msgid "Unit"
 msgstr ""
 
@@ -2189,7 +2295,7 @@ msgstr ""
 msgid "Number"
 msgstr ""
 
-#: includes/org.php:215 includes/services.php:413 includes/services.php:504
+#: includes/org.php:215 includes/services.php:417 includes/services.php:508
 msgid "Concept"
 msgstr ""
 
@@ -2229,7 +2335,7 @@ msgstr ""
 msgid "Phase:"
 msgstr ""
 
-#: includes/organiser.php:187 includes/programme.php:238
+#: includes/organiser.php:187 includes/programme.php:239
 #: includes/wording.php:40
 msgid "Pending"
 msgstr ""
@@ -2313,7 +2419,7 @@ msgstr ""
 msgid "Signature"
 msgstr ""
 
-#: includes/organiser.php:241 includes/services.php:458
+#: includes/organiser.php:241 includes/services.php:462
 msgid "Print or save as PDF"
 msgstr ""
 
@@ -2588,7 +2694,7 @@ msgstr ""
 msgid "No people found."
 msgstr ""
 
-#: includes/people.php:150 includes/services.php:556
+#: includes/people.php:150 includes/services.php:560
 msgid "Speciality"
 msgstr ""
 
@@ -2889,95 +2995,87 @@ msgstr ""
 msgid "Save my profile"
 msgstr ""
 
-#: includes/programme.php:40 includes/services.php:38
+#: includes/programme.php:41 includes/services.php:38
 msgid "Service types"
 msgstr ""
 
-#: includes/programme.php:45
+#: includes/programme.php:46
 msgid "Settings"
 msgstr ""
 
-#: includes/programme.php:144
+#: includes/programme.php:145
 msgid "Scheduled: it is on the website."
 msgstr ""
 
-#: includes/programme.php:144
+#: includes/programme.php:145
 msgid "View"
 msgstr ""
 
-#: includes/programme.php:144
+#: includes/programme.php:145
 msgid "Edit the public event"
 msgstr ""
 
-#: includes/programme.php:145
+#: includes/programme.php:146
 msgid "Update the website"
 msgstr ""
 
-#: includes/programme.php:145
+#: includes/programme.php:146
 msgid ""
 "The website will take the title, description, dates and rooms of the "
 "proposal. Have you saved your changes?"
 msgstr ""
 
-#: includes/programme.php:146
+#: includes/programme.php:147
 msgid "Changes to the proposal do not reach the website on their own."
 msgstr ""
 
-#: includes/programme.php:149
+#: includes/programme.php:150
 msgid "Internal: the public cannot see it."
 msgstr ""
 
-#: includes/programme.php:151
+#: includes/programme.php:152
 msgid "To publish it, it must be accepted, dated and saved."
 msgstr ""
 
-#: includes/programme.php:153
+#: includes/programme.php:154
 msgid "The person responsible for the proposal publishes it."
 msgstr ""
 
-#: includes/programme.php:155
+#: includes/programme.php:156
 msgid "Publish on the website"
 msgstr ""
 
-#: includes/programme.php:155
+#: includes/programme.php:156
 msgid ""
 "It will appear on the public website right now. Have you saved your changes?"
 msgstr ""
 
-#: includes/programme.php:161
+#: includes/programme.php:162
 msgid "Public website"
 msgstr ""
 
-#: includes/programme.php:169
+#: includes/programme.php:170
 msgid "It could not be published."
 msgstr ""
 
-#: includes/programme.php:178
+#: includes/programme.php:179
 msgid "On the website"
 msgstr ""
 
-#: includes/programme.php:184
+#: includes/programme.php:185
 msgid "Scheduled"
 msgstr ""
 
-#: includes/programme.php:195
+#: includes/programme.php:196
 msgid "All phases"
 msgstr ""
 
-#: includes/programme.php:237 includes/wording.php:40
-msgid "Approved"
-msgstr ""
-
-#: includes/programme.php:239 includes/wording.php:40
+#: includes/programme.php:240 includes/wording.php:40
 msgid "Discarded"
 msgstr ""
 
 #: includes/promotion.php:11
 msgid "To ask for"
-msgstr ""
-
-#: includes/promotion.php:12
-msgid "Asked for"
 msgstr ""
 
 #: includes/promotion.php:13
@@ -3114,10 +3212,6 @@ msgstr ""
 msgid "Action"
 msgstr ""
 
-#: includes/promotion.php:262
-msgid "Late"
-msgstr ""
-
 #: includes/services.php:13 includes/services.php:17
 msgid "Services"
 msgstr ""
@@ -3214,7 +3308,7 @@ msgstr ""
 msgid "Get in touch with the suppliers"
 msgstr ""
 
-#: includes/services.php:188 includes/services.php:485
+#: includes/services.php:188 includes/services.php:489
 msgid "Our own"
 msgstr ""
 
@@ -3227,11 +3321,11 @@ msgid "Type"
 msgstr ""
 
 #: includes/services.php:215 includes/services.php:241
-#: includes/services.php:544
+#: includes/services.php:548
 msgid "Provided by"
 msgstr ""
 
-#: includes/services.php:215 includes/services.php:542
+#: includes/services.php:215 includes/services.php:546
 msgid "Usual provider"
 msgstr ""
 
@@ -3292,124 +3386,124 @@ msgstr ""
 msgid "Leaflet and poster distribution"
 msgstr ""
 
-#: includes/services.php:403
+#: includes/services.php:407
 #, php-format
 msgid "%1$s: %2$s asked for at the same time and there are %3$d"
 msgstr ""
 
-#: includes/services.php:413 includes/services.php:505
+#: includes/services.php:417 includes/services.php:509
 msgid "Quantity"
 msgstr ""
 
-#: includes/services.php:415 includes/services.php:509
+#: includes/services.php:419 includes/services.php:513
 msgid "Included"
 msgstr ""
 
-#: includes/services.php:420
+#: includes/services.php:424
 msgid "Subtotal"
 msgstr ""
 
-#: includes/services.php:420
+#: includes/services.php:424
 #, php-format
 msgid "VAT %d%%"
 msgstr ""
 
-#: includes/services.php:422
+#: includes/services.php:426
 msgid "Total"
 msgstr ""
 
-#: includes/services.php:452
+#: includes/services.php:456
 msgid "indicative price"
 msgstr ""
 
-#: includes/services.php:456 includes/services.php:485
+#: includes/services.php:460 includes/services.php:489
 msgid "External suppliers"
 msgstr ""
 
-#: includes/services.php:456
+#: includes/services.php:460
 msgid "Their prices are indicative: confirm them with each supplier."
 msgstr ""
 
-#: includes/services.php:457
+#: includes/services.php:461
 msgid "Conditions"
 msgstr ""
 
-#: includes/services.php:471
+#: includes/services.php:475
 #, php-format
 msgid "%d available"
 msgstr ""
 
-#: includes/services.php:477
+#: includes/services.php:481
 msgid ""
 "Choose from the catalogue or write a line by hand. Leave the price empty to "
 "take the one in the catalogue. Included lines are listed but not added up."
 msgstr ""
 
-#: includes/services.php:482
+#: includes/services.php:486
 #, php-format
 msgid "Budget line %d"
 msgstr ""
 
-#: includes/services.php:514
+#: includes/services.php:518
 msgid "VAT % to add (0 if prices already include it)"
 msgstr ""
 
-#: includes/services.php:518
+#: includes/services.php:522
 #, php-format
 msgid "Our own: %1$s € · External suppliers: %2$s € (before VAT)"
 msgstr ""
 
-#: includes/services.php:522
+#: includes/services.php:526
 #, php-format
 msgid "Total: %s €"
 msgstr ""
 
-#: includes/services.php:522
+#: includes/services.php:526
 msgid "Version to send (print or PDF)"
 msgstr ""
 
-#: includes/services.php:545
+#: includes/services.php:549
 msgid "Our own: the team or our equipment"
 msgstr ""
 
-#: includes/services.php:545
+#: includes/services.php:549
 msgid "An external supplier"
 msgstr ""
 
-#: includes/services.php:548
+#: includes/services.php:552
 msgid ""
 "The price of an external supplier is indicative. These details are shown on "
 "the budget sent to the organiser."
 msgstr ""
 
-#: includes/services.php:553
+#: includes/services.php:557
 msgid "Change these details on the supplier sheet"
 msgstr ""
 
-#: includes/services.php:555
+#: includes/services.php:559
 msgid ""
 "Better: create the supplier in Programming, People, and choose it above as "
 "usual provider. Its details are then written only once. Otherwise, write "
 "them here."
 msgstr ""
 
-#: includes/services.php:556
+#: includes/services.php:560
 msgid "Contact person"
 msgstr ""
 
-#: includes/services.php:565
+#: includes/services.php:569
 msgid "Units you have (only for material: warns when two events ask for more)"
 msgstr ""
 
-#: includes/services.php:566
+#: includes/services.php:570
 msgid "Conditions or technical details (shown on the budget)"
 msgstr ""
 
-#: includes/services.php:570
+#: includes/services.php:574
 msgid "Price and conditions"
 msgstr ""
 
-#: includes/services.php:587
+#: includes/services.php:591
 msgid "Add the usual services"
 msgstr ""
 
